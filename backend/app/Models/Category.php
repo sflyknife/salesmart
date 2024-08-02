@@ -21,4 +21,9 @@ class Category extends Model
     {
         return $this->belongsTo(Image::class, 'primary_image_id');
     }
+
+    public function products()
+    {
+        return $this->belongsToMany(Product::class);
+    }
 }
