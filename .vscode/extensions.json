@@ -1,0 +1,12 @@
+{
+    "recommendations": [
+        "github.copilot",
+        "github.copilot-chat",
+        "eamodio.gitlens",
+        "esbenp.prettier-vscode",
+        "vue.volar",
+        "graphql.vscode-graphql-syntax",
+        "graphql.vscode-graphql",
+        "bmewburn.vscode-intelephense-client"
+    ]
+}

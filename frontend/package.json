@@ -1,0 +1,43 @@
+{
+  "name": "nuxt-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "pre-commit": "lint-staged",
+    "codegen": "graphql-codegen --config codegen.ts -r dotenv/config"
+  },
+  "dependencies": {
+    "@nuxt/eslint": "^0.3.13",
+    "@nuxtjs/tailwindcss": "^6.12.0",
+    "@urql/exchange-auth": "^2.2.0",
+    "@urql/exchange-graphcache": "^7.1.2",
+    "@urql/vue": "^1.3.2",
+    "dotenv": "^16.4.5",
+    "graphql": "^16.9.0",
+    "graphql-tag": "^2.12.6",
+    "vue": "^3.4.29",
+    "vue-router": "^4.3.3"
+  },
+  "devDependencies": {
+    "@graphql-codegen/cli": "^5.0.2",
+    "@graphql-codegen/near-operation-file-preset": "^3.0.0",
+    "@graphql-codegen/typescript-operations": "^4.2.3",
+    "@graphql-codegen/typescript-urql-graphcache": "^3.1.0",
+    "@graphql-codegen/typescript-vue-urql": "^3.1.0",
+    "@graphql-codegen/urql-introspection": "^3.0.0",
+    "@types/eslint-config-prettier": "^6.11.3",
+    "@urql/devtools": "^2.0.3",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.3",
+    "eslint-plugin-unused-imports": "^3.2.0",
+    "lint-staged": "^15.2.7",
+    "nuxt": "^3.12.2",
+    "prettier": "^3.3.2",
+    "typescript": "^5.5.3"
+  }
+}

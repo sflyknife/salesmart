@@ -1,0 +1,12 @@
+## Auto generated at 2024-07-26 23:14:24
+type Product {
+    id: Int!
+    title: String!
+    description: String!
+    price: Int!
+    salePrice: Int @rename(attribute: "sale_price")
+    onSale: Boolean! @rename(attribute: "on_sale")
+
+    primaryImage: Image
+    # category: Category!
+}

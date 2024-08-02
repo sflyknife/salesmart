@@ -1,0 +1,20 @@
+node_modules
+.env
+.env.backup
+.env.production
+.fleet
+/.idea
+/.vscode/*
+composer.phar
+
+!.vscode/extensions.json
+# MacOS
+.DS_Store
+
+# Windows image file caches
+Thumbs.db
+
+
+
+.nx/cache
+.nx/workspace-data

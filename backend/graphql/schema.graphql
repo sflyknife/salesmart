@@ -1,0 +1,24 @@
+"Scalars"
+#import scalars.graphql
+
+
+"Base types"
+type PingResult {
+    version: String!
+    timestamp: Timestamp!
+    dateTime: DateTime!
+}
+#import types/*.graphql
+
+"Queries"
+type Query {
+    version: String!
+}
+#import queries/*.graphql
+
+"Mutations"
+type Mutation {
+    ping: PingResult!
+}
+#import mutations/*.graphql
+

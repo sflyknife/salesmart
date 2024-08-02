@@ -1,0 +1,23 @@
+query Products (
+    $first: Int
+    $page: Int
+ ) {
+  products(first: $first, page: $page) {
+    paginatorInfo {
+      total
+      currentPage
+      hasMorePages
+      lastPage
+    }
+    data {
+      id
+      title
+      description
+      primaryImage {
+        id
+        title
+        path
+      }
+    }
+  }
+}

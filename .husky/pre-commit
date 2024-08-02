@@ -1,0 +1,4 @@
+#!/bin/zsh
+
+# pnpm nx pre-commit nuxt-app
+pnpm lint-staged

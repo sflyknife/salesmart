@@ -1,0 +1,14 @@
+{
+    "$schema": "./node_modules/nx/schemas/nx-schema.json",
+    "targetDefaults": {
+        "generate": {
+            "dependsOn": ["^generate"]
+        },
+        "build": {
+            "outputs": ["{projectRoot}/dist"],
+            "cache": true
+        }
+    },
+    "defaultBase": "main",
+    "nxCloudAccessToken": "NzQ5YzM5YzgtMGM3Ny00M2IyLTg5ZGQtMDI4ZTA1ZTc1MzBmfHJlYWQtd3JpdGU="
+}

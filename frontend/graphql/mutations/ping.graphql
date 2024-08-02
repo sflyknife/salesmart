@@ -1,0 +1,6 @@
+mutation Ping {
+    ping {
+        version
+        timestamp
+    }
+}
