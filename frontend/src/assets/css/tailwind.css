@@ -19,7 +19,7 @@
 .secondary-pane {
     @apply bg-secondary-100 text-secondary-800 dark:bg-secondary-700 dark:text-secondary-100;
 }
-.secondary-pane-light {
+.secondary-pane-dark {
     @apply bg-secondary-200 text-secondary-800 dark:bg-secondary-600 dark:text-secondary-200;
 }
 .ai-control {
