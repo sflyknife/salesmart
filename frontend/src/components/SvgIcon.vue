@@ -1,0 +1,21 @@
+<script setup lang="ts">
+    defineProps<{
+        icon: string
+        size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'fit'
+    }>()
+</script>
+<template>
+    <svg
+        viewBox="0 0 24 24"
+        :class="{
+            'w-2 h-2': size === 'xs',
+            'w-3 h-3': size === 'sm',
+            'w-6 h-6': size === 'md' || !size,
+            'w-8 h-8': size === 'lg',
+            'w-10 h-10': size === 'xl',
+            'leading-none': true,
+        }"
+    >
+        <path :d="icon" class="fill-current" />
+    </svg>
+</template>
