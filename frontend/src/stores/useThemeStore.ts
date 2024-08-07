@@ -2,32 +2,45 @@ import { defineStore } from 'pinia'
 
 export const useThemeStore = defineStore('theme-store', () => {
     const theme = ref<'dark' | 'light' | 'auto'>('auto')
-    const media = matchMedia('(prefers-color-scheme: dark)')
+    const isPreferredDark = useMediaQuery('(prefers-color-scheme: dark)')
 
-    const isDarkModeOn = ref(media.matches)
+    const isDarkModeOn = computed(
+        () =>
+            theme.value === 'dark' ||
+            (theme.value === 'auto' && isPreferredDark.value),
+    )
 
     useHead({
-        bodyAttrs: {
+        htmlAttrs: {
             class: computed(() =>
-                theme.value === 'dark'
-                    ? 'dark'
+                theme.value === 'auto'
+                    ? isPreferredDark.value
+                        ? 'dark'
+                        : 'light'
                     : theme.value === 'light'
                       ? 'light'
-                      : '',
+                      : 'dark',
             ),
         },
     })
-    const onMediaChange = () => {
-        isDarkModeOn.value = media.matches
+
+    const toggleTheme = () => {
+        theme.value =
+            theme.value === 'auto'
+                ? isPreferredDark.value
+                    ? 'light'
+                    : 'dark'
+                : theme.value === 'dark'
+                  ? isPreferredDark.value
+                      ? 'auto'
+                      : 'light'
+                  : isPreferredDark.value
+                    ? 'auto'
+                    : 'dark'
     }
-    media.addEventListener('change', onMediaChange)
-
-    onBeforeUnmount(() => {
-        media.removeEventListener('change', onMediaChange)
-    })
-
     return {
         theme,
-        isDarkModeOn: readonly(isDarkModeOn),
+        isDarkModeOn,
+        toggleTheme,
     }
 })

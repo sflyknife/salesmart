@@ -47,5 +47,5 @@ export default {
         },
     },
     plugins: [],
-    darkMode: ['media', 'selector'],
+    darkMode: ['selector'],
 }
