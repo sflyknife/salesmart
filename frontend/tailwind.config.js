@@ -1,8 +1,51 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-    content: ['src/**/*.vue'],
+    content: ['src/**/*.vue', 'src/*.ts', 'src/*.vue', 'src/**/*.ts'],
     theme: {
-        extend: {},
+        extend: {
+            colors: {
+                primary: {
+                    50: '#F1F8E9',
+                    100: '#D7EFC2',
+                    200: '#B3E293',
+                    300: '#87D15B',
+                    400: '#61C035',
+                    500: '#43AC1E',
+                    600: '#399317',
+                    700: '#307911',
+                    800: '#255F0C',
+                    900: '#1A4707',
+                },
+                secondary: {
+                    50: '#F5F7FA',
+                    100: '#E6E8EB',
+                    200: '#C7CBD2',
+                    300: '#A6ACB3',
+                    400: '#888D94',
+                    500: '#6B6E73',
+                    600: '#5A5D62',
+                    700: '#4A4D51',
+                    800: '#393C3F',
+                    900: '#2A2C2E',
+                },
+                ai: {
+                    50: '#FAF5FF',
+                    100: '#F3E8FF',
+                    200: '#E0CFFF',
+                    300: '#C4A6FF',
+                    400: '#A975FF',
+                    500: '#913DFF',
+                    600: '#7C33D4',
+                    700: '#652AB0',
+                    800: '#501F8C',
+                    900: '#3C1569',
+                },
+                beige: '#F9F7F3',
+                'high-tech': '#E6E8EB',
+                'off-white': '#F1F8E9',
+            },
+        },
     },
     plugins: [],
+    darkMode: ['media', 'selector'],
 }
