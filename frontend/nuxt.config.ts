@@ -1,7 +1,12 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
     devtools: { enabled: true },
-    modules: ['@nuxt/eslint', '@nuxtjs/tailwindcss'],
+    modules: [
+        '@nuxt/eslint',
+        '@nuxtjs/tailwindcss',
+        '@pinia/nuxt',
+        '@vueuse/nuxt',
+    ],
     postcss: {
         plugins: {
             tailwindcss: {},
@@ -15,6 +20,13 @@ export default defineNuxtConfig({
     runtimeConfig: {
         app: {
             GRAPHQL_ENDPOINT: process.env.VITE_GRAPHQL_ENDPOINT,
+        },
+    },
+    app: {
+        head: {
+            bodyAttrs: {
+                class: 'bg-gray-100 dark:bg-gray-900',
+            },
         },
     },
 })

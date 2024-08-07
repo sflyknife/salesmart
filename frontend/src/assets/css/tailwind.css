@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.primary-control {
+    @apply bg-primary-500 text-white dark:bg-primary-400;
+    @apply enabled:hover:bg-primary-600 enabled:dark:hover:bg-primary-500 enabled:active:bg-primary-500 enabled:dark:active:bg-primary-600 transition-colors;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.primary-pane {
+    @apply bg-primary-100 text-primary-800 dark:bg-primary-700 dark:text-primary-100;
+}
+
+.secondary-control {
+    @apply bg-secondary-500 text-white dark:bg-secondary-400;
+    @apply enabled:hover:bg-secondary-600 enabled:dark:hover:bg-secondary-500 enabled:active:bg-secondary-500 enabled:dark:active:bg-secondary-600 transition-colors;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.secondary-pane {
+    @apply bg-secondary-100 text-secondary-800 dark:bg-secondary-700 dark:text-secondary-100;
+}
+.secondary-pane-dark {
+    @apply bg-secondary-200 text-secondary-800 dark:bg-secondary-600 dark:text-secondary-200;
+}
+.ai-control {
+    @apply bg-ai-500 text-white dark:bg-ai-400;
+    @apply enabled:hover:bg-ai-600 enabled:dark:hover:bg-ai-500 enabled:active:bg-ai-500 enabled:dark:active:bg-ai-600 transition-colors;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.ai-pane {
+    @apply bg-ai-100 text-ai-800 dark:bg-ai-700 dark:text-ai-100;
+}
