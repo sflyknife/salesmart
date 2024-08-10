@@ -11,6 +11,47 @@ export default {
         types: [
             {
                 kind: 'OBJECT',
+                name: 'AuthResult',
+                fields: [
+                    {
+                        name: 'accessToken',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'refreshToken',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'user',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'User',
+                                ofType: null,
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
                 name: 'Category',
                 fields: [
                     {
@@ -116,9 +157,12 @@ export default {
                     {
                         name: 'login',
                         type: {
-                            kind: 'OBJECT',
-                            name: 'User',
-                            ofType: null,
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'AuthResult',
+                                ofType: null,
+                            },
                         },
                         args: [
                             {

@@ -10,14 +10,12 @@ final class InvalidInputException extends Exception implements ClientAware, Prov
 {
     /** @var @string */
     protected $reason;
-    protected $fields;
 
-    public function __construct(string $message, string $reason, $fields = [])
+    public function __construct(string $message, string $reason, protected array $fields = [])
     {
         parent::__construct($message);
 
         $this->reason = $reason;
-        $this->fields = $fields;
     }
 
     /**
@@ -35,10 +33,13 @@ final class InvalidInputException extends Exception implements ClientAware, Prov
      */
     public function getExtensions(): array
     {
-        return [
+        $extensions = [
             'reason' => $this->reason,
-            'fields' => $this->fields,
         ];
+        if (!empty($this->fields)) {
+            $extensions['fields'] = $this->fields;
+        }
+        return $extensions;
     }
 
     public function addErrorField(string $field, string $message)
