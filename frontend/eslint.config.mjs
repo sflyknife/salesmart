@@ -41,14 +41,30 @@ export default withNuxt(
                         endOfLine: 'auto',
                     },
                 ],
-                '@typescript-eslint/consistent-type-imports': [
-                    'error',
-                    {
-                        prefer: 'type-imports',
+                // '@typescript-eslint/consistent-type-imports': [
+                //     'error',
+                //     {
+                //         prefer: 'type-imports',
+                //     },
+                // ],
+                // '@typescript-eslint/no-unused-vars': 'off',
+                'vue/attributes-order': ['error', {
+                    "order": [
+                        "DEFINITION",
+                        "LIST_RENDERING",
+                        "CONDITIONALS",
+                        "RENDER_MODIFIERS",
+                        "GLOBAL",
+                        ["UNIQUE", "SLOT"],
+                        "TWO_WAY_BINDING",
+                        "OTHER_DIRECTIVES",
+                        "OTHER_ATTR",
+                        "EVENTS",
+                        "CONTENT"
+                      ],
                     },
                 ],
-                '@typescript-eslint/no-unused-vars': 'off',
-            }
+            },
         },
     ],
 )

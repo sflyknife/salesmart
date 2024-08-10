@@ -2,6 +2,7 @@ mutation login($input: LoginInput!) {
   login(input: $input) {
     id
     email
-    name
+    firstName
+    lastName
   }
 }

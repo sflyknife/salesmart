@@ -16,13 +16,16 @@
     <!-- Navbar -->
     <nav class="secondary-pane p-4">
         <div class="container mx-auto flex justify-between items-center">
-            <a
-                href="#"
+            <NuxtLink
+                to="/"
                 class="text-2xl font-bold text-primary-500 dark:text-primary-400"
-                >Sale Smart</a
+                >Sale Smart</NuxtLink
             >
             <!-- theme toggle -->
-            <div class="px-4" @click="themeStore.toggleTheme()">
+            <div
+                class="px-4 cursor-pointer hover:text-secondary-300 transition-colors"
+                @click="themeStore.toggleTheme()"
+            >
                 <SvgIcon
                     :icon="
                         themeStore.theme === 'auto'
@@ -40,7 +43,7 @@
                     <input
                         type="text"
                         placeholder="Search products..."
-                        class="bg-white dark:bg-secondary-700 text-secondary-900 dark:text-secondary-100 placeholder-secondary-500 dark:placeholder-secondary-300 border border-secondary-300 dark:border-secondary-600 rounded-l-lg py-2 px-4 focus:outline-none focus:border-ai-500 dark:focus:border-ai-400 focus:ring focus:ring-ai-200 dark:focus:ring-ai-700 focus:ring-opacity-50"
+                        class="input-primary rounded-l-lg"
                     />
                     <!-- Normal Search Button -->
                     <button class="button-primary px-3 py-2">

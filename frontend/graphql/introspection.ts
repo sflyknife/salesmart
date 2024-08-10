@@ -145,6 +145,25 @@ export default {
                         },
                         args: [],
                     },
+                    {
+                        name: 'register',
+                        type: {
+                            kind: 'SCALAR',
+                            name: 'Any',
+                        },
+                        args: [
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
                 ],
                 interfaces: [],
             },
@@ -457,6 +476,17 @@ export default {
                         args: [],
                     },
                     {
+                        name: 'firstName',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
                         name: 'id',
                         type: {
                             kind: 'NON_NULL',
@@ -468,7 +498,7 @@ export default {
                         args: [],
                     },
                     {
-                        name: 'name',
+                        name: 'lastName',
                         type: {
                             kind: 'NON_NULL',
                             ofType: {

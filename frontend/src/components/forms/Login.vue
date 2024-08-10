@@ -43,9 +43,6 @@
         if (result.data?.login) {
             emit('success')
         } else {
-            errors.value = {
-                message: result.error?.message || 'Incorrect email or password',
-            }
             emit('failure')
         }
     }
@@ -62,6 +59,7 @@
                 name="email"
                 :error="errors.email"
                 required
+                class="rounded"
             />
             <div
                 v-if="errors.email"
@@ -81,6 +79,7 @@
                 autocomplete="current-password"
                 :error="errors.password"
                 required
+                class="rounded"
             />
             <div
                 v-if="errors.email"
@@ -95,6 +94,9 @@
         <p v-if="errors.message" class="label-error text-sm mb-2 text-right">
             {{ errors.message }}
         </p>
+        <div v-if="errors.message" class="mb-2 text-sm label-error text-right">
+            {{ errors.message }}
+        </div>
         <ButtonsBaseButton type="submit" :loading="fetching" class="mb-2"
             >Login</ButtonsBaseButton
         >
