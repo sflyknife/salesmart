@@ -56,6 +56,14 @@
                     <a href="#" class="link-primary hover:underline"
                         >Categories</a
                     >
+                    <NuxtLink
+                        to="/register"
+                        class="link-primary hover:underline"
+                        >Register</NuxtLink
+                    >
+                    <NuxtLink to="/login" class="link-primary hover:underline"
+                        >Login</NuxtLink
+                    >
                     <a href="#" class="link-primary">
                         <SvgIcon class="inline-block" :icon="mdiCart" />
                     </a>
