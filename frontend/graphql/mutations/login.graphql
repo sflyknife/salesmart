@@ -1,0 +1,8 @@
+mutation login($input: LoginInput!) {
+  login(input: $input) {
+    id
+    email
+    firstName
+    lastName
+  }
+}
