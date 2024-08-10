@@ -11,12 +11,9 @@ final readonly class Login
     /** @param  array{}  $args */
     public function __invoke(null $_, array $args)
     {
-        // TODO implement the resolver
         if (Auth::attempt($args['input'])) {
-            // Issue token
-            return Auth::user()->email;
+            return Auth::user();
         } else {
-            // Throw error
             return null;
         }
     }
