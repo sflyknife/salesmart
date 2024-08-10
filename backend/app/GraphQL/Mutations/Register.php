@@ -6,6 +6,7 @@ namespace App\GraphQL\Mutations;
 
 use App\Exceptions\InvalidInputException;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 final readonly class Register
 {
@@ -25,14 +26,19 @@ final readonly class Register
             );
         }
 
-        if (strlen($input['password']) < 10) {
-            throw new InvalidInputException(
-                'Please check your inputs.',
-                'INVALID_PASSWORD',
-                ['password' => 'Password must be at least 10 characters long'],
-            );
-        }
+        // if (strlen($input['password']) < 10) {
+        //     throw new InvalidInputException(
+        //         'Please check your inputs.',
+        //         'INVALID_PASSWORD',
+        //         ['password' => 'Password must be at least 10 characters long'],
+        //     );
+        // }
 
-        return null;
+        $fields = $input;
+        $fields['password'] = Hash::make($fields['password']);
+        $user = new User($fields);
+        $user->save();
+
+        return $user;
     }
 }

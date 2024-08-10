@@ -148,8 +148,9 @@ export default {
                     {
                         name: 'register',
                         type: {
-                            kind: 'SCALAR',
-                            name: 'Any',
+                            kind: 'OBJECT',
+                            name: 'User',
+                            ofType: null,
                         },
                         args: [
                             {
