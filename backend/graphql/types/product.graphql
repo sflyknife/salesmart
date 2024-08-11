@@ -8,5 +8,4 @@ type Product {
     onSale: Boolean! @rename(attribute: "on_sale")
 
     primaryImage: Image
-    # category: Category!
 }

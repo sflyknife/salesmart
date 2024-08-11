@@ -15,7 +15,7 @@
 
 <template>
     <!-- Navbar -->
-    <nav class="secondary-pane p-4">
+    <nav class="pane-secondary p-4">
         <div class="container mx-auto flex justify-between items-center">
             <NuxtLink
                 to="/"

@@ -2,15 +2,77 @@
     import {
         mdiAccountGroup,
         mdiAccountTieHat,
+        mdiCardAccountDetailsOutline,
+        mdiCartArrowRight,
+        mdiCubeOutline,
+        mdiExitToApp,
         mdiFileTableBoxMultiple,
+        mdiShieldKeyOutline,
     } from '@mdi/js'
+
+    const userStore = useUserStore()
+    const isAdmin = computed(() => userStore.user?.role?.key === 'admin')
 </script>
 
 <template>
-    <div>Admin menu</div>
-    <div>
-        <div><SvgIcon :icon="mdiAccountGroup" /> Customer</div>
-        <div><SvgIcon :icon="mdiAccountTieHat" /> Staff</div>
-        <div><SvgIcon :icon="mdiFileTableBoxMultiple" /> Categories</div>
+    <div
+        class="pane-primary p-2 [&>*:not(:empty)]:p-2 [&>*]:rounded [&>*:has(svg):hover]:bg-primary-200/20 [&>*]:transition-colors [&>*]:cursor-pointer rounded-lg"
+    >
+        <NuxtLink class="font-medium text-lg block" to="/dashboard"
+            >Dashboard</NuxtLink
+        >
+        <div
+            class="border-b m-2 border-b-primary-200 dark:border-b-primary-600"
+        ></div>
+        <div class="relative">
+            <SvgIcon class="inline-block mr-2" :icon="mdiAccountGroup" />
+            Customer
+            <div
+                class="absolute right-4 top-2 w-6 h-6 bg-red-500/70 text-white rounded-full flex items-center justify-center"
+            >
+                1
+            </div>
+        </div>
+        <div v-if="isAdmin">
+            <SvgIcon class="inline-block mr-2" :icon="mdiAccountTieHat" /> Staff
+        </div>
+        <div>
+            <SvgIcon
+                class="inline-block mr-2"
+                :icon="mdiFileTableBoxMultiple"
+            />
+            Categories
+        </div>
+        <div>
+            <SvgIcon class="inline-block mr-2" :icon="mdiCubeOutline" />
+            Products
+        </div>
+        <div>
+            <SvgIcon
+                class="inline-block mr-2"
+                :icon="mdiCartArrowRight"
+            />Orders
+        </div>
+        <div
+            class="border-b m-2 border-b-primary-200 dark:border-b-primary-600"
+        ></div>
+        <NuxtLink
+            to="/dashboard/profile"
+            class="block"
+            active-class="font-bold bg-primary-300/20"
+        >
+            <SvgIcon
+                class="inline-block mr-2"
+                :icon="mdiCardAccountDetailsOutline"
+            />
+            My Profile
+        </NuxtLink>
+        <div>
+            <SvgIcon class="inline-block mr-2" :icon="mdiShieldKeyOutline" /> My
+            Password
+        </div>
+        <div>
+            <SvgIcon class="inline-block mr-2" :icon="mdiExitToApp" />Log out
+        </div>
     </div>
 </template>

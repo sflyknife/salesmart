@@ -5,4 +5,5 @@ type User {
     lastName: String! @rename(attribute: "last_name")
     email: String!
     role: Role
+    profile: Profile
 }

@@ -482,6 +482,32 @@ export default {
             },
             {
                 kind: 'OBJECT',
+                name: 'Profile',
+                fields: [
+                    {
+                        name: 'phone',
+                        type: {
+                            kind: 'SCALAR',
+                            name: 'Any',
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'userId',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
                 name: 'Query',
                 fields: [
                     {
@@ -542,6 +568,46 @@ export default {
             },
             {
                 kind: 'OBJECT',
+                name: 'Role',
+                fields: [
+                    {
+                        name: 'id',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'key',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'name',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
                 name: 'User',
                 fields: [
                     {
@@ -585,6 +651,24 @@ export default {
                                 kind: 'SCALAR',
                                 name: 'Any',
                             },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'profile',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Profile',
+                            ofType: null,
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'role',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Role',
+                            ofType: null,
                         },
                         args: [],
                     },

@@ -1,9 +1,9 @@
 import { defineStore } from 'pinia'
-import type { User } from '~~/graphql/types'
 import { useMeQuery } from '~~/graphql/queries/me.hook'
+import type { UserFragment } from '~~/graphql/fragments/user-fragment.hook'
 
 export const useUserStore = defineStore('user-store', () => {
-    const user = shallowRef<User | null>()
+    const user = shallowRef<UserFragment | null>()
     const authState = useState<boolean>('auth', () => shallowRef(false))
     const accessToken = useCookie<string | null>('access_token')
     const { executeQuery } = useMeQuery({
@@ -25,7 +25,7 @@ export const useUserStore = defineStore('user-store', () => {
         })
     }
 
-    const setUser = (newUser: User | null) => {
+    const setUser = (newUser: UserFragment | null) => {
         user.value = newUser
         authState.value = Boolean(newUser)
     }
