@@ -31,11 +31,11 @@ return new class () extends Migration {
     {
         Schema::table('roles', function (Blueprint $table) {
             $table->boolean('system')->default(false);
-            $table->string('key');
+            $table->string('key')->unique();
         });
 
         Schema::table('permissions', function (Blueprint $table) {
-            $table->string('key');
+            $table->string('key')->unique();
         });
 
         $admin = new Role([
