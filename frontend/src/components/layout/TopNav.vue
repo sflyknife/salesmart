@@ -10,6 +10,7 @@
     } from '@mdi/js'
     import SvgIcon from '../SvgIcon.vue'
     const themeStore = useThemeStore()
+    const userStore = useUserStore()
 </script>
 
 <template>
@@ -59,20 +60,26 @@
                     <a href="#" class="link-primary hover:underline"
                         >Categories</a
                     >
-                    <NuxtLink
-                        to="/register"
-                        class="link-primary hover:underline"
-                        >Register</NuxtLink
-                    >
-                    <NuxtLink to="/login" class="link-primary hover:underline"
-                        >Login</NuxtLink
-                    >
-                    <a href="#" class="link-primary">
-                        <SvgIcon class="inline-block" :icon="mdiCart" />
-                    </a>
-                    <a href="#" class="link-primary">
-                        <SvgIcon class="inline-block" :icon="mdiAccount" />
-                    </a>
+                    <template v-if="!userStore.user">
+                        <NuxtLink
+                            to="/register"
+                            class="link-primary hover:underline"
+                            >Register</NuxtLink
+                        >
+                        <NuxtLink
+                            to="/login"
+                            class="link-primary hover:underline"
+                            >Login</NuxtLink
+                        >
+                    </template>
+                    <template v-else>
+                        <a href="#" class="link-primary">
+                            <SvgIcon class="inline-block" :icon="mdiCart" />
+                        </a>
+                        <a href="#" class="link-primary">
+                            <SvgIcon class="inline-block" :icon="mdiAccount" />
+                        </a>
+                    </template>
                 </div>
             </div>
         </div>

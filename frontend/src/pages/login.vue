@@ -1,6 +1,10 @@
 <script setup lang="ts">
+    import type { User } from '~~/graphql/types'
+
     const router = useRouter()
-    const onSuccess = () => {
+    const userStore = useUserStore()
+    const onSuccess = (user: User) => {
+        userStore.setUser(user)
         router.push('/')
     }
 </script>

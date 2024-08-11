@@ -485,6 +485,18 @@ export default {
                 name: 'Query',
                 fields: [
                     {
+                        name: 'me',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'User',
+                                ofType: null,
+                            },
+                        },
+                        args: [],
+                    },
+                    {
                         name: 'products',
                         type: {
                             kind: 'NON_NULL',
