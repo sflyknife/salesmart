@@ -1,6 +1,6 @@
 <template>
     <!-- Featured Products -->
-    <section class="secondary-pane-dark py-20">
+    <section class="pane-secondary-dark py-20">
         <div class="mx-auto container">
             <h2
                 class="text-3xl font-bold text-center mb-10 text-ai-600 dark:text-ai-400"

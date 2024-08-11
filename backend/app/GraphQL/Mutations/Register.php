@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\GraphQL\Mutations;
 
 use App\Exceptions\InvalidInputException;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
@@ -26,6 +27,8 @@ final readonly class Register
             );
         }
 
+        $customerRole = Role::where('key', 'customer')->first();
+
         // if (strlen($input['password']) < 10) {
         //     throw new InvalidInputException(
         //         'Please check your inputs.',
@@ -37,6 +40,7 @@ final readonly class Register
         $fields = $input;
         $fields['password'] = Hash::make($fields['password']);
         $user = new User($fields);
+        $user->role()->associate($customerRole);
         $user->save();
 
         return $user;

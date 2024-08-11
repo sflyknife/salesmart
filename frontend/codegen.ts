@@ -28,6 +28,7 @@ const config: CodegenConfig = {
                     Timestamp: 'number',
                     DateTime: 'string',
                 },
+                dedupeOperationSuffix: true,
             },
         },
         './graphql/introspection.ts': {

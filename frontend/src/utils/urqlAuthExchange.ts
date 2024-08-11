@@ -93,14 +93,15 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
                 ) {
                     return false
                 }
-                if (decodedToken && decodedToken.exp * 1000 < Date.now()) {
-                    return true
+                if (decodedToken && decodedToken.exp * 1000 > Date.now()) {
+                    return false
                 }
+
                 if (!accessToken && refreshToken) {
                     const decodedRefreshToken = jwtDecode(refreshToken)
                     if (
                         !decodedRefreshToken ||
-                        decodedRefreshToken.exp * 1000 < Date.now()
+                        decodedRefreshToken.exp * 1000 > Date.now()
                     ) {
                         return true
                     }

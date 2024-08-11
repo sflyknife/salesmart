@@ -1,12 +1,10 @@
-mutation login($input: LoginInput!) {
+#import ../fragments/user.graphql
+mutation Login($input: LoginInput!) {
   login(input: $input) {
     accessToken
     refreshToken
     user {
-      id
-      email
-      firstName
-      lastName
+      ...UserFragment
     }
   }
 }

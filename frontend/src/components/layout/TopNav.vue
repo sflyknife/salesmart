@@ -10,11 +10,12 @@
     } from '@mdi/js'
     import SvgIcon from '../SvgIcon.vue'
     const themeStore = useThemeStore()
+    const userStore = useUserStore()
 </script>
 
 <template>
     <!-- Navbar -->
-    <nav class="secondary-pane p-4">
+    <nav class="pane-secondary p-4">
         <div class="container mx-auto flex justify-between items-center">
             <NuxtLink
                 to="/"
@@ -55,24 +56,34 @@
                 </div>
                 <div class="grow"></div>
                 <div class="flex gap-6">
-                    <a href="#" class="link-primary hover:underline">Home</a>
-                    <a href="#" class="link-primary hover:underline"
-                        >Categories</a
+                    <NuxtLink to="/" class="link-primary hover:underline"
+                        >Home</NuxtLink
                     >
                     <NuxtLink
-                        to="/register"
+                        href="/categories"
                         class="link-primary hover:underline"
-                        >Register</NuxtLink
+                        >Categories</NuxtLink
                     >
-                    <NuxtLink to="/login" class="link-primary hover:underline"
-                        >Login</NuxtLink
-                    >
-                    <a href="#" class="link-primary">
-                        <SvgIcon class="inline-block" :icon="mdiCart" />
-                    </a>
-                    <a href="#" class="link-primary">
-                        <SvgIcon class="inline-block" :icon="mdiAccount" />
-                    </a>
+                    <template v-if="!userStore.user">
+                        <NuxtLink
+                            to="/register"
+                            class="link-primary hover:underline"
+                            >Register</NuxtLink
+                        >
+                        <NuxtLink
+                            to="/login"
+                            class="link-primary hover:underline"
+                            >Login</NuxtLink
+                        >
+                    </template>
+                    <template v-else>
+                        <a href="#" class="link-primary">
+                            <SvgIcon class="inline-block" :icon="mdiCart" />
+                        </a>
+                        <NuxtLink to="/dashboard" class="link-primary">
+                            <SvgIcon class="inline-block" :icon="mdiAccount" />
+                        </NuxtLink>
+                    </template>
                 </div>
             </div>
         </div>

@@ -42,11 +42,9 @@
             },
         })
         if (result.data?.register) {
-            console.log('success')
             emit('success')
         } else if ('error' in result) {
             const { message, fields } = getErrorMessage(result)
-            console.log('failure', message, fields, result)
             errors.value = fields
                 ? {
                       ...errors.value,
