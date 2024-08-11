@@ -52,6 +52,7 @@
                                 @endauth
                             </nav>
                         @endif
+                        {{ date('H:i:s') }}
                     </header>
 
                     <main class="mt-6">

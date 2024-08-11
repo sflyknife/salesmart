@@ -1,8 +1,67 @@
-import type { Client } from '@urql/vue'
-export { default } from './urql/plugin'
+import type { SSRData } from '@urql/vue'
+import { createClient, fetchExchange, ssrExchange } from '@urql/vue'
 
-declare module '#app' {
-    interface NuxtApp {
-        $urql: Client
+import { defineNuxtPlugin, useRuntimeConfig } from '#app'
+import { cacheExchange as graphCacheExchange } from '@urql/exchange-graphcache'
+import { makeDefaultStorage } from '@urql/exchange-graphcache/default-storage'
+import { ref } from 'vue'
+import schema from '~~/graphql/introspection'
+import type { GraphCacheConfig } from '~~/graphql/types'
+import { createAuthExchange } from '~/utils/urqlAuthExchange'
+
+// import { createAuthExchange } from './authExchange'
+
+const ssrKey = '__URQL_DATA__'
+
+export default defineNuxtPlugin((nuxt) => {
+    const { vueApp } = nuxt
+    const config = useRuntimeConfig()
+
+    const ssr = ssrExchange({
+        isClient: import.meta.client,
+    })
+    // when app is created in browser, restore SSR state from nuxt payload
+    if (import.meta.client) {
+        nuxt.hook('app:created', () => {
+            ssr.restoreData(nuxt.payload[ssrKey] as SSRData)
+        })
     }
-}
+
+    // when app has rendered in server, send SSR state to client
+    if (import.meta.server) {
+        nuxt.hook('app:rendered', () => {
+            nuxt.payload[ssrKey] = ssr.extractData()
+        })
+    }
+
+    const defaultStorage = import.meta.client
+        ? makeDefaultStorage({
+              maxAge: 7,
+              idbName: ssrKey,
+          })
+        : undefined
+
+    // use urql graphcache
+    const cacheConfig: GraphCacheConfig = {
+        schema,
+        keys: {},
+        resolvers: {},
+        storage: defaultStorage,
+    }
+    const cache = graphCacheExchange(cacheConfig)
+    console.log('config.app.GRAPHQL_ENDPOINT', config.app.GRAPHQL_ENDPOINT)
+
+    const client = createClient({
+        url: config.app.GRAPHQL_ENDPOINT,
+        exchanges: [
+            cache,
+            ssr, // Add `ssr` in front of the `fetchExchange`
+            // createAuthExchange(nuxt.ssrContext),
+            createAuthExchange(nuxt.ssrContext),
+            fetchExchange,
+        ],
+    })
+
+    nuxt.provide('urql', client)
+    vueApp.provide('$urql', ref(client))
+})

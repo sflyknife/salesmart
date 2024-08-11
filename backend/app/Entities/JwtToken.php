@@ -10,8 +10,10 @@ class JwtToken
 {
     protected string $alg;
     protected string $typ;
-
     protected array $payload;
+
+    protected $accessTokenTtl;
+    protected $refreshTokenTtl;
 
     public function __construct(
         string $sub,
@@ -19,12 +21,16 @@ class JwtToken
     ) {
         $this->alg = env('JWT_ALG', 'HS256');
         $this->typ = 'JWT';
+        $time = time();
+
+        $this-> accessTokenTtl = env('JWT_ACCESS_TOKEN_TTL', 15 * 60);
+        $this-> refreshTokenTtl = env('JWT_REFRESH_TOKEN_TTL', 7 * 24 * 3600);
 
         $this->payload = [
             'iss' => env('JWT_ISS') ?? env('APP_NAME'),
-            'exp' => time() + env('JWT_ACCESS_TOKEN_TTL', 15 * 60), // 15 minutes
-            'iat' => time(),
-            'nbf' => time(),
+            'exp' => $time + $this->accessTokenTtl, // 15 seconds
+            'iat' => $time,
+            'nbf' => $time,
             'sub' => $sub,
         ];
         $this->setScopes($scopes);
@@ -71,22 +77,29 @@ class JwtToken
         return json_encode($this->getHeader()) . '.' . json_encode($this->getPayload());
     }
 
+    public function refresh(): static
+    {
+        $time = time();
+        $this->setIssuedAt($time);
+        $this->setExpiration($time + $this->accessTokenTtl);
+        return $this;
+    }
+
     public function generateAccessToken(): string
     {
-        $payload = $this->getPayload() + [
-            'token_type' => 'access',
-        ];
+        $payload = $this->getPayload();
+        $payload['token_type'] = 'access';
         return JWT::encode($payload, env('JWT_SECRET'), $this->alg);
     }
 
     public function generateRefreshToken(): string
     {
-        $payload = $this->getPayload() + [
-            'token_type' => 'refresh',
-        ];
-        $payload['exp'] = time() + env('JWT_REFRESH_TOKEN_TTL', 7 * 24 * 3600); // 7 days
-        $payload['iat'] = time();
-        $payload['nbf'] = time();
+        $payload = $this->getPayload();
+        $payload['token_type'] = 'refresh';
+        $time = time();
+        $payload['exp'] = $time + $this->refreshTokenTtl;
+        $payload['iat'] = $time;
+        $payload['nbf'] = $time;
         return JWT::encode($payload, env('JWT_REFRESH_SECRET'), $this->alg);
     }
 

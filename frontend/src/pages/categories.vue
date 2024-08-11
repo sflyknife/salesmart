@@ -5,32 +5,46 @@
     const currentPage = ref(1)
 
     const { data, fetching, error, executeMutation: ping } = usePingMutation()
-    const { data: productData } = useProductsQuery({
+
+    const { data: productData } = await useProductsQuery({
         variables: {
             page: currentPage,
         },
     })
+
+    const { pause, resume, isActive } = useIntervalFn(
+        () => {
+            if (fetching.value) return
+            ping({})
+        },
+        2000,
+        {
+            immediate: false,
+        },
+    )
 </script>
 <template>
     <div class="h-screen w-screen bg-slate-800 text-slate-200">
         <div v-if="error" class="text-error-500">
             {{ error.message }}
         </div>
-        <div v-if="productData?.products">
-            <div>List of Products</div>
-            <ul>
-                <li
-                    v-for="product in productData.products.data"
-                    :key="product.id"
-                >
-                    {{ product.title }}
-                </li>
-            </ul>
-            <div>
-                Total Pages: {{ productData.products.paginatorInfo.total }}
+        <ClientOnly>
+            <div v-if="productData?.products">
+                <div>List of Products</div>
+                <ul>
+                    <li
+                        v-for="product in productData.products.data"
+                        :key="product.id"
+                    >
+                        {{ product.title }}
+                    </li>
+                </ul>
+                <div>
+                    Total Pages: {{ productData.products.paginatorInfo.total }}
+                </div>
             </div>
-        </div>
-        <ButtonsBaseButton :loading="fetching" @click="ping({})">
+        </ClientOnly>
+        <ButtonsBaseButton @click="isActive ? pause() : resume()">
             Ping
         </ButtonsBaseButton>
         <ul v-if="data">
