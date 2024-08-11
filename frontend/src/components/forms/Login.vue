@@ -1,8 +1,19 @@
 <script setup lang="ts">
     import { useLoginMutation } from '~~/graphql/mutations/login.hook'
+    const accessTokenCookie = useCookie('access_token')
+    const refreshTokenCookie = useCookie('refresh_token', {
+        maxAge: 60 * 60 * 24 * 7,
+    })
 
     const emit = defineEmits<{
-        success: []
+        success: [
+            {
+                id: number
+                email: string
+                firstName: string
+                lastName: string
+            },
+        ]
         failure: []
     }>()
 
@@ -41,7 +52,11 @@
         })
 
         if (result.data?.login) {
-            emit('success')
+            const { accessToken, refreshToken, user } = result.data.login
+            accessTokenCookie.value = accessToken
+            refreshTokenCookie.value = refreshToken
+
+            emit('success', user)
         } else {
             emit('failure')
         }

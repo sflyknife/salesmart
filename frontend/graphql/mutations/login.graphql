@@ -1,8 +1,12 @@
 mutation login($input: LoginInput!) {
   login(input: $input) {
-    id
-    email
-    firstName
-    lastName
+    accessToken
+    refreshToken
+    user {
+      id
+      email
+      firstName
+      lastName
+    }
   }
 }
