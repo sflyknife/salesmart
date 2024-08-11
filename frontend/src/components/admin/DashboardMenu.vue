@@ -36,13 +36,17 @@
         <div v-if="isAdmin">
             <SvgIcon class="inline-block mr-2" :icon="mdiAccountTieHat" /> Staff
         </div>
-        <div>
+        <NuxtLink
+            to="/dashboard/categories"
+            class="block"
+            active-class="font-bold"
+        >
             <SvgIcon
                 class="inline-block mr-2"
                 :icon="mdiFileTableBoxMultiple"
             />
             Categories
-        </div>
+        </NuxtLink>
         <div>
             <SvgIcon class="inline-block mr-2" :icon="mdiCubeOutline" />
             Products
