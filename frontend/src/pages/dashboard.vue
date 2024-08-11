@@ -11,7 +11,7 @@
 </script>
 <template>
     <div v-if="userStore.user" class="h-full pane pt-12">
-        <div class="flex flex-grow container h-full mx-auto">
+        <div class="flex flex-grow container h-full mx-auto pb-32">
             <div class="w-96 h-full mr-8">
                 <LazyCustomerDashboardMenu v-if="isCustomer" />
                 <LazyAdminDashboardMenu v-if="canAdmin" />
