@@ -56,9 +56,13 @@
                 </div>
                 <div class="grow"></div>
                 <div class="flex gap-6">
-                    <a href="#" class="link-primary hover:underline">Home</a>
-                    <a href="#" class="link-primary hover:underline"
-                        >Categories</a
+                    <NuxtLink to="/" class="link-primary hover:underline"
+                        >Home</NuxtLink
+                    >
+                    <NuxtLink
+                        href="/categories"
+                        class="link-primary hover:underline"
+                        >Categories</NuxtLink
                     >
                     <template v-if="!userStore.user">
                         <NuxtLink
@@ -76,9 +80,9 @@
                         <a href="#" class="link-primary">
                             <SvgIcon class="inline-block" :icon="mdiCart" />
                         </a>
-                        <a href="#" class="link-primary">
+                        <NuxtLink to="/dashboard" class="link-primary">
                             <SvgIcon class="inline-block" :icon="mdiAccount" />
-                        </a>
+                        </NuxtLink>
                     </template>
                 </div>
             </div>
