@@ -38,15 +38,17 @@ class Role extends Model
 
     protected $fillable = [
         'name',
+        'key',
+        'system',
     ];
 
     public function permissions()
     {
-        return $this->hasMany(Permission::class);
+        return $this->belongsToMany(Permission::class)->withTimestamps();
     }
 
     public function users()
     {
-        return $this->belongsToMany(User::class);
+        return $this->hasMany(User::class);
     }
 }
