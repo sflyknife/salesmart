@@ -1,0 +1,3 @@
+extend type Query {
+    categories: [Category!]! @paginate(defaultCount: 10)
+}
