@@ -25,6 +25,7 @@
     "graphql": "^16.9.0",
     "graphql-tag": "^2.12.6",
     "pinia": "^2.2.1",
+    "universal-cookie": "^7.2.0",
     "vue": "^3.4.29",
     "vue-router": "^4.3.3"
   },

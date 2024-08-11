@@ -9,7 +9,7 @@ use App\Entities\JwtToken;
 use App\Exceptions\InvalidInputException;
 use App\Models\User;
 
-final readonly class FreshToken
+final readonly class RefreshToken
 {
     /** @param  array{}  $args */
     public function __invoke(null $_, array $args)
@@ -20,6 +20,7 @@ final readonly class FreshToken
         if (!$token) {
             throw new InvalidInputException('Invalid fresh token.', 'INVALID_TOKEN');
         }
+        $token->refresh();
 
         return new AuthResult($token->generateAccessToken(), $token->generateRefreshToken(), User::findByUUID($token->getSubject()));
     }

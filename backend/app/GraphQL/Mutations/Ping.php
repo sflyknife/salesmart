@@ -2,6 +2,8 @@
 
 namespace App\GraphQL\Mutations;
 
+use App\Entities\JwtToken;
+
 final class Ping
 {
     /**
@@ -10,8 +12,10 @@ final class Ping
      */
     public function __invoke($_, array $args)
     {
+        $jwt = new JwtToken('ping');
+        $reParsed = JwtToken::parse($jwt->generateAccessToken());
         return [
-            'version'   => \app()->version(),
+            'version'   => (new JwtToken('ping'))->getExpiration() . ', ' . $reParsed->getExpiration(),
             'timestamp' => new \DateTime(),
         ];
     }

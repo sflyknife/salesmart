@@ -22,6 +22,6 @@ final readonly class Login
             'auth', 'offline_access',
         ]);
 
-        return new AuthResult($token->generateAccessToken(), $token->generateAccessToken(), $user);
+        return new AuthResult($token->generateAccessToken(), $token->generateRefreshToken(), $user);
     }
 }

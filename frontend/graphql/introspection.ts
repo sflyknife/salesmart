@@ -190,6 +190,29 @@ export default {
                         args: [],
                     },
                     {
+                        name: 'refreshToken',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'AuthResult',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'token',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'register',
                         type: {
                             kind: 'OBJECT',
