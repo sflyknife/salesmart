@@ -75,7 +75,7 @@
             <SvgIcon class="inline-block mr-2" :icon="mdiShieldKeyOutline" /> My
             Password
         </div>
-        <div>
+        <div @click="userStore.logout()">
             <SvgIcon class="inline-block mr-2" :icon="mdiExitToApp" />Log out
         </div>
     </div>
