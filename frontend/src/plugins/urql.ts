@@ -55,9 +55,9 @@ export default defineNuxtPlugin((nuxt) => {
         url: config.app.GRAPHQL_ENDPOINT,
         exchanges: [
             cache,
+            createAuthExchange(nuxt.ssrContext),
             ssr, // Add `ssr` in front of the `fetchExchange`
             // createAuthExchange(nuxt.ssrContext),
-            createAuthExchange(nuxt.ssrContext),
             fetchExchange,
         ],
     })

@@ -1,0 +1,4 @@
+input ProfileImageUploadInput {
+  image: Upload!
+  userId: Int! @rename(attribute: "user_id")
+}

@@ -11,5 +11,9 @@ fragment UserFragment on User {
   profile {
     userId
     phone
+    image {
+      id
+      path
+    }
   }
 }

@@ -238,6 +238,29 @@ export default {
                         args: [],
                     },
                     {
+                        name: 'profileImageUpload',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Profile',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'refreshToken',
                         type: {
                             kind: 'NON_NULL',
@@ -532,6 +555,15 @@ export default {
                 kind: 'OBJECT',
                 name: 'Profile',
                 fields: [
+                    {
+                        name: 'image',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Image',
+                            ofType: null,
+                        },
+                        args: [],
+                    },
                     {
                         name: 'phone',
                         type: {

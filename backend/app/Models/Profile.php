@@ -22,22 +22,22 @@ use Illuminate\Database\Eloquent\Model;
  * @property-read \App\Models\Image|null $image
  * @property-read \App\Models\Address|null $shippingAddress
  * @property-read \App\Models\User $user
- * @method static \Illuminate\Database\Eloquent\Builder|UserProfile newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|UserProfile newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|UserProfile query()
- * @method static \Illuminate\Database\Eloquent\Builder|UserProfile whereBillingAddressId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|UserProfile whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|UserProfile whereDeletedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|UserProfile whereFirstName($value)
- * @method static \Illuminate\Database\Eloquent\Builder|UserProfile whereImageId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|UserProfile whereLastName($value)
- * @method static \Illuminate\Database\Eloquent\Builder|UserProfile wherePhone($value)
- * @method static \Illuminate\Database\Eloquent\Builder|UserProfile whereShippingAddressId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|UserProfile whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|UserProfile whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Profile newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder|Profile newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder|Profile query()
+ * @method static \Illuminate\Database\Eloquent\Builder|Profile whereBillingAddressId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Profile whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Profile whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Profile whereFirstName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Profile whereImageId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Profile whereLastName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Profile wherePhone($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Profile whereShippingAddressId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Profile whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Profile whereUserId($value)
  * @mixin \Eloquent
  */
-class UserProfile extends Model
+class Profile extends Model
 {
     use HasFactory;
 

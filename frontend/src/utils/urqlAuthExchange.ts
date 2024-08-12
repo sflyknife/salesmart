@@ -50,12 +50,16 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
             async refreshAuth() {
                 const refreshToken = cookies.get('refresh_token')
 
-                cookies.remove('access_token', { path: '/' })
-                cookies.remove('refresh_token', { path: '/' })
+                if (ssrEvent) {
+                    deleteCookie(ssrEvent, 'access_token')
+                } else {
+                    cookies.remove('access_token', { path: '/' })
+                }
 
                 if (!refreshToken) {
                     return
                 }
+                console.log('freshing token')
 
                 const results = await utils.mutate<
                     RefreshTokenMutation,
@@ -63,13 +67,40 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
                 >(RefreshTokenDocument, {
                     token: refreshToken,
                 })
-                console.debug('Access token refreshed')
+
+                console.log('token refreshed')
+
+                if (ssrEvent) {
+                    deleteCookie(ssrEvent, 'refresh_token')
+                } else {
+                    cookies.remove('refresh_token', { path: '/' })
+                }
 
                 if (results.data?.refreshToken) {
                     const { accessToken, refreshToken } =
                         results.data.refreshToken
-                    cookies.set('access_token', accessToken, { path: '/' })
-                    cookies.set('refresh_token', refreshToken, { path: '/' })
+                    // cookies.set('access_token', accessToken, { path: '/' })
+                    setCookie(ssrEvent!, 'access_token', accessToken, {
+                        path: '/',
+                    })
+                    const decodedRefreshToken = jwtDecode(refreshToken)
+                    if (decodedRefreshToken) {
+                        if (ssrEvent) {
+                            setCookie(ssrEvent, 'refresh_token', refreshToken, {
+                                path: '/',
+                                expires: new Date(
+                                    decodedRefreshToken.exp * 1000,
+                                ),
+                            })
+                        } else {
+                            cookies.set('refresh_token', refreshToken, {
+                                path: '/',
+                                expires: new Date(
+                                    decodedRefreshToken.exp * 1000,
+                                ),
+                            })
+                        }
+                    }
                 }
             },
             willAuthError(operation) {
@@ -85,7 +116,9 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
                             def.selectionSet.selections.some((node) => {
                                 return (
                                     node.kind === 'Field' &&
-                                    node.name.value === 'login'
+                                    (node.name.value === 'login' ||
+                                        node.name.value === 'register' ||
+                                        node.name.value === 'refreshToken')
                                 )
                             })
                         )
@@ -97,18 +130,25 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
                     return false
                 }
 
+                console.log('willAuthError', decodedToken, operation)
+
                 if (!accessToken && refreshToken) {
+                    console.log('no access token, but refresh token exists')
                     const decodedRefreshToken = jwtDecode(refreshToken)
                     if (
                         !decodedRefreshToken ||
                         decodedRefreshToken.exp * 1000 > Date.now()
                     ) {
+                        console.log('refresh token valid')
                         return true
+                    } else {
+                        cookies.remove('refresh_token', { path: '/' })
                     }
                 }
                 return false
             },
             didAuthError(error) {
+                console.error('didAuthError', error)
                 return error.graphQLErrors.some((err) => {
                     return err.extensions?.code === 'FORBIDDEN'
                 })
