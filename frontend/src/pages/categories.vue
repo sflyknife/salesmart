@@ -1,58 +1,33 @@
 <script setup lang="ts">
-    import { usePingMutation } from '~~/graphql/mutations/ping.hook'
-    import { useProductsQuery } from '~~/graphql/queries/products.hook'
+    import { useCategoriesQuery } from '~~/graphql/queries/categories.hook'
 
-    const currentPage = ref(1)
-
-    const { data, fetching, error, executeMutation: ping } = usePingMutation()
-
-    const { data: productData } = await useProductsQuery({
+    const page = ref(1)
+    const { data, error } = await useCategoriesQuery({
         variables: {
-            page: currentPage,
+            page: page,
         },
     })
-
-    const { pause, resume, isActive } = useIntervalFn(
-        () => {
-            if (fetching.value) return
-            ping({})
-        },
-        2000,
-        {
-            immediate: false,
-        },
-    )
 </script>
 <template>
-    <div class="h-screen w-screen bg-slate-800 text-slate-200">
-        <div v-if="error" class="text-error-500">
-            {{ error.message }}
-        </div>
-        <ClientOnly>
-            <div v-if="productData?.products">
-                <div>List of Products</div>
+    <div class="h-full pane">
+        <div class="container mx-auto">
+            <h1 class="text-2xl font-medium my-8">Browse all Categories</h1>
+            <div v-if="error" class="text-error-500">
+                {{ error.message }}
+            </div>
+            <div v-if="data?.categories.data">
                 <ul>
                     <li
-                        v-for="product in productData.products.data"
+                        v-for="product in data.categories.data"
                         :key="product.id"
                     >
                         {{ product.title }}
                     </li>
                 </ul>
                 <div>
-                    Total Pages: {{ productData.products.paginatorInfo.total }}
+                    Total Pages: {{ data.categories.paginatorInfo.total }}
                 </div>
             </div>
-        </ClientOnly>
-        <ButtonsBaseButton @click="isActive ? pause() : resume()">
-            Ping
-        </ButtonsBaseButton>
-        <ul v-if="data">
-            <li><strong>Version:</strong> {{ data.ping.version }}</li>
-            <li>
-                <strong>Server Time:</strong>
-                {{ new Date(data.ping.timestamp) }}
-            </li>
-        </ul>
+        </div>
     </div>
 </template>
