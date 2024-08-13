@@ -20,7 +20,7 @@
         <div>
             <div class="pane-secondary aspect-square rounded-lg max-w-96">
                 <UploadedImage
-                    v-if="userStore.user.profile.image"
+                    v-if="userStore.user.profile?.image"
                     :src="userStore.user.profile.image.path"
                     alt="Profile Image"
                     class="rounded-lg w-full h-full block object-contain"
@@ -48,7 +48,7 @@
                 :profile="{
                     firstName: userStore.user!.firstName,
                     lastName: userStore.user!.lastName,
-                    phone: userStore.user!.profile?.phone,
+                    phone: userStore.user!.profile?.phone ?? '',
                 }"
             />
             <p class="text-right">
