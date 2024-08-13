@@ -3,6 +3,7 @@
         error?: string | boolean
         variant?: 'primary' | 'secondary'
         value?: string
+        size?: 'sm' | 'md' | 'lg'
     }>()
     const modelValue = defineModel<string>()
 
@@ -13,12 +14,13 @@
 <template>
     <input
         v-model="modelValue"
-        :class="
-            error
-                ? 'input-error'
-                : variant === 'secondary'
-                  ? 'input-secondary'
-                  : 'input-primary'
-        "
+        :class="{
+            'p-1': size === 'sm',
+            'p-2': size === 'md' || !size,
+            'p-3': size === 'lg',
+            'input-error': error,
+            'input-primary': (variant === 'primary' || !variant) && !error,
+            'input-secondary': variant === 'secondary' && !error,
+        }"
     />
 </template>

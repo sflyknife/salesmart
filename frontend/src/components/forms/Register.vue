@@ -74,7 +74,7 @@
     <form novalidate @submit.prevent="onSubmit" @keyup="onKeyup">
         <div class="grid grid-cols-[1fr,3fr] gap-x-4 gap-y-1 mb-4 items-center">
             <label class="label-primary" for="first-name">First Name</label>
-            <FormsInput
+            <ControlsInput
                 id="first-name"
                 type="text"
                 name="firstName"
@@ -91,7 +91,7 @@
         </div>
         <div class="grid grid-cols-[1fr,3fr] gap-x-4 gap-y-1 mb-4 items-center">
             <label class="label-primary" for="last-name">Last Name</label>
-            <FormsInput
+            <ControlsInput
                 id="last-name"
                 type="text"
                 name="lastName"
@@ -109,7 +109,7 @@
 
         <div class="grid grid-cols-[1fr,3fr] gap-x-4 gap-y-1 mb-4 items-center">
             <label class="label-primary" for="email">Email</label>
-            <FormsInput
+            <ControlsInput
                 id="email"
                 type="email"
                 name="email"
@@ -126,7 +126,7 @@
         </div>
         <div class="grid grid-cols-[1fr,3fr] gap-x-4 gap-y-1 mb-4 items-center">
             <label class="label-primary" for="password">Password</label>
-            <FormsInput
+            <ControlsInput
                 id="password"
                 type="password"
                 required
@@ -144,7 +144,7 @@
         </div>
         <div class="grid grid-cols-[1fr,3fr] gap-x-4 gap-y-1 mb-4 items-center">
             <label class="label-primary" for="password">Confirm Password</label>
-            <FormsInput
+            <ControlsInput
                 id="confirm-password"
                 type="password"
                 name="confirmPassword"
@@ -163,9 +163,9 @@
         <div v-if="errors.message" class="label-error text-sm text-right mb-2">
             {{ errors.message }}
         </div>
-        <ButtonsBaseButton type="submit" :loading="fetching" class="mb-2">
+        <ButtonsBase type="submit" :loading="fetching" class="mb-2">
             Register
-        </ButtonsBaseButton>
+        </ButtonsBase>
         <p class="mb-2 text-right text-sm">
             Already have an account? Click here to
             <NuxtLink to="/login" class="link-primary">Login</NuxtLink>.

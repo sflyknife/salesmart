@@ -12,7 +12,7 @@
 <template>
     <div class="h-full flex flex-col">
         <form class="flex" @submit.prevent>
-            <FormsInput
+            <ControlsInput
                 v-model="searchString"
                 name="Search"
                 placeholder="Search"
@@ -25,23 +25,23 @@
                 Search
             </button>
             <div class="flex-grow"></div>
-            <ButtonsBaseButton> New Customer </ButtonsBaseButton>
+            <ButtonsBase> New Customer </ButtonsBase>
         </form>
         <ClientOnly>
             <div class="flex flex-col flex-grow pt-4 text-sm">
                 <div
-                    class="grid grid-cols-[8rem,1fr,3fr,auto,auto] gap-4 border-b-primary-500/50 border-b-2 py-2 text-base"
+                    class="grid grid-cols-[8rem,1fr,3fr,auto,7rem] gap-4 border-b-primary-500/50 border-b-2 py-2 text-base"
                 >
                     <div></div>
                     <div>Name</div>
                     <div>Email</div>
                     <div>Reg Date</div>
-                    <div></div>
+                    <div>&nbsp;</div>
                 </div>
                 <div
                     v-for="customer in data?.customers.data"
                     :key="customer.id"
-                    class="grid grid-cols-[8rem,1fr,3fr,auto,auto] gap-4 border-b-primary-500/50 border-b py-2 items-center"
+                    class="grid grid-cols-[8rem,1fr,3fr,auto,7rem] gap-4 border-b-primary-500/50 border-b py-2 items-center"
                 >
                     <div class="text-secondary-500">
                         <UploadedImage
@@ -59,13 +59,13 @@
                         }}
                     </div>
                     <div class="text-right">
-                        <ButtonsIconButton
+                        <ButtonsIcon
                             size="sm"
                             :icon="mdiPencil"
                             :rounded="false"
                             class="rounded-l mr-[1px]"
                         />
-                        <ButtonsIconButton
+                        <ButtonsIcon
                             size="sm"
                             variant="error"
                             :icon="mdiTrashCanOutline"

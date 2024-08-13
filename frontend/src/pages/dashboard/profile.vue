@@ -35,11 +35,8 @@
                     <input type="file" name="file" class="mt-4" />
                 </div>
                 <div>
-                    <ButtonsBaseButton
-                        type="submit"
-                        size="sm"
-                        :loading="fetching"
-                        >Upload Photo</ButtonsBaseButton
+                    <ButtonsBase type="submit" size="sm" :loading="fetching"
+                        >Upload Photo</ButtonsBase
                     >
                 </div>
             </form>
@@ -55,13 +52,9 @@
                 }"
             />
             <p class="text-right">
-                <ButtonsBaseButton
-                    type="submit"
-                    class="mt-4"
-                    form="profile-form"
-                >
+                <ButtonsBase type="submit" class="mt-4" form="profile-form">
                     Update Profile
-                </ButtonsBaseButton>
+                </ButtonsBase>
             </p>
         </div>
     </div>

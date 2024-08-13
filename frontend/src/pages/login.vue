@@ -1,9 +1,9 @@
 <script setup lang="ts">
-    import type { User } from '~~/graphql/types'
+    import type { UserFragment } from '~~/graphql/fragments/user-fragment.hook'
 
     const router = useRouter()
     const userStore = useUserStore()
-    const onSuccess = (user: User) => {
+    const onSuccess = (user: UserFragment) => {
         userStore.setUser(user)
         router.push('/')
     }

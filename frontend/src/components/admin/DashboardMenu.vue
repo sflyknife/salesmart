@@ -31,11 +31,6 @@
         <NuxtLink to="/dashboard/customers" class="block relative">
             <SvgIcon class="inline-block mr-2" :icon="mdiAccountGroup" />
             Customer
-            <div
-                class="absolute right-4 top-2 w-6 h-6 bg-red-500/70 text-white rounded-full flex items-center justify-center"
-            >
-                1
-            </div>
         </NuxtLink>
         <div v-if="isAdmin">
             <SvgIcon class="inline-block mr-2" :icon="mdiAccountTieHat" /> Staff
@@ -55,11 +50,16 @@
             <SvgIcon class="inline-block mr-2" :icon="mdiCubeOutline" />
             Products
         </div>
-        <div>
+        <div class="relative">
             <SvgIcon
                 class="inline-block mr-2"
                 :icon="mdiCartArrowRight"
             />Orders
+            <div
+                class="absolute right-4 top-2 w-6 h-6 bg-red-500/70 text-white rounded-full flex items-center justify-center"
+            >
+                1
+            </div>
         </div>
         <div
             class="border-b m-2 border-b-primary-200 dark:border-b-primary-600"
