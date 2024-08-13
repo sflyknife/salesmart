@@ -1,7 +1,7 @@
 export const useAssetUrl = (path: MaybeRef<string>) => {
-    const runtimeConfig = useRuntimeConfig()
+    const getAssetUrl = useGetAssetUrl()
 
     return computed(() => {
-        return `${runtimeConfig.public.ASSET_URL_PREFIX}/${toValue(path)}`
+        return getAssetUrl(toValue(path))
     })
 }

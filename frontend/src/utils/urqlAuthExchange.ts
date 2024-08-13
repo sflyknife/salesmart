@@ -7,7 +7,6 @@ import {
     type RefreshTokenMutation,
     type RefreshTokenMutationVariables,
 } from '~~/graphql/mutations/refreshToken.hook'
-import Cookies from 'universal-cookie'
 import type { Operation } from '@urql/vue'
 
 const appendOperation = (operation: Operation): Operation => {
@@ -29,13 +28,12 @@ const appendOperation = (operation: Operation): Operation => {
 }
 export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
     return authExchange(async (utils) => {
-        const ssrEvent = ssrContext?.event
-        const cookies = new Cookies(ssrEvent?.node.req.headers.cookie)
+        const { accessToken, refreshToken } = readTokens(ssrContext)
 
         await Promise.resolve(null)
         return {
             addAuthToOperation(operation) {
-                const accessToken = cookies.get('access_token')
+                const accessToken = readTokens(ssrContext).accessToken
 
                 if (process.env.NODE_ENV === 'development') {
                     operation = appendOperation(operation)
@@ -48,13 +46,8 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
                 })
             },
             async refreshAuth() {
-                const refreshToken = cookies.get('refresh_token')
-
-                if (ssrEvent) {
-                    deleteCookie(ssrEvent, 'access_token')
-                } else {
-                    cookies.remove('access_token', { path: '/' })
-                }
+                const refreshToken = readTokens(ssrContext).refreshToken
+                removeAccessToken()
 
                 if (!refreshToken) {
                     return
@@ -70,67 +63,51 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
 
                 console.log('token refreshed')
 
-                if (ssrEvent) {
-                    deleteCookie(ssrEvent, 'refresh_token')
-                } else {
-                    cookies.remove('refresh_token', { path: '/' })
-                }
+                removeRefreshToken()
 
                 if (results.data?.refreshToken) {
                     const { accessToken, refreshToken } =
                         results.data.refreshToken
                     // cookies.set('access_token', accessToken, { path: '/' })
-                    setCookie(ssrEvent!, 'access_token', accessToken, {
-                        path: '/',
-                    })
-                    const decodedRefreshToken = jwtDecode(refreshToken)
-                    if (decodedRefreshToken) {
-                        if (ssrEvent) {
-                            setCookie(ssrEvent, 'refresh_token', refreshToken, {
-                                path: '/',
-                                expires: new Date(
-                                    decodedRefreshToken.exp * 1000,
-                                ),
-                            })
-                        } else {
-                            cookies.set('refresh_token', refreshToken, {
-                                path: '/',
-                                expires: new Date(
-                                    decodedRefreshToken.exp * 1000,
-                                ),
-                            })
-                        }
-                    }
+                    writeAccessToken(accessToken, ssrContext)
+                    writeRefreshToken(refreshToken, ssrContext)
                 }
             },
             willAuthError(operation) {
-                const accessToken = cookies.get('access_token')
-                const refreshToken = cookies.get('refresh_token')
-
-                const decodedToken = accessToken ? jwtDecode(accessToken) : null
+                const { decodedAccessToken } = readTokens(ssrContext)
+                const operationNames: string[] = []
                 if (
                     operation.kind === 'mutation' &&
                     operation.query.definitions.some((def) => {
                         return (
                             def.kind === 'OperationDefinition' &&
                             def.selectionSet.selections.some((node) => {
+                                if (node.kind === 'Field') {
+                                    operationNames.push(node.name.value)
+                                }
                                 return (
                                     node.kind === 'Field' &&
-                                    (node.name.value === 'login' ||
-                                        node.name.value === 'register' ||
-                                        node.name.value === 'refreshToken')
+                                    [
+                                        'login',
+                                        'register',
+                                        'refreshToken',
+                                    ].includes(node.name.value)
                                 )
                             })
                         )
                     })
                 ) {
+                    console.log('Filtered operation', operationNames)
                     return false
                 }
-                if (decodedToken && decodedToken.exp * 1000 > Date.now()) {
+                if (
+                    decodedAccessToken &&
+                    decodedAccessToken.exp * 1000 > Date.now()
+                ) {
                     return false
                 }
 
-                console.log('willAuthError', decodedToken, operation)
+                console.log('willAuthError')
 
                 if (!accessToken && refreshToken) {
                     console.log('no access token, but refresh token exists')
@@ -142,7 +119,7 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
                         console.log('refresh token valid')
                         return true
                     } else {
-                        cookies.remove('refresh_token', { path: '/' })
+                        removeRefreshToken()
                     }
                 }
                 return false
