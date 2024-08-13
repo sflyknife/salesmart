@@ -32,4 +32,21 @@ export default defineNuxtConfig({
             },
         },
     },
+    routeRules: {
+        '/dashboard/**': {
+            ssr: false,
+        },
+        '/dashboard': {
+            ssr: false,
+        },
+        '/shpping-cart': {
+            ssr: false,
+        },
+        '/checkout': {
+            ssr: false,
+        },
+        '/checkout/**': {
+            ssr: false,
+        },
+    },
 })
