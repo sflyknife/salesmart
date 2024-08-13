@@ -12,6 +12,10 @@
 
     const userStore = useUserStore()
     const isAdmin = computed(() => userStore.user?.role?.key === 'admin')
+    const logout = () => {
+        userStore.logout()
+        navigateTo('/login')
+    }
 </script>
 
 <template>
@@ -24,7 +28,7 @@
         <div
             class="border-b m-2 border-b-primary-200 dark:border-b-primary-600"
         ></div>
-        <div class="relative">
+        <NuxtLink to="/dashboard/customers" class="block relative">
             <SvgIcon class="inline-block mr-2" :icon="mdiAccountGroup" />
             Customer
             <div
@@ -32,7 +36,7 @@
             >
                 1
             </div>
-        </div>
+        </NuxtLink>
         <div v-if="isAdmin">
             <SvgIcon class="inline-block mr-2" :icon="mdiAccountTieHat" /> Staff
         </div>
@@ -75,7 +79,7 @@
             <SvgIcon class="inline-block mr-2" :icon="mdiShieldKeyOutline" /> My
             Password
         </div>
-        <div>
+        <div @click="logout">
             <SvgIcon class="inline-block mr-2" :icon="mdiExitToApp" />Log out
         </div>
     </div>

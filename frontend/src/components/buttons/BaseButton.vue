@@ -1,9 +1,18 @@
 <script setup lang="ts">
-    defineProps<{
-        loading?: boolean
-        variant?: 'primary' | 'secondary' | 'ai'
-        size?: 'sm' | 'md' | 'lg'
-    }>()
+    withDefaults(
+        defineProps<{
+            loading?: boolean
+            variant?: 'primary' | 'secondary' | 'ai'
+            size?: 'sm' | 'md' | 'lg'
+            rounded?: boolean
+        }>(),
+        {
+            loading: false,
+            variant: 'primary',
+            size: 'md',
+            rounded: true,
+        },
+    )
 </script>
 <template>
     <button
@@ -14,7 +23,7 @@
             'px-4 py-2': size === 'md' || !size,
             'px-2 py-1': size === 'sm',
             'px-6 py-3': size === 'lg',
-            rounded: true,
+            rounded,
         }"
         :disabled="loading"
     >

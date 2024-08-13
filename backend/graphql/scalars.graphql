@@ -3,3 +3,4 @@ scalar DateTimeTz @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\Da
 scalar DateTime @scalar(class: "App\\GraphQL\\Scalars\\DateTime")
 scalar Timestamp @scalar(class: "App\\GraphQL\\Scalars\\Timestamp")
 scalar Timezone @scalar(class: "App\\GraphQL\\Scalars\\Timezone")
+scalar Upload @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\Upload")

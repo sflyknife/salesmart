@@ -1,0 +1,34 @@
+<script setup lang="ts">
+    withDefaults(
+        defineProps<{
+            loading?: boolean
+            variant?: 'primary' | 'secondary' | 'ai' | 'error'
+            size?: 'sm' | 'md' | 'lg'
+            icon: string
+            rounded?: boolean
+        }>(),
+        {
+            loading: false,
+            variant: 'primary',
+            size: 'md',
+            rounded: true,
+        },
+    )
+</script>
+<template>
+    <button
+        :class="{
+            'button-primary': variant === 'primary' || !variant,
+            'button-secondary': variant === 'secondary',
+            'button-ai': variant === 'ai',
+            'button-error': variant === 'error',
+            'p-2': size === 'md' || !size,
+            'p-1.5': size === 'sm',
+            'p-3': size === 'lg',
+            rounded,
+        }"
+        :disabled="loading"
+    >
+        <SvgIcon :size="size" :icon="icon" />
+    </button>
+</template>

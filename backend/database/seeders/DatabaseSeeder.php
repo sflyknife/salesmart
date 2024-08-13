@@ -13,12 +13,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'first_name' => 'Shawn',
-            'last_name'  => 'Huang',
-            'email'      => 'shawn.huang@lincolnuni.ac.nz',
-        ]);
+        User::factory(10)->create();
     }
 }

@@ -1,0 +1,5 @@
+extend type Mutation {
+    profileImageUpload(
+        input: ProfileImageUploadInput!
+    ): Profile! @guard
+}

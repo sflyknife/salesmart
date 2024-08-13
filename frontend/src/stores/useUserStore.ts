@@ -3,36 +3,49 @@ import { useMeQuery } from '~~/graphql/queries/me.hook'
 import type { UserFragment } from '~~/graphql/fragments/user-fragment.hook'
 
 export const useUserStore = defineStore('user-store', () => {
-    const user = shallowRef<UserFragment | null>()
+    const user = shallowRef<UserFragment | null>(null)
     const authState = useState<boolean>('auth', () => shallowRef(false))
-    const accessToken = useCookie<string | null>('access_token')
-    const { executeQuery } = useMeQuery({
+
+    const { data: userData, executeQuery } = useMeQuery({
         variables: {},
+        requestPolicy: 'cache-first',
         pause: true,
     })
-
-    if (!user.value && accessToken.value) {
-        const token = jwtDecode(accessToken.value)
-        if (!token || token.exp < Date.now() / 1000) {
-            accessToken.value = ''
-            return
-        }
-        executeQuery().then((resp) => {
-            if (resp.data.value?.me) {
-                user.value = resp.data.value.me
-                authState.value = true
-            }
-        })
-    }
 
     const setUser = (newUser: UserFragment | null) => {
         user.value = newUser
         authState.value = Boolean(newUser)
     }
 
+    watch(userData, (newData) => {
+        if (newData?.me) {
+            console.log('me data changed')
+            setUser(newData.me)
+        }
+    })
+
+    const readonlyUser = computed(() => user.value)
+
+    const logout = () => {
+        setUser(null)
+        removeAccessToken()
+        removeRefreshToken()
+    }
+
+    const refreshUser = async () => {
+        await executeQuery().then((resp) => {
+            if (resp.data.value?.me) {
+                setUser(resp.data.value.me)
+            } else {
+                setUser(null)
+            }
+        })
+    }
+
     return {
-        user: computed(() => user.value),
+        user: readonlyUser,
         setUser,
-        accessToken,
+        logout,
+        refreshUser,
     }
 })

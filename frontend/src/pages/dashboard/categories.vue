@@ -14,7 +14,7 @@
                 Search
             </button>
             <div class="flex-grow"></div>
-            <ButtonsBaseButton> New Product </ButtonsBaseButton>
+            <ButtonsBaseButton> New Category </ButtonsBaseButton>
         </form>
         <ClientOnly>
             <div class="flex flex-col flex-grow pt-4">
