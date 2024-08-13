@@ -6,4 +6,5 @@ type User {
     email: String!
     role: Role
     profile: Profile
+    createdAt: Timestamp! @rename(attribute: "created_at")
 }
