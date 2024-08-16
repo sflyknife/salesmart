@@ -28,7 +28,11 @@
         <div
             class="border-b m-2 border-b-primary-200 dark:border-b-primary-600"
         ></div>
-        <NuxtLink to="/dashboard/customers" class="block relative">
+        <NuxtLink
+            to="/dashboard/customers"
+            class="block relative"
+            active-class="font-bold"
+        >
             <SvgIcon class="inline-block mr-2" :icon="mdiAccountGroup" />
             Customer
         </NuxtLink>
@@ -46,10 +50,14 @@
             />
             Categories
         </NuxtLink>
-        <div>
+        <NuxtLink
+            to="/dashboard/products"
+            class="block"
+            active-class="font-bold"
+        >
             <SvgIcon class="inline-block mr-2" :icon="mdiCubeOutline" />
             Products
-        </div>
+        </NuxtLink>
         <div class="relative">
             <SvgIcon
                 class="inline-block mr-2"
