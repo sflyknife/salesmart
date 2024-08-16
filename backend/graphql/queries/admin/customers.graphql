@@ -1,0 +1,4 @@
+extend type Query {
+    customers(input: CustomerSearchInput): [User!]!
+    @paginate(builder: "App\\GraphQL\\Queries\\Admin\\Customers", defaultCount: 10)
+}

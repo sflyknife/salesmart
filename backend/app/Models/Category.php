@@ -41,6 +41,7 @@ class Category extends Model
 
     protected $fillable = [
         'title',
+        'description',
         'primary_image_id',
         'sort_order',
     ];

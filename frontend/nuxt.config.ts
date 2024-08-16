@@ -21,12 +21,32 @@ export default defineNuxtConfig({
         app: {
             GRAPHQL_ENDPOINT: process.env.VITE_GRAPHQL_ENDPOINT,
         },
+        public: {
+            ASSET_URL_PREFIX: process.env.VITE_ASSET_URL,
+        },
     },
     app: {
         head: {
             bodyAttrs: {
                 class: 'bg-gray-100 dark:bg-gray-900',
             },
+        },
+    },
+    routeRules: {
+        '/dashboard/**': {
+            ssr: false,
+        },
+        '/dashboard': {
+            ssr: false,
+        },
+        '/shpping-cart': {
+            ssr: false,
+        },
+        '/checkout': {
+            ssr: false,
+        },
+        '/checkout/**': {
+            ssr: false,
         },
     },
 })

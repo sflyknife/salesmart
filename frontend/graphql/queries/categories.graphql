@@ -1,0 +1,18 @@
+query Categories ($first: Int, $page: Int) {
+    categories(first: $first, page: $page) {
+        data {
+            id
+            title
+            description
+            primaryImage {
+                id
+                path
+            }
+        }
+        paginatorInfo {
+            total
+            currentPage
+            lastPage
+        }
+    }
+}

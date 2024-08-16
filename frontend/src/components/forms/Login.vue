@@ -66,7 +66,7 @@
     <form @submit.prevent="onSubmit">
         <div class="grid grid-cols-[1fr,4fr] gap-x-4 gap-y-1 mb-4 items-center">
             <label class="label-primary" for="email">Email</label>
-            <FormsInput
+            <ControlsInput
                 id="email"
                 v-model="formData.email"
                 placeholder="email@exmple.com"
@@ -85,7 +85,7 @@
         </div>
         <div class="grid grid-cols-[1fr,4fr] gap-x-4 gap-y-1 mb-2 items-center">
             <label class="label-primary" for="password">Password</label>
-            <FormsInput
+            <ControlsInput
                 id="password"
                 v-model="formData.password"
                 type="password"
@@ -112,8 +112,8 @@
         <div v-if="errors.message" class="mb-2 text-sm label-error text-right">
             {{ errors.message }}
         </div>
-        <ButtonsBaseButton type="submit" :loading="fetching" class="mb-2"
-            >Login</ButtonsBaseButton
+        <ButtonsBase type="submit" :loading="fetching" class="mb-2"
+            >Login</ButtonsBase
         >
         <p class="text-sm text-right">
             New to Sale Smart?

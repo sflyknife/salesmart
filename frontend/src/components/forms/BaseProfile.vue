@@ -15,7 +15,7 @@
     <form name="profile" @submit.prevent="onSubmit">
         <div class="grid grid-cols-[1fr,3fr] gap-x-4 gap-y-1 mb-4 items-center">
             <label class="label-primary" for="first-name">First Name</label>
-            <FormsInput
+            <ControlsInput
                 id="first-name"
                 type="text"
                 name="firstName"
@@ -33,7 +33,7 @@
         </div>
         <div class="grid grid-cols-[1fr,3fr] gap-x-4 gap-y-1 mb-4 items-center">
             <label class="label-primary" for="last-name">Last Name</label>
-            <FormsInput
+            <ControlsInput
                 id="last-name"
                 type="text"
                 name="lastName"
@@ -52,7 +52,7 @@
         <!-- Phone number -->
         <div class="grid grid-cols-[1fr,3fr] gap-x-4 gap-y-1 mb-4 items-center">
             <label class="label-primary" for="phone">Phone</label>
-            <FormsInput
+            <ControlsInput
                 id="phone"
                 type="tel"
                 name="phone"

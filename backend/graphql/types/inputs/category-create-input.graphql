@@ -1,0 +1,5 @@
+input CategoryCreateInput {
+  title: String!
+  description: String!
+  image: Upload
+}

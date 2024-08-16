@@ -1,0 +1,6 @@
+extend type Mutation {
+    profileUpdate(
+        input: ProfileUpdateInput,
+        userId: Int @rename(attribute: "user_id")
+    ): User! @guard
+}

@@ -203,6 +203,29 @@ export default {
                 name: 'Mutation',
                 fields: [
                     {
+                        name: 'categoryCreate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Category',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'login',
                         type: {
                             kind: 'NON_NULL',
@@ -236,6 +259,29 @@ export default {
                             },
                         },
                         args: [],
+                    },
+                    {
+                        name: 'profileImageUpload',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Profile',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
                     },
                     {
                         name: 'refreshToken',
@@ -533,6 +579,15 @@ export default {
                 name: 'Profile',
                 fields: [
                     {
+                        name: 'image',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Image',
+                            ofType: null,
+                        },
+                        args: [],
+                    },
+                    {
                         name: 'phone',
                         type: {
                             kind: 'SCALAR',
@@ -577,6 +632,43 @@ export default {
                                         kind: 'SCALAR',
                                         name: 'Any',
                                     },
+                                },
+                            },
+                            {
+                                name: 'page',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'customers',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'UserPaginator',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'first',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
                                 },
                             },
                             {
@@ -689,6 +781,17 @@ export default {
                 name: 'User',
                 fields: [
                     {
+                        name: 'createdAt',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
                         name: 'email',
                         type: {
                             kind: 'NON_NULL',
@@ -747,6 +850,43 @@ export default {
                             kind: 'OBJECT',
                             name: 'Role',
                             ofType: null,
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
+                name: 'UserPaginator',
+                fields: [
+                    {
+                        name: 'data',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'LIST',
+                                ofType: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'OBJECT',
+                                        name: 'User',
+                                        ofType: null,
+                                    },
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'paginatorInfo',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'PaginatorInfo',
+                                ofType: null,
+                            },
                         },
                         args: [],
                     },

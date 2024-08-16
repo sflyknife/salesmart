@@ -44,7 +44,7 @@
                     <input
                         type="text"
                         placeholder="Search products..."
-                        class="input-primary rounded-l-lg"
+                        class="input-primary rounded-l-lg p-2"
                     />
                     <!-- Normal Search Button -->
                     <button class="button-primary px-3 py-2">
