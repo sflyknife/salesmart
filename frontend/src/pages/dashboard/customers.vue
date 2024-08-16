@@ -3,11 +3,21 @@
     import { useAdminCustomersQuery } from '~~/graphql/queries/admin/admin-customers.hook'
     import dayjs from 'dayjs'
     const searchString = ref('')
-    const { data, executeQuery } = useAdminCustomersQuery({})
+
+    const currentPage = useRoutePaginator()
+    const rows = 12
+    const { data, executeQuery, fetching } = useAdminCustomersQuery({
+        variables: {
+            page: currentPage,
+            first: rows,
+        },
+    })
 
     const onSearchClick = () => {
         executeQuery({ searchString: searchString.value })
     }
+    const rowClass =
+        'grid-cols-[8rem,1fr,3fr,auto,7rem] gap-4 border-b-primary-500/50 py-2 items-center'
 </script>
 <template>
     <div class="h-full flex flex-col">
@@ -29,63 +39,55 @@
         </form>
         <ClientOnly>
             <div class="flex flex-col flex-grow pt-4 text-sm">
-                <div
-                    class="grid grid-cols-[8rem,1fr,3fr,auto,7rem] gap-4 border-b-primary-500/50 border-b-2 py-2 text-base"
+                <LayoutGrid
+                    v-model:current-page="currentPage"
+                    :skeleton="{ cols: 5, rows, rowClass: 'h-28' }"
+                    :row-class="rowClass"
+                    :total-pages="data?.customers.paginatorInfo.lastPage"
+                    :fetching="fetching"
+                    :items="data?.customers.data"
+                    emtpy-text="No customers available."
                 >
-                    <div></div>
-                    <div>Name</div>
-                    <div>Email</div>
-                    <div>Reg Date</div>
-                    <div>&nbsp;</div>
-                </div>
-                <div
-                    v-for="customer in data?.customers.data"
-                    :key="customer.id"
-                    class="grid grid-cols-[8rem,1fr,3fr,auto,7rem] gap-4 border-b-primary-500/50 border-b py-2 items-center"
-                >
-                    <div class="text-secondary-500">
-                        <UploadedImage
-                            class="block w-full aspect-[4/3] object-contain bg-secondary-100 mix-blend-multiply rounded"
-                            :src="customer.profile?.image?.path"
-                        />
-                    </div>
-                    <div>{{ customer.firstName }} {{ customer.lastName }}</div>
-                    <div>{{ customer.email }}</div>
-                    <div>
-                        {{
-                            dayjs(customer.createdAt)
-                                .format('L LT')
-                                .toLowerCase()
-                        }}
-                    </div>
-                    <div class="text-right">
-                        <ButtonsIcon
-                            size="sm"
-                            :icon="mdiPencil"
-                            :rounded="false"
-                            class="rounded-l mr-[1px]"
-                        />
-                        <ButtonsIcon
-                            size="sm"
-                            variant="error"
-                            :icon="mdiTrashCanOutline"
-                            :rounded="false"
-                            class="rounded-r"
-                        />
-                    </div>
-                </div>
-                <div
-                    v-if="!data?.customers.data.length"
-                    class="text-center mb-2 py-4"
-                >
-                    No customers found.
-                </div>
-                <div class="flex-grow min-h-8"></div>
-                <div class="flex justify-center w-fu">
-                    <div class="w-8 h-8 pt-1 text-center pane-primary rounded">
-                        1
-                    </div>
-                </div>
+                    <template #header>
+                        <div></div>
+                        <div>Name</div>
+                        <div>Email</div>
+                        <div>Reg Date</div>
+                        <div>&nbsp;</div>
+                    </template>
+                    <template #default="{ item }">
+                        <div class="text-secondary-500">
+                            <UploadedImage
+                                class="block w-full aspect-[4/3] object-contain bg-secondary-100 mix-blend-multiply rounded"
+                                :src="item.profile?.image?.path"
+                            />
+                        </div>
+                        <div>{{ item.firstName }} {{ item.lastName }}</div>
+                        <div>{{ item.email }}</div>
+                        <div>
+                            {{
+                                dayjs(item.createdAt)
+                                    .format('L LT')
+                                    .toLowerCase()
+                            }}
+                        </div>
+                        <div class="justify-end flex items-center">
+                            <ButtonsIcon
+                                size="sm"
+                                :icon="mdiPencil"
+                                :rounded="false"
+                                class="rounded-l mr-[1px]"
+                            />
+                            <ButtonsIcon
+                                size="sm"
+                                variant="error"
+                                :icon="mdiTrashCanOutline"
+                                :rounded="false"
+                                class="rounded-r"
+                            />
+                        </div>
+                    </template>
+                </LayoutGrid>
             </div>
         </ClientOnly>
     </div>

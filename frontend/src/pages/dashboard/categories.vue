@@ -5,10 +5,11 @@
     import { mdiPencil, mdiTrashCanOutline } from '@mdi/js'
 
     const currentPage = useRoutePaginator()
+    const rows = 12
 
     const { data, executeQuery, fetching } = useAdminCategoriesQuery({
         variables: {
-            first: 20,
+            first: rows,
             page: currentPage,
         },
         requestPolicy: 'cache-and-network',
@@ -29,13 +30,14 @@
             categoryModalOpen.value = false
             executeQuery({
                 variables: {
-                    first: 20,
+                    first: rows,
+                    page: currentPage,
                 },
             })
         }
     }
     const rowClass =
-        'grid-cols-[8rem,1fr,3fr,6rem] border-b-primary-500/50 border-b py-2 gap-x-4'
+        'grid-cols-[8rem,1fr,3fr,6rem] border-b-primary-500/50 py-2 gap-x-4'
 </script>
 <template>
     <div class="h-full flex flex-col">
@@ -58,10 +60,10 @@
                 v-model:current-page="currentPage"
                 :skeleton="{
                     cols: 4,
-                    rows: 4,
+                    rows,
                 }"
                 :items="data?.categories.data"
-                :total-pages="10 || data?.categories.paginatorInfo.lastPage"
+                :total-pages="data?.categories.paginatorInfo.lastPage"
                 :fetching="fetching"
                 :row-class="rowClass"
             >

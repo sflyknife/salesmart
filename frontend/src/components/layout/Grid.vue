@@ -14,31 +14,40 @@
         skeleton?: {
             cols: number
             rows: number
+            rowClass?: string
         }
         totalPages?: number
+        emtpyText?: string
     }>()
     const currentPage = defineModel<number>('currentPage', {
         default: 1,
     })
 </script>
 <template>
-    <div class="grid" :class="rowClass">
+    <div class="grid border-b-2" :class="rowClass">
         <slot name="header" />
     </div>
     <LayoutGridSkeleton
-        v-if="fetching && skeleton"
+        v-if="skeleton && fetching"
         :rows="skeleton.rows"
         :cols="skeleton.cols"
-        :row-class="rowClass"
+        :row-class="[rowClass, skeleton.rowClass].join(' ')"
     />
-    <div v-for="item in items" :key="item.id" class="grid" :class="rowClass">
-        <slot :item="item" />
-    </div>
-    <div v-if="items?.length && !fetching" class="text-center mb-2 py-4">
-        <slot name="empty"> No items available. </slot>
+    <template v-if="!fetching">
+        <div
+            v-for="item in items"
+            :key="item.id"
+            class="grid border-b"
+            :class="rowClass"
+        >
+            <slot :item="item" />
+        </div>
+    </template>
+    <div v-if="!items?.length && !fetching" class="text-center mb-2 py-4">
+        <slot name="empty">{{ emtpyText ?? 'No items available' }}</slot>
     </div>
     <div class="flex-grow"></div>
-    <div v-if="items?.length" class="flex justify-center w-full">
+    <div v-if="items?.length" class="flex justify-center w-full mt-32">
         <LayoutPagination
             v-model="currentPage"
             :total-pages="totalPages ?? 0"
