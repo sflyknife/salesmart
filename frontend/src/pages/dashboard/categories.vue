@@ -3,9 +3,13 @@
     import { useCategoryCreateMutation } from '~~/graphql/mutations/product/categoryCreate.hook'
     import type { CategoryCreateInput } from '~~/graphql/types'
     import { mdiPencil, mdiTrashCanOutline } from '@mdi/js'
-    const { data, executeQuery } = useAdminCategoriesQuery({
+
+    const currentPage = useRoutePaginator()
+
+    const { data, executeQuery, fetching } = useAdminCategoriesQuery({
         variables: {
             first: 20,
+            page: currentPage,
         },
         requestPolicy: 'cache-and-network',
     })
@@ -30,7 +34,8 @@
             })
         }
     }
-    watch(data, (d) => console.log(d))
+    const rowClass =
+        'grid-cols-[8rem,1fr,3fr,6rem] border-b-primary-500/50 border-b py-2 gap-x-4'
 </script>
 <template>
     <div class="h-full flex flex-col">
@@ -49,29 +54,33 @@
             </ButtonsBase>
         </form>
         <ClientOnly>
-            <div class="flex flex-col flex-grow pt-4">
-                <div
-                    class="grid grid-cols-[8rem,1fr,3fr,6rem] border-b-primary-500/50 border-b-2 py-2 gap-x-4"
-                >
+            <LayoutGrid
+                v-model:current-page="currentPage"
+                :skeleton="{
+                    cols: 4,
+                    rows: 4,
+                }"
+                :items="data?.categories.data"
+                :total-pages="10 || data?.categories.paginatorInfo.lastPage"
+                :fetching="fetching"
+                :row-class="rowClass"
+            >
+                <template #header>
                     <div></div>
                     <div>Name</div>
                     <div>Description</div>
                     <div></div>
-                </div>
-                <div
-                    v-for="category in data?.categories.data"
-                    :key="category.id"
-                    class="grid grid-cols-[8rem,1fr,3fr,6rem] border-b-primary-500/50 border-b py-2 gap-x-4"
-                >
+                </template>
+                <template #default="{ item }">
                     <div>
                         <UploadedImage
                             class="aspect-[4/3] rounded object-cover"
-                            :src="category.primaryImage?.path"
+                            :src="item.primaryImage?.path"
                         />
                     </div>
-                    <div>{{ category.title }}</div>
+                    <div>{{ item.title }}</div>
                     <div class="text-sm">
-                        {{ category.description }}
+                        {{ item.description }}
                     </div>
                     <div class="text-right">
                         <ButtonsIcon
@@ -88,20 +97,9 @@
                             class="rounded-r"
                         />
                     </div>
-                </div>
-                <div
-                    v-if="!data?.categories.data.length"
-                    class="text-center mb-2 py-4"
-                >
-                    No categories found.
-                </div>
-                <div class="flex-grow"></div>
-                <div class="flex justify-center w-fu">
-                    <div class="w-8 h-8 pt-1 text-center pane-primary rounded">
-                        1
-                    </div>
-                </div>
-            </div>
+                </template>
+                <template #empty> No categories found. </template>
+            </LayoutGrid>
             <OverlaysDialog
                 v-model="categoryModalOpen"
                 title="New Category"
