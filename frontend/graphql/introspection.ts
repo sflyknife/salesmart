@@ -249,6 +249,26 @@ export default {
                         ],
                     },
                     {
+                        name: 'passwordUpdate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'AuthResult',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'ping',
                         type: {
                             kind: 'NON_NULL',
@@ -279,6 +299,33 @@ export default {
                                         kind: 'SCALAR',
                                         name: 'Any',
                                     },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'profileUpdate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'User',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                            {
+                                name: 'userId',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
                                 },
                             },
                         ],
@@ -485,6 +532,32 @@ export default {
                         args: [],
                     },
                     {
+                        name: 'images',
+                        type: {
+                            kind: 'LIST',
+                            ofType: {
+                                kind: 'NON_NULL',
+                                ofType: {
+                                    kind: 'OBJECT',
+                                    name: 'Image',
+                                    ofType: null,
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'live',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
                         name: 'onSale',
                         type: {
                             kind: 'NON_NULL',
@@ -520,6 +593,17 @@ export default {
                         type: {
                             kind: 'SCALAR',
                             name: 'Any',
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'slug',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
                         },
                         args: [],
                     },
@@ -614,6 +698,56 @@ export default {
                 name: 'Query',
                 fields: [
                     {
+                        name: 'adminProduct',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Product',
+                            ofType: null,
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminProducts',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'ProductPaginator',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'first',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'page',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'categories',
                         type: {
                             kind: 'NON_NULL',
@@ -691,6 +825,26 @@ export default {
                             },
                         },
                         args: [],
+                    },
+                    {
+                        name: 'product',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Product',
+                            ofType: null,
+                        },
+                        args: [
+                            {
+                                name: 'slug',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
                     },
                     {
                         name: 'products',

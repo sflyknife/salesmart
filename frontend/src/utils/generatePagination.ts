@@ -34,16 +34,6 @@ export const generatePagination = (
         }
         pagination.push(totalPages)
     }
-    console.log(
-        'currentPage',
-        currentPage,
-        'totalPages',
-        totalPages,
-        'maxVisibleItems',
-        maxVisibleItems,
-        'pagination',
-        pagination,
-    )
 
     return pagination
 }

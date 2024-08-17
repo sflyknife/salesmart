@@ -1,6 +1,6 @@
 <script setup lang="ts">
     import { mdiPencil, mdiTrashCanOutline } from '@mdi/js'
-    import { useAdminCustomersQuery } from '~~/graphql/queries/admin/admin-customers.hook'
+    import { useAdminCustomersQuery } from '~~/graphql/queries/admin/customers.hook'
     import dayjs from 'dayjs'
     const searchString = ref('')
 
@@ -56,9 +56,9 @@
                         <div>&nbsp;</div>
                     </template>
                     <template #default="{ item }">
-                        <div class="text-secondary-500">
+                        <div>
                             <UploadedImage
-                                class="block w-full aspect-[4/3] object-contain bg-secondary-100 mix-blend-multiply rounded"
+                                class="image-grid"
                                 :src="item.profile?.image?.path"
                             />
                         </div>

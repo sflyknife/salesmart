@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { useRefreshTokenMutation } from '~~/graphql/mutations/refreshToken.hook'
+    import { useRefreshTokenMutation } from '~~/graphql/mutations/refresh-token.hook'
 
     const { ssrContext } = useNuxtApp()
     const { decodedAccessToken, decodedRefreshToken, refreshToken } =

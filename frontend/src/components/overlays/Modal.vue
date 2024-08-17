@@ -2,7 +2,7 @@
     withDefaults(
         defineProps<{
             open: boolean
-            backdrop: boolean
+            backdrop?: boolean
         }>(),
         {
             backdrop: true,

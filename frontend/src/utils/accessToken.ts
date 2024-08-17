@@ -1,3 +1,5 @@
+import type { NuxtSSRContext } from '#app'
+
 export const readTokens = (ssrContext?: NuxtSSRContext) => {
     const cookies = universalCookies(ssrContext)
     const accessToken = cookies.get('access_token')

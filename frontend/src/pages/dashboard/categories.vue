@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    import { useAdminCategoriesQuery } from '~~/graphql/queries/admin/admin-categories.hook'
-    import { useCategoryCreateMutation } from '~~/graphql/mutations/product/categoryCreate.hook'
+    import { useAdminCategoriesQuery } from '~~/graphql/queries/admin/categories.hook'
+    import { useCategoryCreateMutation } from '~~/graphql/mutations/product/category-create.hook'
     import type { CategoryCreateInput } from '~~/graphql/types'
     import { mdiPencil, mdiTrashCanOutline } from '@mdi/js'
 
@@ -76,7 +76,7 @@
                 <template #default="{ item }">
                     <div>
                         <UploadedImage
-                            class="aspect-[4/3] rounded object-cover"
+                            class="image-grid"
                             :src="item.primaryImage?.path"
                         />
                     </div>

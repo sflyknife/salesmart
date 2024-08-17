@@ -1,0 +1,110 @@
+<script setup lang="ts">
+    import { mdiTagCheck, mdiTagOffOutline } from '@mdi/js'
+    import type { ProductListFragment } from '~~/graphql/fragments/product-list-fragment.hook'
+    import { useAdminProductsQuery } from '~~/graphql/queries/admin/products.hook'
+    const rows = 12
+    const currentPage = useRoutePaginator()
+    const baseUrl = '/dashboard/products'
+
+    const { data, fetching, error } = useAdminProductsQuery({
+        variables: {
+            first: rows,
+            page: currentPage,
+        },
+        requestPolicy: 'cache-and-network',
+    })
+    const router = useRouter()
+    const rowClass =
+        'grid-cols-[8rem,1fr,3fr,4rem,4rem,4rem,6rem] gap-4 py-2 border-b-primary-500/50 items-center'
+
+    const onRowAction = (
+        action: 'Edit' | 'Delete',
+        item: ProductListFragment,
+    ) => {
+        if (action === 'Edit') {
+            router.push(`${baseUrl}/${item.id}`)
+        }
+    }
+</script>
+<template>
+    <div>
+        <form class="flex" @submit.prevent>
+            <ControlsInput
+                name="Search"
+                placeholder="Search"
+                class="rounded-l-lg"
+            />
+            <button class="button-primary px-4 y-2 rounded-r-lg">Search</button>
+            <div class="flex-grow"></div>
+            <ButtonsBase @click="router.push(`${baseUrl}/new`)">
+                New Product
+            </ButtonsBase>
+        </form>
+        <LayoutGrid
+            v-model:current-page="currentPage"
+            :skeleton="{ cols: 5, rows, rowClass: 'h-28' }"
+            :row-class="rowClass"
+            :total-pages="data?.adminProducts.paginatorInfo.lastPage"
+            :fetching="fetching"
+            :items="data?.adminProducts.data"
+            emtpy-text="No products available."
+        >
+            <template #header>
+                <div></div>
+                <div>Name</div>
+                <div class="text-right">Price</div>
+                <div class="text-right">On Sale</div>
+                <div class="text-right">Sold</div>
+                <div class="text-right">Stock</div>
+                <div>&nbsp;</div>
+            </template>
+            <template #default="{ item }">
+                <div class="text-secondary-500 relative pane-secondary rounded">
+                    <UploadedImage
+                        :src="item.primaryImage?.path"
+                        :alt="item.title"
+                        class="image-grid"
+                    />
+                    <div
+                        class="absolute top-0 left-0 text-white text-xs rounded-tl rounded-br p-1 leading-none"
+                        :class="{
+                            'bg-green-500': item.live,
+                            'bg-red-500': !item.live,
+                        }"
+                    >
+                        {{ item.live ? 'Live' : 'Draft' }}
+                    </div>
+                </div>
+                <div>{{ item.title }}</div>
+                <div class="text-right">
+                    <LabelsMoney
+                        :value="item.salePrice || item.price"
+                    /><template v-if="item.salePrice">
+                        /
+                        <LabelsMoney
+                            v-if="item.salePrice"
+                            class="line-through"
+                            :value="item.price"
+                        />
+                    </template>
+                </div>
+                <div class="text-right">
+                    <SvgIcon
+                        :class="{
+                            'inline-block': true,
+                            'text-green-500': item.onSale,
+                            'text-red-500': !item.onSale,
+                        }"
+                        :icon="item.onSale ? mdiTagCheck : mdiTagOffOutline"
+                    />
+                </div>
+                <div class="text-right">{{ 0 }}</div>
+                <div class="text-right">{{ 0 }}</div>
+                <div class="flex items-center justify-end">
+                    <ButtonsRowActions @click="onRowAction($event, item)" />
+                </div>
+            </template>
+        </LayoutGrid>
+        {{ error?.message }}
+    </div>
+</template>

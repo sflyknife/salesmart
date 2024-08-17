@@ -5,7 +5,7 @@
         value?: string
         size?: 'sm' | 'md' | 'lg'
     }>()
-    const modelValue = defineModel<string>()
+    const modelValue = defineModel<string | number>()
 
     if (props.value) {
         modelValue.value = props.value

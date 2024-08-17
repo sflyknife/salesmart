@@ -1,23 +1,15 @@
-query Products (
-    $first: Int
-    $page: Int
- ) {
-  products(first: $first, page: $page) {
-    paginatorInfo {
-      total
-      currentPage
-      hasMorePages
-      lastPage
+#import ../fragments/product-list-fragment.graphql
+
+query Products($first: Int, $page: Int) {
+    products(first: $first, page: $page) {
+        paginatorInfo {
+            total
+            currentPage
+            hasMorePages
+            lastPage
+        }
+        data {
+            ...ProductListFragment
+        }
     }
-    data {
-      id
-      title
-      description
-      primaryImage {
-        id
-        title
-        path
-      }
-    }
-  }
 }

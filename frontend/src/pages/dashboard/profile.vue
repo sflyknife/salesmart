@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { useProfileImageUploadMutation } from '~~/graphql/mutations/profileImageUpload.hook'
+    import { useProfileImageUploadMutation } from '~~/graphql/mutations/profile-image-upload.hook'
     const userStore = useUserStore()
     const { executeMutation: uploadImage, fetching } =
         useProfileImageUploadMutation()
