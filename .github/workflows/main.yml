@@ -20,10 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Set up PHP ${{ matrix.php-version }}
-        uses: actions/setup-php@v3
+        uses: shivammathur/setup-php@v2
         with:
           php-version: "3.10"
           cache: "backend/vendor"
+          tools: php-cs-fixer:3.39, phpunit:10.4, composer:v2
       - name: Install PHP dependencies
         run: |
           cd backend
