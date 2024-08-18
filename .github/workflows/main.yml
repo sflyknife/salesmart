@@ -29,10 +29,9 @@ jobs:
         run: |
           cd backend
           composer install
-          composer update
 
       - name: Run php-cs
         run: |
-          php ./backend/vendor/bin/php-cs-fixer check --config=.php-cs-fixer.php --allow-risky=yes
+          php ./backend/vendor/bin/php-cs-fixer check --config=.php-cs-fixer.php --allow-risky=yes -v
           cd backend
           php artisan test
