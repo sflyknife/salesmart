@@ -46,4 +46,9 @@ class AuditTrail extends Model
         'new_values',
         'ip_address',
     ];
+
+    public function auditable()
+    {
+        return $this->morphTo();
+    }
 }

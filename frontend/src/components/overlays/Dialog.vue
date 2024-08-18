@@ -9,7 +9,7 @@
 <template>
     <OverlaysModal :open="open">
         <div
-            class="bg-secondary-50 dark:bg-secondary-700 p-4 rounded-lg min-w-80 w-fit shadow-lg shadow-secondary-700/30"
+            class="pane-secondary p-4 rounded-lg min-w-80 w-fit shadow-lg shadow-secondary-700/30"
             @click.stop
         >
             <slot name="header">

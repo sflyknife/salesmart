@@ -1,8 +1,10 @@
 <script setup lang="ts">
+    import { mdiLoading } from '@mdi/js'
+
     withDefaults(
         defineProps<{
             loading?: boolean
-            variant?: 'primary' | 'secondary' | 'ai'
+            variant?: 'primary' | 'secondary' | 'ai' | 'danger'
             size?: 'sm' | 'md' | 'lg'
             rounded?: boolean
         }>(),
@@ -20,13 +22,21 @@
             'button-primary': variant === 'primary' || !variant,
             'button-secondary': variant === 'secondary',
             'button-ai': variant === 'ai',
+            'button-error': variant === 'danger',
             'px-4 py-2': size === 'md' || !size,
             'px-2 py-1': size === 'sm',
             'px-6 py-3': size === 'lg',
+            relative: loading,
             rounded,
         }"
         :disabled="loading"
     >
         <slot></slot>
+        <div
+            v-if="loading"
+            class="absolute inset-0 flex items-center justify-center"
+        >
+            <SvgIcon :icon="mdiLoading" :size="size" class="animate-spin" />
+        </div>
     </button>
 </template>

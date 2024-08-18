@@ -1,0 +1,5 @@
+extend type Mutation {
+  adminShippingMethodDelete(id: Int!): Boolean!
+    @field(resolver: "App\\GraphQL\\Mutations\\Admin\\ShippingMethodDelete")
+    @guard
+}

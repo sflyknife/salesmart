@@ -1,1 +1,2 @@
 #import product/*.graphql
+#import admin/*.graphql

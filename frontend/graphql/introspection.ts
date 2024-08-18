@@ -86,6 +86,17 @@ export default {
                         args: [],
                     },
                     {
+                        name: 'slug',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
                         name: 'sortOrder',
                         type: {
                             kind: 'NON_NULL',
@@ -202,6 +213,72 @@ export default {
                 kind: 'OBJECT',
                 name: 'Mutation',
                 fields: [
+                    {
+                        name: 'adminCategoryDelete',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminProductDelete',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminShippingMethodDelete',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
                     {
                         name: 'categoryCreate',
                         type: {
@@ -597,6 +674,21 @@ export default {
                         args: [],
                     },
                     {
+                        name: 'shippingMethods',
+                        type: {
+                            kind: 'LIST',
+                            ofType: {
+                                kind: 'NON_NULL',
+                                ofType: {
+                                    kind: 'OBJECT',
+                                    name: 'ShippingMethod',
+                                    ofType: null,
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
                         name: 'slug',
                         type: {
                             kind: 'NON_NULL',
@@ -724,6 +816,36 @@ export default {
                             ofType: {
                                 kind: 'OBJECT',
                                 name: 'ProductPaginator',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'first',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'page',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminShippingMethods',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'ShippingMethodPaginator',
                                 ofType: null,
                             },
                         },
@@ -923,6 +1045,118 @@ export default {
                             ofType: {
                                 kind: 'SCALAR',
                                 name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
+                name: 'ShippingMethod',
+                fields: [
+                    {
+                        name: 'description',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'id',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'maxDistance',
+                        type: {
+                            kind: 'SCALAR',
+                            name: 'Any',
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'maxWeight',
+                        type: {
+                            kind: 'SCALAR',
+                            name: 'Any',
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'minTotal',
+                        type: {
+                            kind: 'SCALAR',
+                            name: 'Any',
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'price',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'title',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
+                name: 'ShippingMethodPaginator',
+                fields: [
+                    {
+                        name: 'data',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'LIST',
+                                ofType: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'OBJECT',
+                                        name: 'ShippingMethod',
+                                        ofType: null,
+                                    },
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'paginatorInfo',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'PaginatorInfo',
+                                ofType: null,
                             },
                         },
                         args: [],

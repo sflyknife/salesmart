@@ -39,6 +39,14 @@ jobs:
         run: |
           php ./backend/vendor/bin/php-cs-fixer check --config=.php-cs-fixer.php --allow-risky=yes
 
+      # - uses: ikalnytskyi/action-setup-postgres@v6
+      #   with:
+      #       username: ci
+      #       password: sw0rdfish
+      #       database: test
+      #       port: 34837
+      #       postgres-version: "14"
+      #     id: postgres
       - name: Run PHP unit tests
         run: |
           cd backend
