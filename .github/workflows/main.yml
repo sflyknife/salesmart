@@ -22,7 +22,7 @@ jobs:
       - name: Set up PHP ${{ matrix.php-version }}
         uses: shivammathur/setup-php@v2
         with:
-          php-version: "3.10"
+          php-version: "8.2"
           cache: "backend/vendor"
           tools: php-cs-fixer:3.39, phpunit:10.4, composer:v2
       - name: Install PHP dependencies
