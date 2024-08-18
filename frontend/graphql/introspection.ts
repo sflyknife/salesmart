@@ -258,6 +258,28 @@ export default {
                         ],
                     },
                     {
+                        name: 'adminShippingMethodDelete',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'categoryCreate',
                         type: {
                             kind: 'NON_NULL',

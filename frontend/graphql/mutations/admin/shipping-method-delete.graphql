@@ -1,0 +1,3 @@
+mutation AdminShippingMethodDelete($id: Int!) {
+    adminShippingMethodDelete(id: $id)
+}

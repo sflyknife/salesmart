@@ -1,18 +1,61 @@
 <script setup lang="ts">
     import { useRoutePaginator } from '#imports'
     import { mdiTruckCargoContainer } from '@mdi/js'
+    import { useAdminShippingMethodDeleteMutation } from '~~/graphql/mutations/admin/shipping-method-delete.hook'
     import { useAdminShippingMethodsQuery } from '~~/graphql/queries/admin/shipping-methods.hook'
     const currentPage = useRoutePaginator()
     const rowsPerPage = 20
 
-    const { data, fetching } = useAdminShippingMethodsQuery({
+    const {
+        data,
+        fetching,
+        executeQuery: fetchShippingMethods,
+    } = useAdminShippingMethodsQuery({
         variables: {
             first: rowsPerPage,
             page: currentPage,
         },
+        requestPolicy: 'cache-and-network',
     })
+    const { executeMutation: deleteShippingMethod } =
+        useAdminShippingMethodDeleteMutation()
+    const messageStore = useMessageStore()
+    const confirmationStore = useConfirmationStore()
     const rowClass =
-        'grid-cols-[1fr,3fr,6rem,6rem] border-b-primary-500/50 py-2 gap-x-4'
+        'grid-cols-[1fr,3fr,6rem,7rem] border-b-primary-500/50 py-2 gap-x-4'
+
+    const onDelete = (id: number) => {
+        confirmationStore.openConfirmation({
+            title: 'Delete Shipping Method',
+            content: 'Are you sure you want to delete this shipping method?',
+            actionText: 'Delete',
+            variant: 'danger',
+            callback: () => {
+                confirmationStore.busy = true
+                deleteShippingMethod({
+                    id,
+                })
+                    .then((resp) => {
+                        if (resp.data?.adminShippingMethodDelete) {
+                            messageStore.fireToastMessage({
+                                message: 'Shipping method deleted',
+                                type: 'success',
+                            })
+                            confirmationStore.close()
+                            fetchShippingMethods({
+                                variables: {
+                                    first: rowsPerPage,
+                                    page: currentPage,
+                                },
+                            })
+                        }
+                    })
+                    .finally(() => {
+                        confirmationStore.busy = false
+                    })
+            },
+        })
+    }
 </script>
 <template>
     <div class="h-full flex flex-col">
@@ -47,7 +90,7 @@
                 <template #header>
                     <div>Name</div>
                     <div>Description</div>
-                    <div>Price</div>
+                    <div class="text-right">Price</div>
                     <div></div>
                 </template>
                 <template #default="{ item }">
@@ -55,11 +98,11 @@
                     <div class="text-sm">
                         {{ item.description }}
                     </div>
-                    <div>
+                    <div class="text-right">
                         <LabelsMoney :value="item.price" />
                     </div>
                     <div class="text-right">
-                        <ButtonsRowActions />
+                        <ButtonsRowActions @delete="onDelete(item.id)" />
                     </div>
                 </template>
                 <template #empty> No shipping methods available. </template>

@@ -22,7 +22,7 @@ final readonly class ProductDelete
             throw new UnauthorizedException('You are not authorized to delete products');
         }
 
-        /** @var Product $category */
+        /** @var Product $product */
         $product = Product::find($id);
         if (!$product) {
             return true;
