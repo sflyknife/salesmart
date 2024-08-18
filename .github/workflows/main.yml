@@ -40,6 +40,7 @@ jobs:
           php ./backend/vendor/bin/php-cs-fixer check --config=.php-cs-fixer.php --allow-risky=yes
 
       - name: Run PHP unit tests
+        run: |
           cd backend
           php artisan key:generate
           php artisan test
