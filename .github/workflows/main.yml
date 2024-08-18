@@ -33,7 +33,6 @@ jobs:
 
       - name: Run php-cs
         run: |
+          php ./backend/vendor/bin/php-cs-fixer check --config=.php-cs-fixer.php --allow-risky=yes
           cd backend
-          php ./backend/vendor/bin/php-cs-fixer check --config=.php-cs-fixer.php --allow-risk
-y=yes
           php artisan test
