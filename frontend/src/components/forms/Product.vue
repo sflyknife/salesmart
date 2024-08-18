@@ -5,6 +5,9 @@
         price: number
         salePrice?: number | null
         onSale: boolean
+        category?: {
+            id: number
+        }
     }
     const props = defineProps<{
         product?: ProductData | null
@@ -38,6 +41,8 @@
             class="rounded"
             name="title"
         />
+        <label class="label-primary" for="category">Category:</label>
+        <ControlsCategorySelect v-model="formData.category" class="rounded" />
         <label class="label-primary" for="price">Price:</label>
         <ControlsMoneyInput
             id="price"

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\ModelSlug;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -43,6 +44,7 @@ class Product extends Model
 {
     use HasFactory;
     use SoftDeletes;
+    use ModelSlug;
 
     protected $fillable = [
         'title',
@@ -51,17 +53,6 @@ class Product extends Model
         'primary_image_id',
         'sort_order',
     ];
-
-    protected static function generateSlug(string $title, ?int $id = null): string
-    {
-        $slug = Str::slug($title);
-        $query = static::query()->withTrashed()->where('slug', 'like', "{$slug}%");
-        if ($id) {
-            $query->where('id', '!=', $id);
-        }
-        $count = $query->count();
-        return $count ? "{$slug}-{$count}" : $slug;
-    }
 
     public static function boot()
     {

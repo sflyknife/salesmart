@@ -2,6 +2,7 @@
 type Category {
     id: Int!
     title: String!
+    slug: String!
     description: String!
     sortOrder: Int! @rename(attribute: "sort_order")
 
