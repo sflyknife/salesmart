@@ -1,7 +1,10 @@
 <?php
 
 $finder = (new PhpCsFixer\Finder())
-    ->in(__DIR__)
+    ->exclude([
+        'storage', 'bootstrap', 'vendor',
+    ])
+    ->in(__DIR__ . '/backend')
 ;
 
 return (new PhpCsFixer\Config())
@@ -14,4 +17,5 @@ return (new PhpCsFixer\Config())
             'operators' => ['=>' => 'align_single_space_minimal'],
         ],
     ])
+    ->setFinder($finder)
 ;
