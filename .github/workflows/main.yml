@@ -1,0 +1,35 @@
+# .github/workflows/ci.yaml
+
+name: Continuous Integration
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php-version: ["8.2"]
+        node_version: ["20"]
+        composer_version: ["2.5.5"]
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP ${{ matrix.php-version }}
+        uses: actions/setup-php@v3
+        with:
+          php-version: "3.10"
+          cache: "backend/vendor"
+      - name: Install PHP dependencies
+        run: |
+          cd backend
+          composer install
+          composer update
+
+      - name: Run php-cs
+        run: |
+          ./vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.php --allow-risky=yes
