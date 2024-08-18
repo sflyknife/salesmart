@@ -1,0 +1,36 @@
+<script setup lang="ts">
+    import { useCategoriesQuery } from '~~/graphql/queries/categories.hook'
+    defineProps<{
+        size?: 'sm' | 'md' | 'lg'
+        variant?: 'primary' | 'secondary'
+        error?: string | boolean
+    }>()
+
+    const { data, fetching } = useCategoriesQuery({})
+    const value = defineModel<{ id: number }>()
+</script>
+<template>
+    <select
+        :class="{
+            'p-1': size === 'sm',
+            'p-2': size === 'md' || !size,
+            'p-3': size === 'lg',
+            'input-error': error,
+            'input-primary': (variant === 'primary' || !variant) && !error,
+            'input-secondary': variant === 'secondary' && !error,
+        }"
+    >
+        <option v-if="fetching" disabled>Loading...</option>
+        <template v-else>
+            <option v-if="!value" value="">Select Category</option>
+            <option
+                v-for="category in data?.categories.data"
+                :key="category.id"
+                :value="category.id"
+                :selected="category.id === value?.id"
+            >
+                {{ category.title }}
+            </option>
+        </template>
+    </select>
+</template>

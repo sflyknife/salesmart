@@ -21,9 +21,7 @@ final readonly class CategoryCreate
         $user = Auth::user();
 
         try {
-            $category = new Category();
-            $category->title = $input['title'];
-            $category->description = $input['description'];
+            $category = new Category($input);
             $category->sort_order = Category::all()->count() + 1;
             $category->save();
 

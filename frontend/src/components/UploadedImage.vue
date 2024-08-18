@@ -1,23 +1,24 @@
 <script setup lang="ts">
     import { mdiFileImageOutline } from '@mdi/js'
 
-    const props = defineProps<{
+    defineProps<{
         src?: string
         color?: string
+        alt?: string
+        objectFit?: 'contain' | 'cover' | 'fill' | 'none' | 'scale-down'
+        placeholderSize?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'fit'
     }>()
 
     const getAssetUrl = useGetAssetUrl()
-
-    const imageSrc = computed(() => {
-        // base64 svg string as default
-        const svg = encodeBase64(
-            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${props.color || '#888D94'}"><path d="${mdiFileImageOutline}" /></svg>`,
-        )
-        return props.src
-            ? getAssetUrl.value(props.src)
-            : 'data:image/svg+xml;base64,' + svg
-    })
 </script>
 <template>
-    <img :src="imageSrc" />
+    <picture>
+        <img v-if="src" class="w-full h-full" :src="getAssetUrl(src)" />
+        <SvgIcon
+            v-else
+            class="mx-auto"
+            :size="placeholderSize"
+            :icon="mdiFileImageOutline"
+        />
+    </picture>
 </template>

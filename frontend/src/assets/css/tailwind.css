@@ -94,3 +94,7 @@
     @apply file:hover:bg-primary-600 file:dark:hover:bg-primary-500 file:active:bg-primary-500 file:dark:active:bg-primary-600;
     @apply file:border-none file:px-2 file:py-1 file:text-sm file:cursor-pointer;
 }
+
+.image-grid {
+    @apply aspect-[4/3] object-cover rounded flex items-center overflow-hidden pane-secondary;
+}

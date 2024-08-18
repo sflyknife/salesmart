@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\ModelSlug;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -17,8 +18,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property \Illuminate\Support\Carbon|null $deleted_at
  * @property-read \App\Models\Image|null $primaryImage
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Product> $products
- * @property-read int|null $products_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\category> $categorys
+ * @property-read int|null $categorys_count
  * @method static \Illuminate\Database\Eloquent\Builder|Category newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Category newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Category onlyTrashed()
@@ -38,6 +39,7 @@ class Category extends Model
 {
     use HasFactory;
     use SoftDeletes;
+    use ModelSlug;
 
     protected $fillable = [
         'title',
@@ -46,13 +48,29 @@ class Category extends Model
         'sort_order',
     ];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($category) {
+            $category->slug = static::generateSlug($category->title);
+        });
+
+        static::updating(function ($category) {
+            if ($category->isDirty('title')) {
+                $category->slug = static::generateSlug($category->title, $category->id);
+                // Todo - Create a redirect for the old slug
+            }
+        });
+    }
+
     public function primaryImage()
     {
         return $this->belongsTo(Image::class, 'primary_image_id');
     }
 
-    public function products()
+    public function categorys()
     {
-        return $this->belongsToMany(Product::class);
+        return $this->belongsToMany(category::class);
     }
 }

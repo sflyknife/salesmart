@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Traits\ModelSlug;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 /**
  *
@@ -42,6 +44,7 @@ class Product extends Model
 {
     use HasFactory;
     use SoftDeletes;
+    use ModelSlug;
 
     protected $fillable = [
         'title',
@@ -50,6 +53,22 @@ class Product extends Model
         'primary_image_id',
         'sort_order',
     ];
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($product) {
+            $product->slug = static::generateSlug($product->title);
+        });
+
+        static::updating(function ($product) {
+            if ($product->isDirty('title')) {
+                $product->slug = static::generateSlug($product->title, $product->id);
+                // Todo - Create a redirect for the old slug
+            }
+        });
+    }
 
     public function primaryImage()
     {

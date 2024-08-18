@@ -44,7 +44,9 @@ export default defineNuxtPlugin((nuxt) => {
     // use urql graphcache
     const cacheConfig: GraphCacheConfig = {
         schema,
-        keys: {},
+        keys: {
+            Profile: (data) => data.userId!.toString(),
+        },
         resolvers: {},
         storage: defaultStorage,
     }

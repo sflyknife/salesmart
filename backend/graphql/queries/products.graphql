@@ -1,3 +1,5 @@
 extend type Query {
-    products: [Product!]! @paginate(defaultCount: 10)
+    products: [Product!]!
+        @where(key: "live", value: true)
+        @paginate(defaultCount: 10)
 }

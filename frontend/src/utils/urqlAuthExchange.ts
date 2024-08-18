@@ -1,12 +1,11 @@
 import type { NuxtSSRContext } from '#app'
 
 import { authExchange } from '@urql/exchange-auth'
-import { jwtDecode } from './jwtDecode'
 import {
     RefreshTokenDocument,
     type RefreshTokenMutation,
     type RefreshTokenMutationVariables,
-} from '~~/graphql/mutations/refreshToken.hook'
+} from '~~/graphql/mutations/refresh-token.hook'
 import type { Operation } from '@urql/vue'
 
 const appendOperation = (operation: Operation): Operation => {
@@ -28,8 +27,6 @@ const appendOperation = (operation: Operation): Operation => {
 }
 export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
     return authExchange(async (utils) => {
-        const { accessToken, refreshToken } = readTokens(ssrContext)
-
         await Promise.resolve(null)
         return {
             addAuthToOperation(operation) {
@@ -74,7 +71,8 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
                 }
             },
             willAuthError(operation) {
-                const { decodedAccessToken } = readTokens(ssrContext)
+                const { decodedAccessToken, decodedRefreshToken } =
+                    readTokens(ssrContext)
                 const operationNames: string[] = []
                 if (
                     operation.kind === 'mutation' &&
@@ -109,18 +107,14 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
 
                 console.log('willAuthError')
 
-                if (!accessToken && refreshToken) {
-                    console.log('no access token, but refresh token exists')
-                    const decodedRefreshToken = jwtDecode(refreshToken)
-                    if (
-                        !decodedRefreshToken ||
-                        decodedRefreshToken.exp * 1000 > Date.now()
-                    ) {
-                        console.log('refresh token valid')
-                        return true
-                    } else {
-                        removeRefreshToken()
-                    }
+                if (
+                    decodedRefreshToken &&
+                    decodedRefreshToken.exp * 1000 > Date.now()
+                ) {
+                    console.log('refresh token valid')
+                    return true
+                } else {
+                    removeRefreshToken()
                 }
                 return false
             },

@@ -13,6 +13,7 @@
             'w-6 h-6': size === 'md' || !size,
             'w-8 h-8': size === 'lg',
             'w-10 h-10': size === 'xl',
+            'w-[1em] h-[1em]': size === 'fit',
             'leading-none': true,
         }"
     >
