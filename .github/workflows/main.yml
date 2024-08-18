@@ -23,8 +23,13 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.2"
-          cache: "backend/vendor"
           tools: php-cs-fixer:3.39, phpunit:10.4, composer:v2
+      - name: Cache composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: backend/vendor
+          key: ${{ runner.os }}-composer-${{ matrix.php-version }}-${{ hashFiles('backend/composer.lock') }}
+
       - name: Install PHP dependencies
         run: |
           cd backend
@@ -32,6 +37,9 @@ jobs:
 
       - name: Run php-cs
         run: |
-          php ./backend/vendor/bin/php-cs-fixer check --config=.php-cs-fixer.php --allow-risky=yes -v
+          php ./backend/vendor/bin/php-cs-fixer check --config=.php-cs-fixer.php --allow-risky=yes
+
+      - name: Run PHP unit tests
           cd backend
+          php artisan key:generate
           php artisan test
