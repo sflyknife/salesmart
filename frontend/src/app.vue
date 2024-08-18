@@ -7,6 +7,7 @@
     const { executeMutation } = useRefreshTokenMutation()
 
     const userStore = useUserStore()
+    const confirmationStore = useConfirmationStore()
     if (
         (!decodedAccessToken || decodedAccessToken.exp < Date.now() / 1000) &&
         decodedRefreshToken &&
@@ -43,5 +44,25 @@
             <NuxtPage />
         </div>
         <LayoutFooter />
+        <OverlaysToaster />
+        <Teleport to="#teleports">
+            <OverlaysConfirmationDialog
+                v-model="confirmationStore.open"
+                :title="
+                    confirmationStore.confirmation?.title ?? 'Please confirm'
+                "
+                :message="confirmationStore.confirmation?.content"
+                :button-text="
+                    confirmationStore.confirmation?.actionText ?? 'Confirm'
+                "
+                :busy="confirmationStore.busy"
+                :button-variant="confirmationStore.confirmation?.variant"
+                @action="
+                    confirmationStore.confirmation?.callback?.(
+                        confirmationStore.close,
+                    )
+                "
+            />
+        </Teleport>
     </div>
 </template>

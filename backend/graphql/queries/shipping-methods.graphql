@@ -1,3 +1,0 @@
-extend type Query {
-    shippingMethods: [ShippingMethod!]! @paginate(defaultCount: 10)
-}

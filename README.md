@@ -7,6 +7,14 @@
   - frontend    # Vue + Nuxt + URQL + TailwindCSS
 ```
 
+## Environment Requirements
+1. PHP 8.2
+2. Composer
+3. Node.js 20
+4. PostgreSQL 15
+5. Redis
+6. Linux or MacOS or Windows + WSL2 (Debian)
+
 ## Setup
 1. Clone the repository
 2. Install dependencies

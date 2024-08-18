@@ -11,4 +11,5 @@ type Product {
 
     primaryImage: Image
     images: [Image!]
+    shippingMethods: [ShippingMethod!]
 }

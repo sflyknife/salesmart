@@ -1,33 +1,78 @@
 <script setup lang="ts">
-    import { mdiTagCheck, mdiTagOffOutline } from '@mdi/js'
+    import { mdiCubeOutline, mdiTagCheck, mdiTagOffOutline } from '@mdi/js'
     import type { ProductListFragment } from '~~/graphql/fragments/product-list-fragment.hook'
+    import { useAdminProductDeleteMutation } from '~~/graphql/mutations/admin/product-delete.hook'
     import { useAdminProductsQuery } from '~~/graphql/queries/admin/products.hook'
     const rows = 12
     const currentPage = useRoutePaginator()
     const baseUrl = '/dashboard/products'
 
-    const { data, fetching, error } = useAdminProductsQuery({
+    const { data, fetching, error, executeQuery } = useAdminProductsQuery({
         variables: {
             first: rows,
             page: currentPage,
         },
         requestPolicy: 'cache-and-network',
     })
+
+    const { executeMutation: deleteProduct } = useAdminProductDeleteMutation()
+    const confirmationStore = useConfirmationStore()
+    const messageStore = useMessageStore()
+
     const router = useRouter()
     const rowClass =
         'grid-cols-[8rem,1fr,3fr,4rem,4rem,4rem,6rem] gap-4 py-2 border-b-primary-500/50 items-center'
 
-    const onRowAction = (
-        action: 'Edit' | 'Delete',
-        item: ProductListFragment,
-    ) => {
-        if (action === 'Edit') {
-            router.push(`${baseUrl}/${item.id}`)
-        }
+    const onEdit = (item: ProductListFragment) => {
+        router.push(`${baseUrl}/${item.id}`)
+    }
+    const onDelete = (item: ProductListFragment) => {
+        confirmationStore.openConfirmation({
+            title: 'Delete Product',
+            content: 'Are you sure you want to delete this product?',
+            actionText: 'Delete',
+            variant: 'danger',
+            callback: (close) => {
+                confirmationStore.busy = true
+                deleteProduct({
+                    id: item.id,
+                })
+                    .then((resp) => {
+                        if (resp.data?.adminProductDelete) {
+                            messageStore.fireToastMessage({
+                                message: 'Product deleted successfully',
+                                type: 'success',
+                            })
+                            executeQuery({
+                                variables: {
+                                    first: rows,
+                                    page: currentPage,
+                                },
+                            })
+                            close()
+                        } else {
+                            throw new Error('Failed to delete product')
+                        }
+                        return resp
+                    })
+                    .catch(() => {
+                        messageStore.fireToastMessage({
+                            message: 'Failed to delete product',
+                            type: 'error',
+                        })
+                    })
+                    .finally(() => {
+                        confirmationStore.busy = false
+                    })
+            },
+        })
     }
 </script>
 <template>
     <div>
+        <AdminDashboardTitle :icon="mdiCubeOutline"
+            >Products</AdminDashboardTitle
+        >
         <form class="flex" @submit.prevent>
             <ControlsInput
                 name="Search"
@@ -101,7 +146,10 @@
                 <div class="text-right">{{ 0 }}</div>
                 <div class="text-right">{{ 0 }}</div>
                 <div class="flex items-center justify-end">
-                    <ButtonsRowActions @click="onRowAction($event, item)" />
+                    <ButtonsRowActions
+                        @delete="onDelete(item)"
+                        @edit="onEdit(item)"
+                    />
                 </div>
             </template>
         </LayoutGrid>

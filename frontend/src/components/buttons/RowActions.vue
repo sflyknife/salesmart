@@ -4,10 +4,13 @@
     defineProps<{
         disabled?: ButtonType[]
         hidden?: ButtonType[]
+        itemName?: string
+        busy?: boolean
     }>()
 
     defineEmits<{
-        click: [ButtonType]
+        edit: []
+        delete: []
     }>()
 </script>
 <template>
@@ -19,7 +22,7 @@
             :rounded="false"
             class="rounded-l mr-[1px]"
             :disabled="disabled?.includes('Edit')"
-            @click="$emit('click', 'Edit')"
+            @click="$emit('edit')"
         />
         <ButtonsIcon
             v-if="!hidden?.includes('Delete')"
@@ -29,7 +32,7 @@
             :rounded="false"
             :disabled="disabled?.includes('Delete')"
             class="rounded-r"
-            @click="$emit('click', 'Delete')"
+            @click="$emit('delete')"
         />
     </div>
 </template>

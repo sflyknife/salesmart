@@ -1,9 +1,9 @@
 type ShippingMethod {
-    id: Int!
-    title: String!
-    description: String!
-    price: Int!
-    minTotal: Int @rename(as: "min_total")
-    maxWeight: Int @rename(as: "max_weight")
-    maxDistance: Int @rename(as: "max_distance")
+  id: Int!
+  title: String!
+  description: String!
+  price: Int!
+  minTotal: Int @rename(attribute: "min_total")
+  maxWeight: Int @rename(attribute: "max_weight")
+  maxDistance: Int @rename(attribute: "max_distance")
 }
