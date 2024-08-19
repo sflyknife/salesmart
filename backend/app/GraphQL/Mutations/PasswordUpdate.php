@@ -20,7 +20,7 @@ final readonly class PasswordUpdate
         /** @var User $user */
         $user = Auth::user();
         $input = $args['input'];
-        if (!Hash::check($input['old_password'], $user->password)) {
+        if (!Hash::check($input['current_password'], $user->password)) {
             throw new UnauthorizedException('The old password is incorrect');
         }
         $user->update([

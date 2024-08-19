@@ -236,6 +236,62 @@ export default {
                         ],
                     },
                     {
+                        name: 'adminCustomerCreate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'User',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminCustomerUpdate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'User',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'adminProductDelete',
                         type: {
                             kind: 'NON_NULL',
@@ -1170,6 +1226,17 @@ export default {
                 fields: [
                     {
                         name: 'createdAt',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'disabled',
                         type: {
                             kind: 'NON_NULL',
                             ofType: {

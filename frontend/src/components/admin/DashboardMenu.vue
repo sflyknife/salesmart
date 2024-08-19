@@ -13,6 +13,7 @@
 
     const userStore = useUserStore()
     const isAdmin = computed(() => userStore.user?.role?.key === 'admin')
+    const passwordModalOpen = ref(false)
     const logout = () => {
         userStore.logout()
         navigateTo('/login')
@@ -92,12 +93,15 @@
             />
             My Profile
         </NuxtLink>
-        <div>
+        <div @click="passwordModalOpen = true">
             <SvgIcon class="inline-block mr-2" :icon="mdiShieldKeyOutline" /> My
             Password
         </div>
         <div @click="logout">
             <SvgIcon class="inline-block mr-2" :icon="mdiExitToApp" />Log out
         </div>
+        <Teleport to="#teleports">
+            <DialogsPasswordUpdate v-model="passwordModalOpen" />
+        </Teleport>
     </div>
 </template>

@@ -1,0 +1,5 @@
+mutation AdminCustomerUpdate($id: Int!, $input: AdminCustomerInput!) {
+    adminCustomerUpdate(id: $id, input: $input) {
+        ...UserFragment
+    }
+}

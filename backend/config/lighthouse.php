@@ -42,6 +42,7 @@ return [
 
             // Logs every incoming GraphQL query.
             // Nuwave\Lighthouse\Http\Middleware\LogGraphQLQueries::class,
+            \Illuminate\Http\Middleware\SetCacheHeaders::class,
         ],
 
         /*

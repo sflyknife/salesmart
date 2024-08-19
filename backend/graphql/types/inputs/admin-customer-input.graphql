@@ -1,0 +1,8 @@
+input AdminCustomerInput {
+  firstName: String @rename(attribute: "first_name")
+  lastName: String @rename(attribute: "last_name")
+  email: String
+  phone: String
+  disabled: Boolean
+  image: Upload
+}
