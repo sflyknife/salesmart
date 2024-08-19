@@ -1,9 +1,10 @@
 <?php
 
 return [
-    'paths'                    => ['graphql'],
+    'paths'                    => ['graphql', 'api/*'],
     'allowed_methods'          => ['*'],
-    'allowed_origins'          => ['*'],
+    'allowed_origins'          => ['*', 'localhost:3000'],
     'allowed_origins_patterns' => [],
     'allowed_headers'          => ['*'],
+    'supports_credentials'     => true,
 ];

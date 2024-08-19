@@ -1,7 +1,7 @@
 <script setup lang="ts">
     defineProps<{
         buttonText: string
-        buttonVariant?: 'primary' | 'secondary' | 'ai' | 'danger'
+        buttonVariant?: 'primary' | 'secondary' | 'ai' | 'danger' | 'warning'
         busy?: boolean
         title: string
     }>()

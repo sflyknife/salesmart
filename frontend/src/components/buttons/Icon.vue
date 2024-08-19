@@ -2,7 +2,7 @@
     withDefaults(
         defineProps<{
             loading?: boolean
-            variant?: 'primary' | 'secondary' | 'ai' | 'error'
+            variant?: 'primary' | 'secondary' | 'ai' | 'error' | 'warning'
             size?: 'sm' | 'md' | 'lg'
             icon: string
             rounded?: boolean
@@ -22,6 +22,7 @@
             'button-secondary': variant === 'secondary',
             'button-ai': variant === 'ai',
             'button-error': variant === 'error',
+            'button-warning': variant === 'warning',
             'p-2': size === 'md' || !size,
             'p-1.5': size === 'sm',
             'p-3': size === 'lg',

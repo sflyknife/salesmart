@@ -1,10 +1,11 @@
 ## Auto generated at 2024-07-25 10:39:07
 type User {
-    id: Int!
-    firstName: String! @rename(attribute: "first_name")
-    lastName: String! @rename(attribute: "last_name")
-    email: String!
-    role: Role
-    profile: Profile
-    createdAt: Timestamp! @rename(attribute: "created_at")
+  id: Int!
+  firstName: String! @rename(attribute: "first_name")
+  lastName: String! @rename(attribute: "last_name")
+  email: String!
+  role: Role
+  profile: Profile
+  disabled: Boolean!
+  createdAt: Timestamp! @rename(attribute: "created_at")
 }

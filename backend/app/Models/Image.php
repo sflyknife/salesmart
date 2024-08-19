@@ -69,6 +69,20 @@ class Image extends Model
         return $image;
     }
 
+    public function replaceImageFile(UploadedFile $file): string | null
+    {
+        $path = $file->storePublicly('images');
+        if (!$path) {
+            return null;
+        }
+
+        $path = $this->path;
+        $this->path = $path;
+        $this->filename = $file->getClientOriginalName();
+        $this->save();
+        return $path;
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);

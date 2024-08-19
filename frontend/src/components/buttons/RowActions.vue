@@ -14,16 +14,17 @@
     }>()
 </script>
 <template>
-    <div class="flex flex-nowrap">
+    <div class="grid grid-flow-col gap-x-[1px]">
         <ButtonsIcon
             v-if="!hidden?.includes('Edit')"
             size="sm"
             :icon="mdiPencil"
             :rounded="false"
-            class="rounded-l mr-[1px]"
+            class="rounded-l"
             :disabled="disabled?.includes('Edit')"
             @click="$emit('edit')"
         />
+        <slot />
         <ButtonsIcon
             v-if="!hidden?.includes('Delete')"
             size="sm"

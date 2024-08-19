@@ -1,7 +1,7 @@
 interface ConfirmationType {
     title: string
     content: string
-    variant?: 'primary' | 'secondary' | 'danger' | 'ai'
+    variant?: 'primary' | 'secondary' | 'danger' | 'ai' | 'warning'
     actionText?: string
     callback: (close: () => void) => void
 }
