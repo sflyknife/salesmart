@@ -956,6 +956,26 @@ export default {
                         ],
                     },
                     {
+                        name: 'category',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Category',
+                            ofType: null,
+                        },
+                        args: [
+                            {
+                                name: 'slug',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'customers',
                         type: {
                             kind: 'NON_NULL',

@@ -1,0 +1,11 @@
+query Category($slug: String!) {
+    category(slug: $slug) {
+        id
+        title
+        description
+        primaryImage {
+            id
+            path
+        }
+    }
+}
