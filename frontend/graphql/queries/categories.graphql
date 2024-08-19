@@ -1,8 +1,9 @@
-query Categories ($first: Int, $page: Int) {
+query Categories($first: Int, $page: Int) {
     categories(first: $first, page: $page) {
         data {
             id
             title
+            slug
             description
             primaryImage {
                 id
