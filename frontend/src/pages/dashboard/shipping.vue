@@ -102,6 +102,8 @@
                         <LabelsMoney :value="item.price" />
                     </div>
                     <ButtonsRowActions
+                        size="sm"
+                        rounded
                         class="w-fit justify-self-end"
                         @delete="onDelete(item.id)"
                     />

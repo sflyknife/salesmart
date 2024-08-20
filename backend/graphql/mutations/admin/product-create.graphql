@@ -1,0 +1,4 @@
+extend type Mutation {
+  adminProductCreate(input: ProductCreateInput!): Product!
+    @field(resolver: "App\\GraphQL\\Mutations\\Admin\\ProductCreate")
+}

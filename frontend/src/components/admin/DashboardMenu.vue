@@ -9,6 +9,7 @@
         mdiFileTableBoxMultiple,
         mdiShieldKeyOutline,
         mdiTruckCargoContainer,
+        mdiWarehouse,
     } from '@mdi/js'
 
     const userStore = useUserStore()
@@ -60,6 +61,10 @@
             <SvgIcon class="inline-block mr-2" :icon="mdiCubeOutline" />
             Products
         </NuxtLink>
+        <div>
+            <SvgIcon class="inline-block mr-2" :icon="mdiWarehouse" />
+            Warehouses
+        </div>
         <NuxtLink
             to="/dashboard/shipping"
             class="block"

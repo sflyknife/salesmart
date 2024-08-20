@@ -6,6 +6,7 @@
         variables: {
             slug: slug,
         },
+        requestPolicy: 'cache-and-network',
     })
     if (!data.value?.product) {
         throw createError({

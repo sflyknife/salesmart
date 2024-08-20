@@ -118,7 +118,11 @@
                             }}
                         </div>
                         <div class="justify-end flex items-center">
-                            <ButtonsRowActions :hidden="['Delete']">
+                            <ButtonsRowActions
+                                size="sm"
+                                rounded
+                                :hidden="['Delete']"
+                            >
                                 <ButtonsIcon
                                     :rounded="false"
                                     size="sm"

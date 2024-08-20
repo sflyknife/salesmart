@@ -133,6 +133,8 @@
                     </div>
                     <div class="text-right">
                         <ButtonsRowActions
+                            size="sm"
+                            rounded
                             item-name="category"
                             @edit="onEdit"
                             @delete="onDelete(item.id)"

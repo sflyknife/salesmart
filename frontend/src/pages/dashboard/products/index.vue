@@ -147,6 +147,8 @@
                 <div class="text-right">{{ 0 }}</div>
                 <div class="flex items-center justify-end">
                     <ButtonsRowActions
+                        size="sm"
+                        rounded
                         @delete="onDelete(item)"
                         @edit="onEdit(item)"
                     />

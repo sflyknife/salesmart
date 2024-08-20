@@ -1,8 +1,12 @@
 <script setup lang="ts">
     import type { ProductData } from '~/components/forms/Product.vue'
-    import { useAdminProductUpdateMutation } from '~~/graphql/queries/admin/product-update.hook'
+    import { useAdminProductCreateMutation } from '~~/graphql/mutations/admin/product-create.hook'
+    import { useAdminProductUpdateMutation } from '~~/graphql/mutations/admin/product-update.hook'
     import { useAdminProductQuery } from '~~/graphql/queries/admin/product.hook'
-    import type { ProductUpdateInput } from '~~/graphql/types'
+    import type {
+        ProductCreateInput,
+        ProductUpdateInput,
+    } from '~~/graphql/types'
 
     const route = useRoute()
     const id = route.params.id as string
@@ -17,8 +21,9 @@
         pause: isNaN(Number(id)),
         requestPolicy: 'cache-and-network',
     })
-
-    const { executeMutation: updateProduct, fetching: uploading } =
+    const { executeMutation: createProduct, fetching: creating } =
+        useAdminProductCreateMutation()
+    const { executeMutation: updateProduct, fetching: updating } =
         useAdminProductUpdateMutation()
 
     const saveProduct = async (
@@ -58,22 +63,39 @@
             updatingImage.value = false
         })
     }
+
     const onProductSubmit = (data: ProductData) => {
         const categoryId = data.categoryId
         if (categoryId) {
             delete data.categoryId
         }
-        console.log({ ...data })
-        const input: ProductUpdateInput = {
-            ...data,
+        if (id === 'new') {
+            if (!categoryId) return
+
+            const input: ProductCreateInput = {
+                ...data,
+                categories: [categoryId],
+            }
+            if (primaryImage.value) {
+                input.primaryImage = primaryImage.value
+            }
+            if (!Object.keys(input).length) {
+                return
+            }
+            createProduct({ input })
+        } else {
+            const input: ProductUpdateInput = {
+                ...data,
+            }
+            if (categoryId) {
+                input.categories = [categoryId]
+            }
+
+            if (!Object.keys(input).length) {
+                return
+            }
+            saveProduct(input)
         }
-        if (categoryId) {
-            input.categories = [categoryId]
-        }
-        if (!Object.keys(input).length) {
-            return
-        }
-        saveProduct(input)
     }
 
     watch(
@@ -95,13 +117,19 @@
             <div class="w-full aspect-square max-w-96">
                 <FormsImageUploadForm
                     rounded
+                    size="sm"
                     :image-src="data?.adminProduct?.primaryImage?.path"
-                    :with-button="Boolean(id)"
-                    :uploading="updatingImage"
+                    :with-button="id !== 'new'"
+                    :updating="updatingImage"
                     @submit.prevent="onImageSubmit"
                     @update:image="primaryImage = $event"
                 />
             </div>
+            <ProductChecklist
+                v-if="data?.adminProduct"
+                class="max-w-96"
+                :product="data?.adminProduct"
+            />
         </div>
         <div>
             <FormsProduct
@@ -112,12 +140,17 @@
             />
             <div class="mt-4 text-end">
                 <ButtonsBase
-                    :loading="uploading && !updatingImage"
+                    :loading="(updating && !updatingImage) || creating"
                     form="product-details-form"
                 >
                     {{ data?.adminProduct ? 'Update' : 'Create' }} Product
                 </ButtonsBase>
             </div>
+            <FormsProductStocks
+                v-if="data?.adminProduct"
+                class="mt-4 border-t border-primary-300 dark:border-primary-600 pt-4"
+                :product="data?.adminProduct"
+            />
         </div>
     </div>
 </template>

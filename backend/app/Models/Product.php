@@ -52,9 +52,10 @@ class Product extends Model
         'title',
         'description',
         'price',
+        'sale_price',
+        'on_sale',
         'primary_image_id',
         'sort_order',
-        'on_sale',
     ];
 
     public static function boot()

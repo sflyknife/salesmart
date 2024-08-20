@@ -121,6 +121,7 @@
                     :loading="uploading"
                     :disabled="!imagePath || !rawImage"
                     class="text-nowrap rounded-r"
+                    :size="size"
                     >{{
                         buttonText || (imageSrc ? 'Update' : 'Upload')
                     }}</ButtonsBase
