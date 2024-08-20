@@ -55,6 +55,17 @@ export default {
                         args: [],
                     },
                     {
+                        name: 'isPublic',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
                         name: 'phone',
                         type: {
                             kind: 'SCALAR',
@@ -1633,6 +1644,17 @@ export default {
                     },
                     {
                         name: 'id',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'slug',
                         type: {
                             kind: 'NON_NULL',
                             ofType: {

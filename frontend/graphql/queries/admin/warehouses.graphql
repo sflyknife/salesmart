@@ -1,3 +1,4 @@
+#import '../../fragments/warehouse-fragment.graphql'
 query Warehouses($first: Int!, $page: Int!) {
     adminWarehouses(first: $first, page: $page) {
         paginatorInfo {
@@ -6,20 +7,7 @@ query Warehouses($first: Int!, $page: Int!) {
             lastPage
         }
         data {
-            id
-            title
-            description
-
-            address {
-                id
-                title
-                address1
-                address2
-                city
-                suburb
-                region
-                postcode
-            }
+            ...WarehouseFragment
         }
     }
 }

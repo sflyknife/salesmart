@@ -3,6 +3,7 @@ type Warehouse {
   id: Int!
   title: String!
   description: String!
+  slug: String!
 
   address: Address
 }

@@ -61,10 +61,10 @@
             <SvgIcon class="inline-block mr-2" :icon="mdiCubeOutline" />
             Products
         </NuxtLink>
-        <div>
+        <NuxtLink to="/dashboard/warehouses">
             <SvgIcon class="inline-block mr-2" :icon="mdiWarehouse" />
             Warehouses
-        </div>
+        </NuxtLink>
         <NuxtLink
             to="/dashboard/shipping"
             class="block"

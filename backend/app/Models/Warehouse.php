@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\ModelSlug;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -30,12 +31,31 @@ class Warehouse extends Model
 {
     use HasFactory;
     use SoftDeletes;
+    use ModelSlug;
 
     protected $fillable = [
         'title',
         'description',
         'address_id',
+        'slug',
     ];
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($warehouse) {
+            $warehouse->slug = static::generateSlug($warehouse->title);
+        });
+
+        static::updating(function ($warehouse) {
+            if ($warehouse->isDirty('title')) {
+                $warehouse->slug = static::generateSlug($warehouse->title);
+                $warehouse->slug = static::generateSlug($warehouse->title, $warehouse->id);
+            }
+        });
+    }
+
 
     public function address()
     {

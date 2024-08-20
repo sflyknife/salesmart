@@ -60,6 +60,10 @@ class Address extends Model
         'region',
         'phone',
         'postcode',
-        'user_id',
     ];
+
+    public function targetable()
+    {
+        return $this->morphTo();
+    }
 }
