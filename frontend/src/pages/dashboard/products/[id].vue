@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import type { ProductData } from '~/components/forms/Product.vue'
     import { useAdminProductUpdateMutation } from '~~/graphql/queries/admin/product-update.hook'
     import { useAdminProductQuery } from '~~/graphql/queries/admin/product.hook'
     import type { ProductUpdateInput } from '~~/graphql/types'
@@ -57,29 +58,18 @@
             updatingImage.value = false
         })
     }
-    const onProductSubmit = (e: SubmitEvent) => {
-        const form = e.target as HTMLFormElement
-        const formData = new FormData(form)
-        const input: ProductUpdateInput = {}
-        console.log(formData)
-        if (primaryImage.value) {
-            input.primaryImage = primaryImage.value
+    const onProductSubmit = (data: ProductData) => {
+        const categoryId = data.categoryId
+        if (categoryId) {
+            delete data.categoryId
         }
-        if (formData.get('title')) {
-            input.title = formData.get('title') as string
+        console.log({ ...data })
+        const input: ProductUpdateInput = {
+            ...data,
         }
-        if (formData.get('description')) {
-            input.description = formData.get('description') as string
+        if (categoryId) {
+            input.categories = [categoryId]
         }
-        if (formData.get('price')) {
-            input.price = Math.floor(Number(formData.get('price')) * 100)
-        }
-        if (formData.get('salePrice')) {
-            input.salePrice = Math.floor(
-                Number(formData.get('salePrice')) * 100,
-            )
-        }
-        input.onSale = Boolean(formData.get('onSale'))
         if (!Object.keys(input).length) {
             return
         }
@@ -118,7 +108,7 @@
                 id="product-details-form"
                 :product="data?.adminProduct"
                 :fetching="fetching"
-                @submit.prevent="onProductSubmit"
+                @submit="onProductSubmit"
             />
             <div class="mt-4 text-end">
                 <ButtonsBase

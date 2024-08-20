@@ -26,7 +26,12 @@
     const onImageFileChange = (e: Event) => {
         const target = e.target as HTMLInputElement
         const file = target.files?.[0]
-        if (!file) return
+        if (!file) {
+            imagePath.value = props.imageSrc
+            rawImage.value = false
+            emit('update:image', null)
+            return
+        }
         const reader = new FileReader()
         rawImage.value = true
         reader.onload = (e) => {
@@ -114,7 +119,7 @@
                     type="submit"
                     :rounded="false"
                     :loading="uploading"
-                    :disabled="!imagePath && !rawImage"
+                    :disabled="!imagePath || !rawImage"
                     class="text-nowrap rounded-r"
                     >{{
                         buttonText || (imageSrc ? 'Update' : 'Upload')

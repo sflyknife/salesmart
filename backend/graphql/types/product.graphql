@@ -1,15 +1,16 @@
 ## Auto generated at 2024-07-26 23:14:24
 type Product {
-    id: Int!
-    title: String!
-    slug: String!
-    description: String!
-    price: Int!
-    salePrice: Int @rename(attribute: "sale_price")
-    onSale: Boolean! @rename(attribute: "on_sale")
-    live: Boolean!
+  id: Int!
+  title: String!
+  slug: String!
+  description: String!
+  price: Int!
+  salePrice: Int @rename(attribute: "sale_price")
+  onSale: Boolean! @rename(attribute: "on_sale")
+  liveAt: Timestamp @rename(attribute: "live_at")
 
-    primaryImage: Image
-    images: [Image!]
-    shippingMethods: [ShippingMethod!]
+  categories: [Category!]!
+  primaryImage: Image
+  images: [Image!]
+  shippingMethods: [ShippingMethod!]
 }

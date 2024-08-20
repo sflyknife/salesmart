@@ -113,11 +113,11 @@
                     <div
                         class="absolute top-0 left-0 text-white text-xs rounded-tl rounded-br p-1 leading-none"
                         :class="{
-                            'bg-green-500': item.live,
-                            'bg-red-500': !item.live,
+                            'bg-green-500': item.liveAt,
+                            'bg-red-500': !item.liveAt,
                         }"
                     >
-                        {{ item.live ? 'Live' : 'Draft' }}
+                        {{ item.liveAt ? 'Live' : 'Draft' }}
                     </div>
                 </div>
                 <div>{{ item.title }}</div>

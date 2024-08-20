@@ -1,4 +1,4 @@
-query Category($slug: String!) {
+query Category($slug: String!, $first: Int!, $page: Int!) {
     category(slug: $slug) {
         id
         title
@@ -6,6 +6,16 @@ query Category($slug: String!) {
         primaryImage {
             id
             path
+        }
+        products(first: $first, page: $page) {
+            paginatorInfo {
+                total
+                currentPage
+                lastPage
+            }
+            data {
+                ...ProductFragment
+            }
         }
     }
 }

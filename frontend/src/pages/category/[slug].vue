@@ -3,9 +3,15 @@
     const route = useRoute()
     const slug = route.params.slug as string
     const messageStore = useMessageStore()
+
+    const currentPage = useRoutePaginator()
+    const rows = 12
+
     const { data, error } = await useCategoryQuery({
         variables: {
             slug: slug,
+            page: currentPage,
+            first: rows,
         },
     })
     if (error.value) {
@@ -14,9 +20,15 @@
             type: 'error',
         })
     }
+    if (!data.value?.category) {
+        throw createError({
+            statusCode: 404,
+            message: 'Category not found',
+        })
+    }
 </script>
 <template>
-    <div class="pane h-full">
+    <div v-if="data?.category" class="pane h-full">
         <div class="container mx-auto">
             <div class="py-8">
                 <NuxtLink href="/" class="link-primary underline"
@@ -27,14 +39,27 @@
                     >Categories</NuxtLink
                 >
                 /
-                {{ data!.category!.title }}
+                {{ data.category.title }}
             </div>
             <h1 class="text-6xl label-primary mb-8">
-                {{ data!.category!.title }}
+                {{ data.category.title }}
             </h1>
             <p>
-                {{ data!.category!.description }}
+                {{ data.category.description }}
             </p>
+            <div class="grid grid-cols-4 gap-8 my-12">
+                <ProductFeatured
+                    v-for="product in data.category.products.data"
+                    :key="product.slug"
+                    :product="product"
+                    variant="primary"
+                />
+            </div>
+            <LayoutPagination
+                v-model="currentPage"
+                class="w-fit mx-auto"
+                :total-pages="data.category.products.paginatorInfo.lastPage"
+            />
         </div>
     </div>
 </template>

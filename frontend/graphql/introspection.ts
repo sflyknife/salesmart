@@ -86,6 +86,43 @@ export default {
                         args: [],
                     },
                     {
+                        name: 'products',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'ProductPaginator',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'first',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                            {
+                                name: 'page',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'slug',
                         type: {
                             kind: 'NON_NULL',
@@ -673,6 +710,24 @@ export default {
                 name: 'Product',
                 fields: [
                     {
+                        name: 'categories',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'LIST',
+                                ofType: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'OBJECT',
+                                        name: 'Category',
+                                        ofType: null,
+                                    },
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
                         name: 'description',
                         type: {
                             kind: 'NON_NULL',
@@ -710,13 +765,10 @@ export default {
                         args: [],
                     },
                     {
-                        name: 'live',
+                        name: 'liveAt',
                         type: {
-                            kind: 'NON_NULL',
-                            ofType: {
-                                kind: 'SCALAR',
-                                name: 'Any',
-                            },
+                            kind: 'SCALAR',
+                            name: 'Any',
                         },
                         args: [],
                     },
@@ -1093,6 +1145,13 @@ export default {
                                         kind: 'SCALAR',
                                         name: 'Any',
                                     },
+                                },
+                            },
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
                                 },
                             },
                             {

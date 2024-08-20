@@ -5,6 +5,8 @@ input ProductUpdateInput {
   onSale: Boolean @rename(attribute: "on_sale")
   description: String
 
+  categories: [Int!]
+
   primaryImageId: Int
   primaryImage: Upload
 }

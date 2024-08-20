@@ -1,5 +1,9 @@
 query AdminProduct($id: Int!) {
     adminProduct(id: $id) {
         ...ProductFragment
+        liveAt
+        categories {
+            id
+        }
     }
 }

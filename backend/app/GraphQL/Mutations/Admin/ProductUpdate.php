@@ -36,6 +36,10 @@ final readonly class ProductUpdate
                     $product->primaryImage()->associate($image);
                 }
             }
+            $categories = $input['categories'] ?? null;
+            if ($categories) {
+                $product->categories()->sync($categories);
+            }
 
             $product->save();
             DB::commit();
