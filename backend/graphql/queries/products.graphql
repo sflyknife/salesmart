@@ -1,5 +1,4 @@
 extend type Query {
-    products: [Product!]!
-        @where(key: "live", value: true)
-        @paginate(defaultCount: 10)
+  products(input: ProductSearchInput): [Product!]!
+    @paginate(builder: "App\\GraphQL\\Queries\\Products", defaultCount: 10)
 }

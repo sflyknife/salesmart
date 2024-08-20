@@ -1,0 +1,21 @@
+query Category($slug: String!, $first: Int!, $page: Int!) {
+    category(slug: $slug) {
+        id
+        title
+        description
+        primaryImage {
+            id
+            path
+        }
+        products(first: $first, page: $page) {
+            paginatorInfo {
+                total
+                currentPage
+                lastPage
+            }
+            data {
+                ...ProductFragment
+            }
+        }
+    }
+}

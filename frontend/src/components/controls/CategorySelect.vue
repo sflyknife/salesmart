@@ -4,14 +4,22 @@
         size?: 'sm' | 'md' | 'lg'
         variant?: 'primary' | 'secondary'
         error?: string | boolean
+        borderless?: boolean
     }>()
 
     const { data, fetching } = useCategoriesQuery({})
-    const value = defineModel<{ id: number }>()
+    const value = defineModel<number>()
+    const onChange = (e: Event) => {
+        const target = e.target as HTMLSelectElement
+        if (target.value) {
+            value.value = Number(target.value)
+        }
+    }
 </script>
 <template>
     <select
         :class="{
+            border: !borderless,
             'p-1': size === 'sm',
             'p-2': size === 'md' || !size,
             'p-3': size === 'lg',
@@ -19,6 +27,7 @@
             'input-primary': (variant === 'primary' || !variant) && !error,
             'input-secondary': variant === 'secondary' && !error,
         }"
+        @change="onChange"
     >
         <option v-if="fetching" disabled>Loading...</option>
         <template v-else>
@@ -27,7 +36,7 @@
                 v-for="category in data?.categories.data"
                 :key="category.id"
                 :value="category.id"
-                :selected="category.id === value?.id"
+                :selected="category.id === value"
             >
                 {{ category.title }}
             </option>

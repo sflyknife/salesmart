@@ -86,6 +86,43 @@ export default {
                         args: [],
                     },
                     {
+                        name: 'products',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'ProductPaginator',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'first',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                            {
+                                name: 'page',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'slug',
                         type: {
                             kind: 'NON_NULL',
@@ -236,6 +273,62 @@ export default {
                         ],
                     },
                     {
+                        name: 'adminCustomerCreate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'User',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminCustomerUpdate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'User',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'adminProductDelete',
                         type: {
                             kind: 'NON_NULL',
@@ -247,6 +340,36 @@ export default {
                         args: [
                             {
                                 name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminProductUpdate',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Product',
+                            ofType: null,
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'input',
                                 type: {
                                     kind: 'NON_NULL',
                                     ofType: {
@@ -587,6 +710,24 @@ export default {
                 name: 'Product',
                 fields: [
                     {
+                        name: 'categories',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'LIST',
+                                ofType: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'OBJECT',
+                                        name: 'Category',
+                                        ofType: null,
+                                    },
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
                         name: 'description',
                         type: {
                             kind: 'NON_NULL',
@@ -624,13 +765,10 @@ export default {
                         args: [],
                     },
                     {
-                        name: 'live',
+                        name: 'liveAt',
                         type: {
-                            kind: 'NON_NULL',
-                            ofType: {
-                                kind: 'SCALAR',
-                                name: 'Any',
-                            },
+                            kind: 'SCALAR',
+                            name: 'Any',
                         },
                         args: [],
                     },
@@ -900,6 +1038,26 @@ export default {
                         ],
                     },
                     {
+                        name: 'category',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Category',
+                            ofType: null,
+                        },
+                        args: [
+                            {
+                                name: 'slug',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'customers',
                         type: {
                             kind: 'NON_NULL',
@@ -987,6 +1145,13 @@ export default {
                                         kind: 'SCALAR',
                                         name: 'Any',
                                     },
+                                },
+                            },
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
                                 },
                             },
                             {
@@ -1170,6 +1335,17 @@ export default {
                 fields: [
                     {
                         name: 'createdAt',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'disabled',
                         type: {
                             kind: 'NON_NULL',
                             ofType: {

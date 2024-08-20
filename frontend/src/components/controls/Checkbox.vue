@@ -4,11 +4,21 @@
     defineProps<{
         name?: string
         id?: string
+        variant?: 'primary' | 'secondary' | 'ai' | 'error'
     }>()
     const checked = defineModel<boolean>()
 </script>
 <template>
-    <span class="inline-block overflow-hidden" @click="checked = !checked">
+    <span
+        class="inline-block overflow-hidden"
+        :class="{
+            'label-primary': variant === 'primary' || !variant,
+            'label-secondary': variant === 'secondary',
+            'label-ai': variant === 'ai',
+            'label-error': variant === 'error',
+        }"
+        @click="checked = !checked"
+    >
         <input
             :id="id"
             v-model="checked"

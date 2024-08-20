@@ -5,6 +5,7 @@
         value?: string
         size?: 'sm' | 'md' | 'lg'
         fileType?: 'image' | 'generic' | 'pdf'
+        borderless?: boolean
     }>()
 
     const accept = computed(() => {
@@ -20,14 +21,13 @@
 <template>
     <input
         type="file"
+        class="block file:h-full"
         :class="{
-            'p-1': size === 'sm',
-            'p-1.5': size === 'md' || !size,
-            'p-2': size === 'lg',
+            border: !borderless,
             'input-primary': (variant === 'primary' || !variant) && !error,
-            'input-secondary': variant === 'secondary' && !error,
-            'input-ai': variant === 'ai' && !error,
-            'input-error': error,
+            'file:px-4 file:text-base': size === 'md' || !size,
+            'file:px-2 file:text-sm': size === 'sm',
+            'file:px-6 file:text-lg': size === 'lg',
             'file-primary': variant === 'primary' || !variant,
             'file-secondary': variant === 'secondary',
             'file-ai': variant === 'ai',

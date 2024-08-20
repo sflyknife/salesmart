@@ -21,6 +21,7 @@ final readonly class Customers
                 logger('role');
                 $query->where('key', 'customer');
             });
+
         if ($search) {
             $query = $query->where(function (Builder $query) use ($search) {
                 logger('search');

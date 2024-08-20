@@ -18,6 +18,10 @@ final readonly class Login
             throw new InvalidInputException('Username or password is incorrect.', 'INVALID_CREDENTIALS');
         }
         $user = Auth::guard('web')->user();
+        if ($user->disabled) {
+            throw new InvalidInputException('Your account is suspended, please contact the administrator.', 'ACCOUNT_SUSPENDED');
+        }
+
         $token = new JwtToken($user->uuid, [
             'auth', 'offline_access',
         ]);

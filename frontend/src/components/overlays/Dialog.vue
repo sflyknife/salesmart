@@ -35,6 +35,7 @@
                 <div class="flex justify-end w-full">
                     <slot name="buttons" :close="() => (open = false)">
                         <ButtonsBase @click="open = false"> Close </ButtonsBase>
+                        <slot name="primaryButton" @close="open = false" />
                     </slot>
                 </div>
             </slot>

@@ -31,6 +31,11 @@
     @apply enabled:hover:bg-red-600 enabled:dark:hover:bg-red-500 enabled:active:bg-red-500 enabled:dark:active:bg-red-600 transition-colors;
     @apply disabled:opacity-50 disabled:cursor-not-allowed;
 }
+.button-warning {
+    @apply bg-yellow-500 text-white dark:bg-yellow-400;
+    @apply enabled:hover:bg-yellow-600 enabled:dark:hover:bg-yellow-500 enabled:active:bg-yellow-500 enabled:dark:active:bg-yellow-600 transition-colors;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+}
 
 .link-primary {
     @apply text-primary-500 dark:text-primary-400 hover:text-primary-600 dark:hover:text-primary-500;
@@ -51,22 +56,22 @@
 }
 
 .input-primary {
-    @apply bg-white dark:bg-primary-700/90 text-primary-800 dark:text-primary-100 placeholder-primary-200 dark:placeholder-primary-600 border;
+    @apply bg-white dark:bg-primary-700/90 text-primary-800 dark:text-primary-100 placeholder-primary-200 dark:placeholder-primary-600;
     @apply border-primary-300 dark:border-primary-600 focus:outline-none focus:border-primary-500 dark:focus:border-primary-400 focus:ring focus:ring-primary-200 dark:focus:ring-primary-700 focus:ring-opacity-50;
 }
 
 .input-secondary {
-    @apply bg-white dark:bg-secondary-700/90 text-secondary-800 dark:text-secondary-100 placeholder-secondary-200 dark:placeholder-secondary-600 border;
+    @apply bg-white dark:bg-secondary-700/90 text-secondary-800 dark:text-secondary-100 placeholder-secondary-200 dark:placeholder-secondary-600;
     @apply border-secondary-300 dark:border-secondary-600 focus:outline-none focus:border-secondary-500 dark:focus:border-secondary-400 focus:ring focus:ring-secondary-200 dark:focus:ring-secondary-700 focus:ring-opacity-50;
 }
 
 .input-ai {
-    @apply bg-white dark:bg-ai-700 text-ai-800 dark:text-ai-100 placeholder-ai-200 dark:placeholder-ai-600 border;
+    @apply bg-white dark:bg-ai-700 text-ai-800 dark:text-ai-100 placeholder-ai-200 dark:placeholder-ai-600;
     @apply border-ai-300 dark:border-ai-600 focus:outline-none focus:border-ai-500 dark:focus:border-ai-400 focus:ring focus:ring-ai-200 dark:focus:ring-ai-700 focus:ring-opacity-50;
 }
 
 .input-error {
-    @apply bg-white dark:bg-red-700 text-red-900 dark:text-red-100 placeholder-red-200 dark:placeholder-red-600 border;
+    @apply bg-white dark:bg-red-700 text-red-900 dark:text-red-100 placeholder-red-200 dark:placeholder-red-600;
     @apply border-red-400 dark:border-red-600 py-2 px-4 focus:outline-none focus:border-red-500 dark:focus:border-red-400 focus:ring focus:ring-red-200 dark:focus:ring-red-700 focus:ring-opacity-50;
     @apply rounded;
 }
@@ -92,7 +97,7 @@
 .file-primary {
     @apply file:bg-primary-500 file:text-white dark:file:bg-primary-400 file:transition-colors;
     @apply file:hover:bg-primary-600 file:dark:hover:bg-primary-500 file:active:bg-primary-500 file:dark:active:bg-primary-600;
-    @apply file:border-none file:px-2 file:py-1 file:text-sm file:cursor-pointer;
+    @apply file:border-none file:text-sm file:cursor-pointer;
 }
 
 .image-grid {

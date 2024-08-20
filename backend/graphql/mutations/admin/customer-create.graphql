@@ -1,0 +1,5 @@
+extend type Mutation {
+  adminCustomerCreate(input: AdminCustomerInput!): User!
+    @field(resolver: "App\\GraphQL\\Mutations\\Admin\\CustomerCreate")
+    @guard
+}

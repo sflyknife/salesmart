@@ -1,0 +1,12 @@
+input ProductUpdateInput {
+  title: String
+  price: Int
+  salePrice: Int @rename(attribute: "sale_price")
+  onSale: Boolean @rename(attribute: "on_sale")
+  description: String
+
+  categories: [Int!]
+
+  primaryImageId: Int
+  primaryImage: Upload
+}

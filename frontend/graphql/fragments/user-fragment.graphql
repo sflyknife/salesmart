@@ -1,19 +1,20 @@
 fragment UserFragment on User {
-  id
-  email
-  firstName
-  lastName
-  role {
     id
-    name
-    key
-  }
-  profile {
-    userId
-    phone
-    image {
-      id
-      path
+    email
+    firstName
+    lastName
+    disabled
+    role {
+        id
+        name
+        key
     }
-  }
+    profile {
+        userId
+        phone
+        image {
+            id
+            path
+        }
+    }
 }
