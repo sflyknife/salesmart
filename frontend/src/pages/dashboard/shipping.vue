@@ -22,7 +22,7 @@
     const messageStore = useMessageStore()
     const confirmationStore = useConfirmationStore()
     const rowClass =
-        'grid-cols-[1fr,3fr,6rem,7rem] border-b-primary-500/50 py-2 gap-x-4'
+        'grid-cols-[1fr,3fr,6rem,7rem] border-b-primary-500/50 py-2 gap-x-4 items-center'
 
     const onDelete = (id: number) => {
         confirmationStore.openConfirmation({
@@ -101,9 +101,10 @@
                     <div class="text-right">
                         <LabelsMoney :value="item.price" />
                     </div>
-                    <div class="text-right">
-                        <ButtonsRowActions @delete="onDelete(item.id)" />
-                    </div>
+                    <ButtonsRowActions
+                        class="w-fit justify-self-end"
+                        @delete="onDelete(item.id)"
+                    />
                 </template>
                 <template #empty> No shipping methods available. </template>
             </LayoutGrid>

@@ -314,6 +314,36 @@ export default {
                         ],
                     },
                     {
+                        name: 'adminProductUpdate',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Product',
+                            ofType: null,
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'adminShippingMethodDelete',
                         type: {
                             kind: 'NON_NULL',

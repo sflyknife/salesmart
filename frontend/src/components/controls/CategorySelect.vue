@@ -4,6 +4,7 @@
         size?: 'sm' | 'md' | 'lg'
         variant?: 'primary' | 'secondary'
         error?: string | boolean
+        borderless?: boolean
     }>()
 
     const { data, fetching } = useCategoriesQuery({})
@@ -12,6 +13,7 @@
 <template>
     <select
         :class="{
+            border: !borderless,
             'p-1': size === 'sm',
             'p-2': size === 'md' || !size,
             'p-3': size === 'lg',

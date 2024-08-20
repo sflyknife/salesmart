@@ -24,9 +24,9 @@
             'button-ai': variant === 'ai',
             'button-error': variant === 'danger',
             'button-warning': variant === 'warning',
-            'px-4 py-2': size === 'md' || !size,
-            'px-2 py-1': size === 'sm',
-            'px-6 py-3': size === 'lg',
+            'px-4 py-2 text-base': size === 'md' || !size,
+            'px-2 py-1 text-sm': size === 'sm',
+            'px-6 py-3 text-lg': size === 'lg',
             relative: loading,
             rounded,
         }"

@@ -14,7 +14,7 @@
     }>()
 </script>
 <template>
-    <div class="grid grid-flow-col gap-x-[1px]">
+    <div class="inline-grid grid-flow-col gap-x-[1px]">
         <ButtonsIcon
             v-if="!hidden?.includes('Edit')"
             size="sm"
