@@ -61,6 +61,7 @@
         const form = e.target as HTMLFormElement
         const formData = new FormData(form)
         const input: ProductUpdateInput = {}
+        console.log(formData)
         if (primaryImage.value) {
             input.primaryImage = primaryImage.value
         }

@@ -54,6 +54,7 @@ class Product extends Model
         'price',
         'primary_image_id',
         'sort_order',
+        'on_sale',
     ];
 
     public static function boot()

@@ -65,6 +65,7 @@
                 id="on-sale"
                 v-model="formData.onSale"
                 type="checkbox"
+                name="onSale"
             />
         </div>
         <label class="label-primary" for="description">Description:</label>
