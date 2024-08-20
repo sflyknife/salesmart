@@ -11,6 +11,103 @@ export default {
         types: [
             {
                 kind: 'OBJECT',
+                name: 'Address',
+                fields: [
+                    {
+                        name: 'address1',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'address2',
+                        type: {
+                            kind: 'SCALAR',
+                            name: 'Any',
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'city',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'id',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'phone',
+                        type: {
+                            kind: 'SCALAR',
+                            name: 'Any',
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'postcode',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'region',
+                        type: {
+                            kind: 'SCALAR',
+                            name: 'Any',
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'suburb',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'title',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
                 name: 'AuthResult',
                 fields: [
                     {
@@ -1031,6 +1128,36 @@ export default {
                         ],
                     },
                     {
+                        name: 'adminWarehouses',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'WarehousePaginator',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'first',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'page',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'categories',
                         type: {
                             kind: 'NON_NULL',
@@ -1458,6 +1585,92 @@ export default {
                                     ofType: {
                                         kind: 'OBJECT',
                                         name: 'User',
+                                        ofType: null,
+                                    },
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'paginatorInfo',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'PaginatorInfo',
+                                ofType: null,
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
+                name: 'Warehouse',
+                fields: [
+                    {
+                        name: 'address',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Address',
+                            ofType: null,
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'description',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'id',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'title',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
+                name: 'WarehousePaginator',
+                fields: [
+                    {
+                        name: 'data',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'LIST',
+                                ofType: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'OBJECT',
+                                        name: 'Warehouse',
                                         ofType: null,
                                     },
                                 },

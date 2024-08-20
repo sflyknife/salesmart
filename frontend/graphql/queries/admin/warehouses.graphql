@@ -1,0 +1,25 @@
+query Warehouses($first: Int!, $page: Int!) {
+    adminWarehouses(first: $first, page: $page) {
+        paginatorInfo {
+            total
+            currentPage
+            lastPage
+        }
+        data {
+            id
+            title
+            description
+
+            address {
+                id
+                title
+                address1
+                address2
+                city
+                suburb
+                region
+                postcode
+            }
+        }
+    }
+}
