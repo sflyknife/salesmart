@@ -1,0 +1,5 @@
+extend type Mutation {
+  adminCategoryDelete(id: Int!): Boolean!
+    @field(resolver: "App\\GraphQL\\Mutations\\Admin\\CategoryDelete")
+    @guard
+}

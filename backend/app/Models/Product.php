@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
+use App\Traits\ModelSlug;
+use App\Traits\Recorder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 
 /**
  *
@@ -42,6 +45,8 @@ class Product extends Model
 {
     use HasFactory;
     use SoftDeletes;
+    use ModelSlug;
+    use Recorder;
 
     protected $fillable = [
         'title',
@@ -49,7 +54,29 @@ class Product extends Model
         'price',
         'primary_image_id',
         'sort_order',
+        'on_sale',
     ];
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($product) {
+            $product->slug = static::generateSlug($product->title);
+        });
+
+        static::updating(function ($product) {
+            if ($product->isDirty('title')) {
+                $product->slug = static::generateSlug($product->title, $product->id);
+                // Todo - Create a redirect for the old slug
+            }
+        });
+
+        static::deleting(function ($product) {
+            static::recordModelAction($product, 'product:delete');
+        });
+
+    }
 
     public function primaryImage()
     {
@@ -64,5 +91,10 @@ class Product extends Model
     public function images()
     {
         return $this->belongsToMany(Image::class);
+    }
+
+    public function shippingMethods()
+    {
+        return $this->belongsToMany(ShippingMethod::class);
     }
 }

@@ -1,0 +1,83 @@
+<script setup lang="ts">
+    import type { ProductListFragment } from '~~/graphql/fragments/product-list-fragment.hook'
+
+    defineProps<{
+        product: ProductListFragment
+        variant?: 'primary' | 'secondary' | 'ai'
+    }>()
+</script>
+<template>
+    <div
+        class="group relative rounded-lg shadow-lg transform hover:scale-105 transition-transform overflow-hidden"
+        :class="{
+            'bg-primary-50 dark:bg-primary-900':
+                variant === 'primary' || !variant,
+            'bg-secondary-50 dark:bg-secondary-900': variant === 'secondary',
+            'bg-accent-50 dark:bg-accent-900': variant === 'ai',
+        }"
+    >
+        <NuxtLink :to="`/product/${product.slug}`">
+            <div class="aspect-[16/9]">
+                <UploadedImage
+                    :src="product.primaryImage?.path"
+                    alt="Product Image"
+                    object-fit="cover"
+                />
+            </div>
+            <div class="p-6">
+                <div
+                    v-if="product.salePrice && product.onSale"
+                    class="absolute top-0 left-0 bg-orange-500 text-white text-xl font-semibold px-3 py-1 rounded-br-lg rounded-tl-lg"
+                >
+                    Sale
+                </div>
+                <h3
+                    class="text-xl font-bold mb-3"
+                    :class="{
+                        'text-primary-500 dark:text-primary-300':
+                            variant === 'primary' || !variant,
+                        'text-secondary-500 dark:text-secondary-300':
+                            variant === 'secondary',
+                        'text-accent-500 dark:text-accent-300':
+                            variant === 'ai',
+                    }"
+                >
+                    {{ product.title }}
+                </h3>
+                <p
+                    class="text-nowrap overflow-hidden text-ellipsis label-secondary"
+                    :class="{
+                        'text-primary-400 dark:text-primary-600':
+                            variant === 'primary' || !variant,
+                        'text-secondary-400 dark:text-secondary-600':
+                            variant === 'secondary',
+                        'text-accent-400 dark:text-accent-600':
+                            variant === 'ai',
+                    }"
+                >
+                    {{ product.description }}
+                </p>
+                <p class="text-right label-secondary">
+                    <template v-if="product.salePrice && product.onSale">
+                        <span class="label-primary"> Now </span>
+                        <LabelsMoney
+                            v-if="product.salePrice && product.onSale"
+                            class="font-semibold text-2xl label-primary"
+                            :value="product.salePrice"
+                        />
+                        &nbsp; was
+                    </template>
+                    <LabelsMoney
+                        :value="product.price"
+                        :class="{
+                            'line-through font-medium':
+                                product.salePrice && product.onSale,
+                            'label-primary text-2xl font-bold':
+                                !product.salePrice || !product.onSale,
+                        }"
+                    />
+                </p>
+            </div>
+        </NuxtLink>
+    </div>
+</template>

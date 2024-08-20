@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 /**
  *
@@ -40,5 +42,54 @@ class Image extends Model
         'title',
         'path',
         'filename',
+        'uploader_id',
     ];
+
+    public static function createWithUploadedFile(UploadedFile $file, int $uploaderId, Model $target): static | null
+    {
+        $path = $file->storePublicly('images');
+
+        if (!$path) {
+            return null;
+        }
+
+        $image = new Image([
+            'filename'    => $file->getClientOriginalName(),
+            'path'        => $path,
+            'uploader_id' => $uploaderId,
+        ]);
+        $image->targetable()->associate($target);
+
+        try {
+            $image->save();
+        } catch (\Exception $e) {
+            Storage::delete($path);
+            return null;
+        }
+        return $image;
+    }
+
+    public function replaceImageFile(UploadedFile $file): string | null
+    {
+        $path = $file->storePublicly('images');
+        if (!$path) {
+            return null;
+        }
+
+        $path = $this->path;
+        $this->path = $path;
+        $this->filename = $file->getClientOriginalName();
+        $this->save();
+        return $path;
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function targetable()
+    {
+        return $this->morphTo();
+    }
 }

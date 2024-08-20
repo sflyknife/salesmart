@@ -1,0 +1,14 @@
+#import ../fragments/product-list-fragment.graphql
+query AdminProducts($first: Int!, $page: Int!) {
+    adminProducts(first: $first, page: $page) {
+        paginatorInfo {
+            total
+            currentPage
+            lastPage
+        }
+        data {
+            ...ProductListFragment
+            liveAt
+        }
+    }
+}

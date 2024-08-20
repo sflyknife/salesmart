@@ -1,0 +1,3 @@
+extend type Query {
+  adminProducts: [Product!]! @orderBy(column: "title") @paginate @guard
+}

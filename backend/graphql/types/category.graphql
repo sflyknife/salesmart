@@ -1,9 +1,17 @@
 ## Auto generated at 2024-07-26 23:14:24
 type Category {
-    id: Int!
-    title: String!
-    sortOrder: Int! @rename(attribute: "sort_order")
+  id: Int!
+  title: String!
+  slug: String!
+  description: String!
+  sortOrder: Int! @rename(attribute: "sort_order")
 
-    # products: [Product!]!
-    primaryImage: Image
+  # products: [Product!]!
+  primaryImage: Image
+
+  products(input: ProductSearchInput): [Product!]!
+    @paginate(
+      builder: "App\\GraphQL\\Types\\Category\\Products"
+      defaultCount: 10
+    )
 }

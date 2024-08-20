@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\Recorder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -41,6 +42,7 @@ class ShippingMethod extends Model
 {
     use HasFactory;
     use SoftDeletes;
+    use Recorder;
 
     protected $fillable = [
         'title',
@@ -50,4 +52,13 @@ class ShippingMethod extends Model
         'max_weight',
         'max_distance',
     ];
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::deleting(function (ShippingMethod $shippingMethod) {
+            static::recordModelAction($shippingMethod, 'shipping_method:delete');
+        });
+    }
 }

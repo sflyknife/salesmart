@@ -1,0 +1,20 @@
+fragment UserFragment on User {
+    id
+    email
+    firstName
+    lastName
+    disabled
+    role {
+        id
+        name
+        key
+    }
+    profile {
+        userId
+        phone
+        image {
+            id
+            path
+        }
+    }
+}

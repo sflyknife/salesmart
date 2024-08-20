@@ -29,10 +29,11 @@ class Permission extends Model
 
     protected $fillable = [
         'name',
+        'key',
     ];
 
     public function roles()
     {
-        return $this->belongsToMany(Role::class);
+        return $this->belongsToMany(Role::class)->withTimestamps();
     }
 }

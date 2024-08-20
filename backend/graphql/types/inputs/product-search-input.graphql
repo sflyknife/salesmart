@@ -1,0 +1,4 @@
+input ProductSearchInput {
+  searchString: String
+  category: String
+}

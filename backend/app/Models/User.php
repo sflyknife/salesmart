@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Cache;
 
 /**
  *
@@ -21,7 +22,7 @@ use Illuminate\Notifications\Notifiable;
  * @property int|null $role_id
  * @property-read \Illuminate\Notifications\DatabaseNotificationCollection<int, \Illuminate\Notifications\DatabaseNotification> $notifications
  * @property-read int|null $notifications_count
- * @property-read \App\Models\UserProfile|null $profile
+ * @property-read \App\Models\Profile|null $profile
  * @property-read \App\Models\Role|null $role
  * @method static \Database\Factories\UserFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder|User newModelQuery()
@@ -49,9 +50,11 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'first_name',
+        'last_name',
         'email',
         'password',
+        'disabled',
     ];
 
     /**
@@ -84,6 +87,54 @@ class User extends Authenticatable
 
     public function profile()
     {
-        return $this->hasOne(UserProfile::class);
+        return $this->hasOne(Profile::class);
+    }
+
+    public static function boot()
+    {
+        parent::boot();
+
+        self::created(function ($user) {
+            $user->profile()->create();
+        });
+
+        self::updated(function ($user) {
+            Cache::forget(self::getCacheKey($user->uuid));
+        });
+
+        self::deleted(function ($user) {
+            Cache::forget(self::getCacheKey($user->uuid));
+        });
+    }
+
+    /**
+     * Find a user by UUID, use cache if available
+     * @param string $uuid
+     * @return User
+     */
+    public static function findByUUID(string $uuid): self
+    {
+        return Cache::remember(self::getCacheKey($uuid), 5 * 60, function () use ($uuid) {
+            return self::where('uuid', $uuid)->first();
+        });
+    }
+
+    /**
+     * Cache the user instance
+     * @return void
+     */
+    public function cacheMe(): void
+    {
+        Cache::put(self::getCacheKey($this->uuid), $this, 5 * 60); // 5 minutes
+    }
+
+    /**
+     * Get the cache key for the user
+     * @param string $uuid
+     * @return string
+     */
+    public static function getCacheKey(string $uuid): string
+    {
+        return "user:{$uuid}";
     }
 }

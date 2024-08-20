@@ -1,44 +1,54 @@
 <script setup lang="ts">
-    import { usePingMutation } from '~~/graphql/mutations/ping.hook'
-    import { useProductsQuery } from '~~/graphql/queries/products.hook'
+    import { useCategoriesQuery } from '~~/graphql/queries/categories.hook'
 
-    const currentPage = ref(1)
-
-    const { data, fetching, error, executeMutation: ping } = usePingMutation()
-    const { data: productData } = useProductsQuery({
+    const page = ref(1)
+    const { data, error } = await useCategoriesQuery({
         variables: {
-            page: currentPage,
+            page: page,
         },
     })
 </script>
 <template>
-    <div class="h-screen w-screen bg-slate-800 text-slate-200">
-        <div v-if="error" class="text-error-500">
-            {{ error.message }}
-        </div>
-        <div v-if="productData?.products">
-            <div>List of Products</div>
-            <ul>
-                <li
-                    v-for="product in productData.products.data"
-                    :key="product.id"
-                >
-                    {{ product.title }}
-                </li>
-            </ul>
-            <div>
-                Total Pages: {{ productData.products.paginatorInfo.total }}
+    <div class="h-full pane">
+        <div class="container mx-auto flex flex-col h-full">
+            <h1 class="text-2xl font-medium py-8">
+                Browse all Categories ({{
+                    data?.categories.paginatorInfo.total
+                }})
+            </h1>
+            <div v-if="error" class="text-error-500">
+                {{ error.message }}
+            </div>
+            <div v-if="data?.categories.data">
+                <div class="grid grid-cols-4 gap-4">
+                    <div
+                        v-for="category in data.categories.data"
+                        :key="category.id"
+                        class="pane-primary rounded"
+                    >
+                        <NuxtLink :to="`/category/${category.slug}`">
+                            <div>
+                                <UploadedImage
+                                    :src="category.primaryImage?.path"
+                                />
+                            </div>
+                            <div class="p-2">
+                                <div class="font-medium text-lg">
+                                    {{ category.title }}
+                                </div>
+                            </div>
+                        </NuxtLink>
+                    </div>
+                </div>
+            </div>
+            <div class="grow"></div>
+            <div class="pb-32">
+                <LayoutPagination
+                    v-model:current-page="page"
+                    class="mx-auto w-fit"
+                    :total-pages="data?.categories.paginatorInfo.lastPage ?? 1"
+                />
             </div>
         </div>
-        <ButtonsBaseButton :loading="fetching" @click="ping({})">
-            Ping
-        </ButtonsBaseButton>
-        <ul v-if="data">
-            <li><strong>Version:</strong> {{ data.ping.version }}</li>
-            <li>
-                <strong>Server Time:</strong>
-                {{ new Date(data.ping.timestamp) }}
-            </li>
-        </ul>
     </div>
 </template>

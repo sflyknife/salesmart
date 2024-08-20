@@ -1,0 +1,3 @@
+extend type Query {
+    categories: [Category!]! @orderBy(column:"sort_order") @paginate(defaultCount: 10)
+}

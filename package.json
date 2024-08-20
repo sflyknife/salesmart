@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "pnpm --filter nuxt-app dev",
-    "postinstall": "husky"
+    "dev": "pnpm --filter sale-smart dev",
+    "postinstall": "husky",
+    "codegen": "pnpm --filter sale-smart codegen"
   },
   "keywords": [],
   "author": "",

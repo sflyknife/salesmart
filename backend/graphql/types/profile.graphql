@@ -1,0 +1,5 @@
+type Profile {
+    userId: Int! @rename(attribute: "user_id")
+    phone: String
+    image: Image
+}
