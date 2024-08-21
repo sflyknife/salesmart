@@ -4,6 +4,11 @@ fragment WarehouseFragment on Warehouse {
     slug
     description
 
+    image {
+        id
+        path
+    }
+
     address {
         ...AddressFragment
     }

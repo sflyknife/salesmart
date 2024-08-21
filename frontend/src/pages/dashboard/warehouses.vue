@@ -23,7 +23,7 @@
 <template>
     <div class="h-full flex flex-col">
         <AdminDashboardTitle :icon="mdiWarehouse"
-            >warehouse</AdminDashboardTitle
+            >Warehouse</AdminDashboardTitle
         >
         <form class="flex" @submit.prevent>
             <ControlsInput
@@ -98,11 +98,6 @@
                 title="New warehouse"
                 backdrop
             >
-                <Formswarehouse
-                    id="warehouse-form"
-                    :warehouse-id="null"
-                    @submit:create="onCreate"
-                />
                 <div v-if="error" class="text-red-500">
                     {{ error.message }}
                 </div>
@@ -118,6 +113,7 @@
                         type="submit"
                         form="warehouse-form"
                         :loading="creating"
+                        @click="onCreate"
                         >Save</ButtonsBase
                     >
                 </template>

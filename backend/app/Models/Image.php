@@ -43,6 +43,7 @@ class Image extends Model
         'path',
         'filename',
         'uploader_id',
+        'size',
     ];
 
     public static function createWithUploadedFile(UploadedFile $file, int $uploaderId, Model $target): static | null
@@ -57,6 +58,7 @@ class Image extends Model
             'filename'    => $file->getClientOriginalName(),
             'path'        => $path,
             'uploader_id' => $uploaderId,
+            'size'        => $file->getSize(),
         ]);
         $image->targetable()->associate($target);
 

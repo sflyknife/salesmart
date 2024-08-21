@@ -16,7 +16,8 @@ return new class () extends Migration {
         });
 
         Schema::table('warehouses', function (Blueprint $table) {
-            $table->string('slug')->nullable();
+            $table->string('slug')->unique()->nullable();
+            $table->foreignId('image_id')->nullable()->constrained();
         });
     }
 
@@ -32,6 +33,7 @@ return new class () extends Migration {
 
         Schema::table('warehouses', function (Blueprint $table) {
             $table->dropColumn('slug');
+            $table->dropForeign(['image_id']);
         });
     }
 };
