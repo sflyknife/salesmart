@@ -109,6 +109,7 @@
                         :src="item.primaryImage?.path"
                         :alt="item.title"
                         class="image-grid"
+                        object-fit="cover"
                     />
                     <div
                         class="absolute top-0 left-0 text-white text-xs rounded-tl rounded-br p-1 leading-none"
@@ -143,8 +144,23 @@
                         :icon="item.onSale ? mdiTagCheck : mdiTagOffOutline"
                     />
                 </div>
+                <!-- Todo fetch stock and sale data separately-->
                 <div class="text-right">{{ 0 }}</div>
-                <div class="text-right">{{ 0 }}</div>
+                <div
+                    class="text-right"
+                    :class="
+                        item.stocks.every((s) => s.quantity === 0)
+                            ? 'label-error'
+                            : 'label-primary'
+                    "
+                >
+                    {{
+                        item.stocks.reduce(
+                            (acc, current) => acc + current.quantity,
+                            0,
+                        )
+                    }}
+                </div>
                 <div class="flex items-center justify-end">
                     <ButtonsRowActions
                         size="sm"

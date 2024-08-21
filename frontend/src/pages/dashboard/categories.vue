@@ -125,6 +125,7 @@
                         <UploadedImage
                             class="image-grid"
                             :src="item.primaryImage?.path"
+                            object-fit="cover"
                         />
                     </div>
                     <div>{{ item.title }}</div>

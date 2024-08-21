@@ -11,6 +11,10 @@
     const messageStore = useMessageStore()
     const { executeMutation: updateProduct } = useAdminProductUpdateMutation()
 
+    const productStock = computed(() =>
+        props.product.stocks.reduce((acc, stock) => acc + stock.quantity, 0),
+    )
+
     const onStatusToggleClick = () => {
         const title = props.product.liveAt ? 'Draft Product' : 'Live Product'
         const message = `Are you sure you want to ${props.product.liveAt ? 'draft' : 'live'} this product?`
@@ -152,6 +156,18 @@
                     :class="{
                         'label-primary': product.primaryImage,
                         'label-error': !product.primaryImage,
+                    }"
+                />
+            </dd>
+            <dt>Stock</dt>
+            <dd>
+                <SvgIcon
+                    :icon="
+                        productStock ? mdiTextBoxCheckOutline : mdiAlertCircle
+                    "
+                    :class="{
+                        'label-primary': productStock,
+                        'label-error': !productStock,
                     }"
                 />
             </dd>

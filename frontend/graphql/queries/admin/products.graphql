@@ -9,6 +9,10 @@ query AdminProducts($first: Int!, $page: Int!) {
         data {
             ...ProductListFragment
             liveAt
+            stocks {
+                id
+                quantity
+            }
         }
     }
 }
