@@ -1,0 +1,7 @@
+input WarehouseCreateInput {
+  title: String!
+  description: String!
+
+  image: File
+  address: AddressCreateInput!
+}

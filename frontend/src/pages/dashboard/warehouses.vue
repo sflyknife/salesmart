@@ -101,6 +101,7 @@
                 <div v-if="error" class="text-red-500">
                     {{ error.message }}
                 </div>
+                <FormsWarehouse :warehouse="null" @submit="onCreate" />
                 <template #buttons="{ close }">
                     <ButtonsBase
                         variant="secondary"
@@ -113,7 +114,6 @@
                         type="submit"
                         form="warehouse-form"
                         :loading="creating"
-                        @click="onCreate"
                         >Save</ButtonsBase
                     >
                 </template>

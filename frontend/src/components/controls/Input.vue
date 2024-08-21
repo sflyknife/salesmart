@@ -6,7 +6,7 @@
         size?: 'sm' | 'md' | 'lg'
         borderless?: boolean
     }>()
-    const modelValue = defineModel<string | number>()
+    const modelValue = defineModel<string | number | null | undefined>()
 
     if (props.value) {
         modelValue.value = props.value

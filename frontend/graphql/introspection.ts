@@ -1654,6 +1654,15 @@ export default {
                         args: [],
                     },
                     {
+                        name: 'image',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Image',
+                            ofType: null,
+                        },
+                        args: [],
+                    },
+                    {
                         name: 'slug',
                         type: {
                             kind: 'NON_NULL',

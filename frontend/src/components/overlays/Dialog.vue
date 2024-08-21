@@ -2,6 +2,7 @@
     defineProps<{
         title: string
         message?: string
+        variant?: 'primary' | 'secondary'
     }>()
 
     const open = defineModel<boolean>({ default: false })
@@ -9,7 +10,12 @@
 <template>
     <OverlaysModal :open="open">
         <div
-            class="pane-secondary p-4 rounded-lg min-w-80 w-fit shadow-lg shadow-secondary-700/30"
+            class="p-4 rounded-lg min-w-80 w-fit shadow-lg shadow-secondary-700/30"
+            :class="{
+                pane: !variant,
+                'pane-primary': variant === 'primary',
+                'pane-secondary': variant === 'secondary',
+            }"
             @click.stop
         >
             <slot name="header">
