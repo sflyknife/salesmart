@@ -1,32 +1,45 @@
 <script setup lang="ts">
     import { mdiAlertCircle, mdiTextBoxCheckOutline } from '@mdi/js'
     import type { AdminProductFragment } from '~~/graphql/fragments/admin-product-fragment.hook'
+    import { useAdminProductUpdateMutation } from '~~/graphql/mutations/admin/product-update.hook'
     const props = defineProps<{
         product: AdminProductFragment
     }>()
 
     const productLive = shallowRef(props.product.liveAt ? true : false)
-    const productLoading = shallowRef(false)
     const confirmationStore = useConfirmationStore()
     const messageStore = useMessageStore()
+    const { executeMutation: updateProduct } = useAdminProductUpdateMutation()
+
     const onStatusToggleClick = () => {
         const title = props.product.liveAt ? 'Draft Product' : 'Live Product'
         const message = `Are you sure you want to ${props.product.liveAt ? 'draft' : 'live'} this product?`
 
-        productLoading.value = true
         confirmationStore.openConfirmation({
             title,
             content: message,
             actionText: props.product.liveAt ? 'Draft' : 'Live',
             variant: props.product.liveAt ? 'warning' : 'primary',
-            callback: (close) => {
-                productLive.value = !productLive.value
-                close()
-                messageStore.fireToastMessage({
-                    message: `Product ${productLive.value ? 'live' : 'drafted'}`,
-                    type: 'success',
+            callback: async (close) => {
+                const shouldLive = !productLive.value
+                confirmationStore.busy = true
+                const resp = await updateProduct({
+                    id: props.product.id,
+                    input: {
+                        live: shouldLive,
+                    },
+                }).finally(() => {
+                    confirmationStore.busy = false
                 })
-                productLoading.value = false
+
+                const success = messageStore.fireGraphQLResult(
+                    resp,
+                    `Product ${shouldLive ? 'live' : 'drafted'}`,
+                )
+                if (success) {
+                    close()
+                    productLive.value = shouldLive
+                }
             },
         })
     }
@@ -47,7 +60,6 @@
                 <ButtonsToggle
                     :model-value="productLive"
                     rounded
-                    :loading="productLoading"
                     :variant="productLive ? 'primary' : 'error'"
                     @update:model-value="onStatusToggleClick"
                 />

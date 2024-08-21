@@ -1,13 +1,39 @@
 <script setup lang="ts">
-    defineProps<{
+    import { mdiContentSaveEditOutline } from '@mdi/js'
+    import { useAdminProductStockSaveMutation } from '~~/graphql/mutations/admin/product-stock-save.hook'
+
+    const props = defineProps<{
         warehouse: {
             id: number
             title: string
         }
+        productId: number
+        stock: number
     }>()
-    const stock = defineModel<number>({
-        default: 0,
-    })
+
+    const { executeMutation: updateStock, fetching: updating } =
+        useAdminProductStockSaveMutation()
+    const messageStore = useMessageStore()
+
+    const stock = shallowRef(props.stock)
+
+    const onSave = async () => {
+        const resp = await updateStock({
+            input: {
+                productId: props.productId,
+                warehouseId: props.warehouse.id,
+                quantity: stock.value,
+            },
+        })
+        messageStore.fireGraphQLResult(resp, 'Stock updated')
+    }
+
+    watch(
+        () => props.stock,
+        (value) => {
+            stock.value = value
+        },
+    )
 </script>
 <template>
     <div class="grid grid-cols-2 items-center">
@@ -22,10 +48,15 @@
                 class="grow rounded-l"
                 type="number"
                 name="stock"
+                min="0"
             />
-            <ButtonsRowActions
+            <ButtonsIcon
+                :icon="mdiContentSaveEditOutline"
                 size="sm"
-                class="[&>button:last-child]:rounded-r"
+                class="rounded-r"
+                :loading="updating"
+                :rounded="false"
+                @click="onSave"
             />
         </div>
     </div>

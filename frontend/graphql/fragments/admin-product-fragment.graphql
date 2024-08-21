@@ -21,6 +21,7 @@ fragment AdminProductFragment on Product {
 
     stocks {
         id
+        quantity
         warehouseId
     }
 }

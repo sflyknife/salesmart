@@ -1,0 +1,7 @@
+mutation AdminProductStockSave($input: ProductStockInput!) {
+    adminProductStockSave(input: $input) {
+        id
+        quantity
+        warehouseId
+    }
+}

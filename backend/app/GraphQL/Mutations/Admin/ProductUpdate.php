@@ -41,6 +41,13 @@ final readonly class ProductUpdate
                 $product->categories()->sync($categories);
             }
 
+            $shouldLive = $input['live'] ?? null;
+            if ($shouldLive) {
+                $product->live_at = now();
+            } elseif ($shouldLive === false) {
+                $product->live_at = null;
+            }
+
             $product->save();
             DB::commit();
             return $product;

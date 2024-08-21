@@ -1,5 +1,5 @@
 export interface AddressType {
-    title: string
+    title: string | null
     address1: string
     address2?: string | null
     city: string
