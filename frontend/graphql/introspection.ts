@@ -66,14 +66,6 @@ export default {
                         args: [],
                     },
                     {
-                        name: 'phone',
-                        type: {
-                            kind: 'SCALAR',
-                            name: 'Any',
-                        },
-                        args: [],
-                    },
-                    {
                         name: 'postcode',
                         type: {
                             kind: 'NON_NULL',
@@ -106,11 +98,8 @@ export default {
                     {
                         name: 'title',
                         type: {
-                            kind: 'NON_NULL',
-                            ofType: {
-                                kind: 'SCALAR',
-                                name: 'Any',
-                            },
+                            kind: 'SCALAR',
+                            name: 'Any',
                         },
                         args: [],
                     },
@@ -523,6 +512,62 @@ export default {
                         args: [
                             {
                                 name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminWarehouseCreate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Warehouse',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminWarehouseUpdate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Warehouse',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'input',
                                 type: {
                                     kind: 'NON_NULL',
                                     ofType: {
@@ -969,6 +1014,24 @@ export default {
                         args: [],
                     },
                     {
+                        name: 'stocks',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'LIST',
+                                ofType: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'OBJECT',
+                                        name: 'ProductStock',
+                                        ofType: null,
+                                    },
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
                         name: 'title',
                         type: {
                             kind: 'NON_NULL',
@@ -1012,6 +1075,70 @@ export default {
                                 kind: 'OBJECT',
                                 name: 'PaginatorInfo',
                                 ofType: null,
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
+                name: 'ProductStock',
+                fields: [
+                    {
+                        name: 'id',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'product',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Product',
+                                ofType: null,
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'quantity',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'warehouse',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Warehouse',
+                                ofType: null,
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'warehouseId',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
                             },
                         },
                         args: [],
@@ -1625,9 +1752,12 @@ export default {
                     {
                         name: 'address',
                         type: {
-                            kind: 'OBJECT',
-                            name: 'Address',
-                            ofType: null,
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Address',
+                                ofType: null,
+                            },
                         },
                         args: [],
                     },
@@ -1659,6 +1789,17 @@ export default {
                             kind: 'OBJECT',
                             name: 'Image',
                             ofType: null,
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'phone',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
                         },
                         args: [],
                     },

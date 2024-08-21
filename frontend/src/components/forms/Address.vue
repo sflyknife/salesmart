@@ -4,10 +4,11 @@
 
     const props = defineProps<{
         name: string // Form name is required for input id prefix
-        address?: AddressFragment
+        address?: AddressFragment | null
     }>()
     const initialData = {
         title: '',
+        phone: '',
         address1: '',
         address2: '',
         city: '',
@@ -24,6 +25,10 @@
     const onSubmit = () => {
         emit('submit', data.value)
     }
+
+    defineExpose({
+        getFormData: () => data.value,
+    })
 
     watch(
         () => props.address,
@@ -46,70 +51,11 @@
     )
 </script>
 <template>
-    <form :name="name" class="form-field gap-2" @submit.prevent="onSubmit">
-        <label :for="`${name}-title`" class="label-primary">Title*</label>
-        <ControlsInput
-            :id="`${name}-title`"
-            v-model="data.title"
-            type="text"
-            required
-            size="sm"
-            class="rounded"
-        />
-        <label :for="`${name}-address1`" class="label-primary"
-            >Address 1*</label
-        >
-        <ControlsInput
-            :id="`${name}-address1`"
-            v-model="data.address1"
-            type="text"
-            required
-            size="sm"
-            class="rounded"
-        />
-        <label :for="`${name}-address2`" class="label-primary">Address 2</label>
-        <ControlsInput
-            :id="`${name}-address2`"
-            v-model="data.address2"
-            type="text"
-            size="sm"
-            class="rounded"
-        />
-        <label :for="`${name}-city`" class="label-primary">City*</label>
-        <ControlsInput
-            :id="`${name}-city`"
-            v-model="data.city"
-            class="rounded"
-            type="text"
-            required
-            size="sm"
-        />
-        <label :for="`${name}-suburb`" class="label-primary">Suburb*</label>
-        <ControlsInput
-            :id="`${name}-suburb`"
-            v-model="data.suburb"
-            class="rounded"
-            type="text"
-            required
-            size="sm"
-        />
-        <label :for="`${name}-region`" class="label-primary">Region</label>
-        <ControlsInput
-            :id="`${name}-region`"
-            v-model="data.region"
-            class="rounded"
-            type="text"
-            required
-            size="sm"
-        />
-        <label :for="`${name}-postcode`" class="label-primary">Postcode*</label>
-        <ControlsInput
-            :id="`${name}-postcode`"
-            v-model="data.postcode"
-            class="rounded"
-            type="text"
-            required
-            size="sm"
+    <form :name="name" @submit.prevent="onSubmit">
+        <FormsAddressFields
+            v-model="data"
+            class="form-field gap-2"
+            :name="name"
         />
     </form>
 </template>

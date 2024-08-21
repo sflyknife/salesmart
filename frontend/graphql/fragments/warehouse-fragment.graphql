@@ -2,6 +2,7 @@ fragment WarehouseFragment on Warehouse {
     id
     title
     slug
+    phone
     description
 
     image {

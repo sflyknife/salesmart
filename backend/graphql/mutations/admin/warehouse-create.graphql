@@ -1,0 +1,5 @@
+extend type Mutation {
+  adminWarehouseCreate(input: WarehouseCreateInput!): Warehouse!
+    @field(resolver: "App\\GraphQL\\Mutations\\Admin\\WarehouseCreate")
+    @guard
+}

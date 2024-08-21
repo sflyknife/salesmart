@@ -29,6 +29,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|Role whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Role withTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder|Role withoutTrashed()
+ * @property bool $system
+ * @property string $key
+ * @method static \Illuminate\Database\Eloquent\Builder|Role whereKey($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Role whereSystem($value)
  * @mixin \Eloquent
  */
 class Role extends Model

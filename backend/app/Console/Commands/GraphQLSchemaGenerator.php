@@ -210,7 +210,7 @@ class GraphQLSchemaGenerator extends Command
         if (!is_dir($dir)) {
             mkdir($dir);
         }
-        $filePath = sprintf('%s/%s.graphql', $dir, lcfirst($name));
+        $filePath = sprintf('%s/%s.graphql', $dir, str_replace('_', '-', Str::snake($name)));
         $filePath = str_replace('//', '/', $filePath);
         if (file_exists($filePath) && !$this->option('override')) {
             return $this->mergeSchema($filePath, $name, $columnRows);

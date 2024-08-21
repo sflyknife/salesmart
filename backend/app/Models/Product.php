@@ -39,6 +39,16 @@ use Illuminate\Support\Facades\Auth;
  * @method static \Illuminate\Database\Eloquent\Builder|Product whereTitle($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Product withTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder|Product withoutTrashed()
+ * @property string $slug
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property string|null $live_at
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\ShippingMethod> $shippingMethods
+ * @property-read int|null $shipping_methods_count
+ * @method static \Illuminate\Database\Eloquent\Builder|Product whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Product whereLiveAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Product whereSlug($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Product whereUpdatedAt($value)
  * @mixin \Eloquent
  */
 class Product extends Model
@@ -97,5 +107,10 @@ class Product extends Model
     public function shippingMethods()
     {
         return $this->belongsToMany(ShippingMethod::class);
+    }
+
+    public function stocks()
+    {
+        return $this->hasMany(ProductStock::class);
     }
 }

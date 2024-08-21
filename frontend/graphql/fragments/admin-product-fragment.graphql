@@ -18,4 +18,9 @@ fragment AdminProductFragment on Product {
     categories {
         id
     }
+
+    stocks {
+        id
+        warehouseId
+    }
 }

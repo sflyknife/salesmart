@@ -1,9 +1,9 @@
 input AddressCreateInput {
-  title: string!
-  address1: string!
-  address2: string
-  city: string!
-  suburb: string!
-  region: string
-  postcode: string!
+  title: String
+  address1: String!
+  address2: String
+  city: String!
+  suburb: String!
+  region: String
+  postcode: String!
 }

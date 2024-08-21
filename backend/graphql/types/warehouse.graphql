@@ -4,7 +4,8 @@ type Warehouse {
   title: String!
   description: String!
   slug: String!
+  phone: String!
 
   image: Image
-  address: Address
+  address: Address!
 }

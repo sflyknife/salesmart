@@ -13,11 +13,13 @@ return new class () extends Migration {
         Schema::table('addresses', function (Blueprint $table) {
             $table->morphs('targetable');
             $table->boolean('is_public')->default(false);
+            $table->timestamps();
         });
 
         Schema::table('warehouses', function (Blueprint $table) {
             $table->string('slug')->unique()->nullable();
             $table->foreignId('image_id')->nullable()->constrained();
+            $table->timestamps();
         });
     }
 
@@ -29,11 +31,13 @@ return new class () extends Migration {
         Schema::table('addresses', function (Blueprint $table) {
             $table->dropColumn('is_public');
             $table->dropMorphs('targetable');
+            $table->dropTimestamps();
         });
 
         Schema::table('warehouses', function (Blueprint $table) {
             $table->dropColumn('slug');
-            $table->dropForeign(['image_id']);
+            $table->dropConstrainedForeignId('image_id');
+            $table->dropTimestamps();
         });
     }
 };

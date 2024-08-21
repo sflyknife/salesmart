@@ -1,23 +1,31 @@
 <script setup lang="ts">
     import { mdiWarehouse } from '@mdi/js'
+    import type { WarehouseFragment } from '~~/graphql/fragments/warehouse-fragment.hook'
     import { useWarehousesQuery } from '~~/graphql/queries/admin/warehouses.hook'
     const currentPage = useRoutePaginator()
     const rows = 12
-    const { data, fetching, error } = useWarehousesQuery({
+    const { data, fetching } = useWarehousesQuery({
         variables: {
             first: rows,
             page: currentPage.value,
         },
         requestPolicy: 'cache-and-network',
     })
+    const editingWarehouse = ref<WarehouseFragment | null>(null)
+
     const warehouseModalOpen = ref(false)
-    const creating = ref(false)
     const rowClass =
         'grid-cols-[1fr,3fr,6rem,7rem] border-b-primary-500/50 py-2 gap-x-4 items-center'
-    const onCreate = () => {}
-    const onEdit = () => {}
     const onDelete = (id: number) => () => {
         console.log('delete', id)
+    }
+    const onEdit = (w: WarehouseFragment) => {
+        editingWarehouse.value = w
+        warehouseModalOpen.value = true
+    }
+    const onCreate = () => {
+        editingWarehouse.value = null
+        warehouseModalOpen.value = true
     }
 </script>
 <template>
@@ -35,9 +43,7 @@
                 Search
             </button>
             <div class="flex-grow"></div>
-            <ButtonsBase @click="warehouseModalOpen = true">
-                New warehouse
-            </ButtonsBase>
+            <ButtonsBase @click="onCreate"> New warehouse </ButtonsBase>
         </form>
         <ClientOnly>
             <LayoutGrid
@@ -86,38 +92,17 @@
                             size="sm"
                             rounded
                             item-name="warehouse"
-                            @edit="onEdit"
+                            @edit="onEdit(item)"
                             @delete="onDelete(item.id)"
                         />
                     </div>
                 </template>
                 <template #empty> No warehouse found. </template>
             </LayoutGrid>
-            <OverlaysDialog
+            <DialogsWarehouseEdit
                 v-model="warehouseModalOpen"
-                title="New warehouse"
-                backdrop
-            >
-                <div v-if="error" class="text-red-500">
-                    {{ error.message }}
-                </div>
-                <FormsWarehouse :warehouse="null" @submit="onCreate" />
-                <template #buttons="{ close }">
-                    <ButtonsBase
-                        variant="secondary"
-                        class="mr-2"
-                        :disabled="creating"
-                        @click="close"
-                        >Cancel</ButtonsBase
-                    >
-                    <ButtonsBase
-                        type="submit"
-                        form="warehouse-form"
-                        :loading="creating"
-                        >Save</ButtonsBase
-                    >
-                </template>
-            </OverlaysDialog>
+                :warehouse="editingWarehouse"
+            />
         </ClientOnly>
     </div>
 </template>

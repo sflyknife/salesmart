@@ -6,6 +6,9 @@
     }>()
 
     const open = defineModel<boolean>({ default: false })
+    const close = () => {
+        open.value = false
+    }
 </script>
 <template>
     <OverlaysModal :open="open">
@@ -32,16 +35,12 @@
                 name="footer"
                 class="flex flex-row"
                 :open="open"
-                :close="
-                    () => {
-                        open = false
-                    }
-                "
+                :close="close"
             >
                 <div class="flex justify-end w-full">
-                    <slot name="buttons" :close="() => (open = false)">
-                        <ButtonsBase @click="open = false"> Close </ButtonsBase>
-                        <slot name="primaryButton" @close="open = false" />
+                    <slot name="buttons" :close="close">
+                        <ButtonsBase @click="close"> Close </ButtonsBase>
+                        <slot name="primaryButton" @close="close" />
                     </slot>
                 </div>
             </slot>

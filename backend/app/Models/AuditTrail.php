@@ -31,6 +31,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail whereOldValues($value)
  * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail whereUserId($value)
+ * @property-read Model|\Eloquent $auditable
  * @mixin \Eloquent
  */
 class AuditTrail extends Model

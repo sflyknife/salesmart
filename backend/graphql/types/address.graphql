@@ -1,13 +1,12 @@
 ## Auto generated at 2024-08-20 15:32:55
 type Address {
   id: Int!
-  title: String!
+  title: String
   isPublic: Boolean! @rename(attribute: "is_public")
   address1: String!
   address2: String
   city: String!
   suburb: String!
   region: String
-  phone: String
   postcode: String!
 }

@@ -31,6 +31,16 @@ use Illuminate\Support\Facades\Storage;
  * @method static \Illuminate\Database\Eloquent\Builder|Image whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Image withTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder|Image withoutTrashed()
+ * @property int|null $uploader_id
+ * @property string $targetable_type
+ * @property int $targetable_id
+ * @property int $size
+ * @property-read Model|\Eloquent $targetable
+ * @property-read \App\Models\User|null $user
+ * @method static \Illuminate\Database\Eloquent\Builder|Image whereSize($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Image whereTargetableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Image whereTargetableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Image whereUploaderId($value)
  * @mixin \Eloquent
  */
 class Image extends Model

@@ -1,7 +1,8 @@
 input WarehouseCreateInput {
   title: String!
   description: String!
+  phone: String!
 
-  image: File
+  image: Upload
   address: AddressCreateInput!
 }
