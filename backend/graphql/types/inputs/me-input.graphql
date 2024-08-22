@@ -1,0 +1,6 @@
+input MeInput {
+  firstName: String @rename(attribute: "first_name")
+  lastName: String @rename(attribute: "last_name")
+  phone: String
+  image: Upload
+}

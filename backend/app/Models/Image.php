@@ -83,14 +83,15 @@ class Image extends Model
 
     public function replaceImageFile(UploadedFile $file): string | null
     {
-        $path = $file->storePublicly('images');
-        if (!$path) {
+        $newPath = $file->storePublicly('images');
+        if (!$newPath) {
             return null;
         }
 
         $path = $this->path;
-        $this->path = $path;
+        $this->path = $newPath;
         $this->filename = $file->getClientOriginalName();
+        $this->size = $file->getSize();
         $this->save();
         return $path;
     }

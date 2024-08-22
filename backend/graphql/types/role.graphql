@@ -1,5 +1,5 @@
 type Role {
-    id: Int!
-    name: String!
-    key: String!
+  id: Int!
+  title: String!
+  key: String!
 }

@@ -648,6 +648,29 @@ export default {
                         ],
                     },
                     {
+                        name: 'meUpdate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'User',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'passwordUpdate',
                         type: {
                             kind: 'NON_NULL',
@@ -1475,6 +1498,26 @@ export default {
                         ],
                     },
                     {
+                        name: 'user',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'User',
+                            ofType: null,
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'version',
                         type: {
                             kind: 'NON_NULL',
@@ -1515,7 +1558,7 @@ export default {
                         args: [],
                     },
                     {
-                        name: 'name',
+                        name: 'title',
                         type: {
                             kind: 'NON_NULL',
                             ofType: {

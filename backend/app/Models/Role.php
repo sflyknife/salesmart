@@ -41,9 +41,8 @@ class Role extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'name',
         'key',
-        'system',
+        'title',
     ];
 
     public function permissions()
@@ -54,5 +53,23 @@ class Role extends Model
     public function users()
     {
         return $this->hasMany(User::class);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->key === 'admin';
+    }
+
+    public function isCustomer(): bool
+    {
+        return $this->key === 'customer';
+    }
+
+    public function hasPermissions(array $permissions): bool
+    {
+        if ($this->isAdmin()) {
+            return true;
+        }
+        return $this->permissions()->whereIn('key', $permissions)->exists();
     }
 }

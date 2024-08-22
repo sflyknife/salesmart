@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use Illuminate\Console\Command;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 
 class Fixes extends Command
 {
@@ -28,5 +29,6 @@ class Fixes extends Command
     public function handle()
     {
         $this->output->title('Pass');
+        $this->output->text(Str::title(Str::snake('HelloWorld another')));
     }
 }

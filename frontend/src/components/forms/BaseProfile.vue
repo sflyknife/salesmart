@@ -1,28 +1,78 @@
 <script setup lang="ts">
-    defineProps<{
-        profile: {
-            firstName: string
-            lastName: string
-            phone: string
-        }
+    import type { BaseProfileDataType } from '~/types/profile'
+    import type { UserFragment } from '~~/graphql/fragments/user-fragment.hook'
+
+    const profile = defineProps<{
+        user: UserFragment
     }>()
+
+    const data = ref<BaseProfileDataType>({
+        firstName: '',
+        lastName: '',
+        phone: '',
+        email: '',
+    })
+
+    const emit = defineEmits<{
+        submit: [BaseProfileDataType]
+    }>()
+
     const errors = shallowRef<{
         [key: string]: string
     }>({})
-    const onSubmit = () => {}
+    const onSubmit = (e: Event) => {
+        const form = e.target as HTMLFormElement
+        if (!form.checkValidity()) {
+            form.reportValidity()
+            return
+        }
+        emit('submit', data.value)
+    }
+
+    watch(
+        () => profile.user,
+        (user) => {
+            data.value = {
+                firstName: user.firstName,
+                lastName: user.lastName,
+                phone: user.profile?.phone ?? '',
+                email: user.email,
+            }
+        },
+        {
+            immediate: true,
+        },
+    )
 </script>
 <template>
     <form name="profile" @submit.prevent="onSubmit">
-        <div class="grid grid-cols-[1fr,3fr] gap-x-4 gap-y-1 mb-4 items-center">
+        <div class="form-field gap-2">
+            <label class="label-primary" for="email">Email</label>
+            <ControlsInput
+                id="email"
+                readonly
+                type="text"
+                name="email"
+                required
+                class="rounded"
+                :value="data.email"
+                :error="errors.email"
+            />
             <label class="label-primary" for="first-name">First Name</label>
+            <div
+                v-if="errors.email"
+                class="label-error text-sm text-right col-span-2"
+            >
+                {{ errors.email }}
+            </div>
             <ControlsInput
                 id="first-name"
+                v-model="data.firstName"
                 type="text"
                 name="firstName"
                 required
                 class="rounded"
                 :error="errors.firstName"
-                :value="profile.firstName"
             />
             <div
                 v-if="errors.firstName"
@@ -30,17 +80,15 @@
             >
                 {{ errors.firstName }}
             </div>
-        </div>
-        <div class="grid grid-cols-[1fr,3fr] gap-x-4 gap-y-1 mb-4 items-center">
             <label class="label-primary" for="last-name">Last Name</label>
             <ControlsInput
                 id="last-name"
+                v-model="data.lastName"
                 type="text"
                 name="lastName"
                 required
                 class="rounded"
                 :error="errors.lastName"
-                :value="profile.lastName"
             />
             <div
                 v-if="errors.lastName"
@@ -48,18 +96,15 @@
             >
                 {{ errors.lastName }}
             </div>
-        </div>
-        <!-- Phone number -->
-        <div class="grid grid-cols-[1fr,3fr] gap-x-4 gap-y-1 mb-4 items-center">
             <label class="label-primary" for="phone">Phone</label>
             <ControlsInput
                 id="phone"
+                v-model="data.phone"
                 type="tel"
                 name="phone"
                 required
                 class="rounded"
                 :error="errors.phone"
-                :value="profile.phone"
             />
             <div
                 v-if="errors.phone"

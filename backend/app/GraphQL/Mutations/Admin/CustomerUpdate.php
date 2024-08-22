@@ -18,9 +18,6 @@ final readonly class CustomerUpdate
     {
         /** @var User $admin */
         $admin = Auth::user();
-        if ($admin->role->key !== 'admin') {
-            throw new UnauthorizedException('You are not authorized to perform this action.');
-        }
 
         $input = $args['input'];
         /** @var User $customer */
