@@ -140,6 +140,23 @@
             />
         </div>
         <div>
+            <div
+                v-if="data?.adminProduct"
+                class="form-field gap-2 label-primary"
+            >
+                <span>Product ID:</span>
+                <div>
+                    {{ data.adminProduct.id }}
+                </div>
+                <span>Product Link:</span>
+                <a
+                    class="link-primary"
+                    href="`/product/${data.adminProduct.slug}`"
+                    target="_blank"
+                >
+                    /product/{{ data.adminProduct.slug }}
+                </a>
+            </div>
             <FormsProduct
                 id="product-details-form"
                 :product="data?.adminProduct"

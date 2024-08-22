@@ -56,6 +56,7 @@ final readonly class StaffUpdate
             }
             $user->profile->update($input);
             $user->profile->save();
+            $imagePath = null;
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();

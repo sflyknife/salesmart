@@ -1,5 +1,11 @@
 query User($id: Int!) {
     user(id: $id) {
         ...UserFragment
+        role {
+            id
+            title
+        }
+        disabled
+        createdAt
     }
 }

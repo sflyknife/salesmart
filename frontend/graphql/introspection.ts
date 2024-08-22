@@ -1385,6 +1385,36 @@ export default {
                         ],
                     },
                     {
+                        name: 'adminRoles',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'RolePaginator',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'first',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'page',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'adminShippingMethods',
                         type: {
                             kind: 'NON_NULL',
@@ -1722,6 +1752,43 @@ export default {
                             ofType: {
                                 kind: 'SCALAR',
                                 name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
+                name: 'RolePaginator',
+                fields: [
+                    {
+                        name: 'data',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'LIST',
+                                ofType: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'OBJECT',
+                                        name: 'Role',
+                                        ofType: null,
+                                    },
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'paginatorInfo',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'PaginatorInfo',
+                                ofType: null,
                             },
                         },
                         args: [],

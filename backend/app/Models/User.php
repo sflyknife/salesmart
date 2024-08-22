@@ -63,6 +63,7 @@ class User extends Authenticatable
         'email',
         'password',
         'disabled',
+        'role_id',
     ];
 
     /**

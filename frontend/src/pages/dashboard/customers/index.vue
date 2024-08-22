@@ -55,7 +55,7 @@
             <div class="flex flex-col flex-grow pt-4 text-sm">
                 <LayoutGrid
                     v-model:current-page="currentPage"
-                    :skeleton="{ cols: 5, rows, rowClass: 'h-28' }"
+                    :skeleton="{ cols: 6, rows, rowClass: 'h-28' }"
                     :row-class="rowClass"
                     :total-pages="data?.customers.paginatorInfo.lastPage"
                     :fetching="fetching"

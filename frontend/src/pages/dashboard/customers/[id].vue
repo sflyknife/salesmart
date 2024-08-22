@@ -21,7 +21,7 @@
     const messageStore = useMessageStore()
 
     const imageUpdating = ref(false)
-    const { data } = useUserQuery({
+    const { data, resume } = useUserQuery({
         variables: {
             id,
         },
@@ -66,7 +66,7 @@
             )
             const customer = resp.data?.adminCustomerCreate
             if (customer) {
-                data.value = { user: customer }
+                resume()
                 navigateTo({
                     path: `/dashboard/customers/${customer.id}`,
                     replace: true,

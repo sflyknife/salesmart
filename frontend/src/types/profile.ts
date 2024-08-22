@@ -16,12 +16,7 @@ export interface CustomerProfileDataType extends BaseProfileDataType {
 }
 
 export interface StaffProfileDataType extends BaseProfileDataType {
-    role: {
-        key: string
-        title: string
-        permissions: {
-            key: string
-            title: string
-        }[]
-    }
+    roleId: number
+    enabled: boolean
+    password: string
 }

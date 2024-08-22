@@ -6,5 +6,5 @@ input StaffCreateInput {
   phone: String
   disabled: Boolean
   image: Upload
-  role_id: Int!
+  roleId: Int! @rename(attribute: "role_id")
 }

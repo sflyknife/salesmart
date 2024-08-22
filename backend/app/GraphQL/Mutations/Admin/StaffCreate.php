@@ -31,12 +31,13 @@ final readonly class StaffCreate
             if ($imageFile) {
                 $image = Image::createWithUploadedFile($imageFile, Auth::user()->id, $user->profile);
                 if ($image) {
-                    $user->profile()->associate($image);
+                    $user->profile->image()->associate($image);
                     $user->profile->update($input);
                     $user->profile->save();
                 }
             }
             DB::commit();
+            $image = null;
         } catch (\Exception $e) {
             DB::rollBack();
             throw $e;

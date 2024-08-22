@@ -34,7 +34,7 @@
 
     const { onLockClick } = useUserLock(updateStaff)
     const rowClass =
-        'grid-cols-[8rem,1fr,3fr,7rem,auto,7rem] gap-4 border-b-primary-500/50 py-2 items-center'
+        'grid-cols-[8rem,7rem,1fr,3fr,7rem,6rem,5rem] gap-4 border-b-primary-500/50 py-2 items-center'
 </script>
 <template>
     <div class="h-full flex flex-col">
@@ -58,7 +58,7 @@
             <div class="flex flex-col flex-grow pt-4 text-sm">
                 <LayoutGrid
                     v-model:current-page="currentPage"
-                    :skeleton="{ cols: 5, rows, rowClass: 'h-28' }"
+                    :skeleton="{ cols: 7, rows, rowClass: 'h-28' }"
                     :row-class="rowClass"
                     :total-pages="data?.adminStaffs.paginatorInfo.lastPage"
                     :fetching="fetching"
@@ -68,8 +68,9 @@
                     <template #header>
                         <div></div>
                         <div>Name</div>
-                        <div>Email</div>
                         <div>Phone</div>
+                        <div>Email</div>
+                        <div>Role</div>
                         <div>Reg Date</div>
                         <div>&nbsp;</div>
                     </template>
@@ -90,12 +91,13 @@
                             </UploadedImage>
                         </div>
                         <div>{{ item.firstName }} {{ item.lastName }}</div>
-                        <div>{{ item.email }}</div>
                         <div>{{ item.profile.phone }}</div>
-                        <div>
+                        <div>{{ item.email }}</div>
+                        <div>{{ item.role.title }}</div>
+                        <div class="whitespace-pre-line">
                             {{
                                 dayjs(item.createdAt)
-                                    .format('L LT')
+                                    .format('L\nLT')
                                     .toLowerCase()
                             }}
                         </div>
@@ -106,9 +108,7 @@
                                 :hidden="['Delete']"
                                 title="Edit"
                                 @edit="
-                                    navigateTo(
-                                        `/dashboard/adminStaffs/${item.id}`,
-                                    )
+                                    navigateTo(`/dashboard/staffs/${item.id}`)
                                 "
                             >
                                 <ButtonsIcon
