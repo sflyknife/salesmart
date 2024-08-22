@@ -1,17 +1,18 @@
 <script setup lang="ts">
     import { useAdminCustomersQuery } from '~~/graphql/queries/admin/customers.hook'
     import dayjs from 'dayjs'
-    import { mdiLockAlert, mdiLockOpenCheckOutline } from '@mdi/js'
+    import {
+        mdiEmoticonExcitedOutline,
+        mdiLockAlert,
+        mdiLockOpenCheckOutline,
+    } from '@mdi/js'
     import type { CustomerSearchInput } from '~~/graphql/types'
     import { useAdminCustomerUpdateMutation } from '~~/graphql/mutations/admin/customer-update.hook'
-    import type { UserFragment } from '~~/graphql/fragments/user-fragment.hook'
     const searchString = ref('')
     const searchInput = shallowReactive<CustomerSearchInput>({})
     const router = useRouter()
 
     const currentPage = useRoutePaginator()
-    const messageStore = useMessageStore()
-    const confirmationStore = useConfirmationStore()
     const rows = 12
 
     const { data, fetching } = useAdminCustomersQuery({
@@ -27,46 +28,10 @@
     const doSearch = () => {
         searchInput.search = searchString.value
     }
-
-    const onLockClick = (user: UserFragment) => {
-        const message = user.disabled
-            ? 'Are you sure you want to unlock this user?'
-            : 'Are you sure you want to lock this user?'
-        confirmationStore.openConfirmation({
-            title: 'Please Confirm',
-            content: message,
-            actionText: user.disabled ? 'Unlock' : 'Lock',
-            variant: user.disabled ? 'primary' : 'warning',
-            callback: async (close) => {
-                confirmationStore.busy = true
-                const result = await updateCustomer({
-                    id: user.id,
-                    input: {
-                        disabled: !user.disabled,
-                    },
-                }).finally(() => {
-                    confirmationStore.busy = false
-                })
-                if (result.data?.adminCustomerUpdate) {
-                    messageStore.fireToastMessage({
-                        message:
-                            'User ' + (user.disabled ? 'unlocked' : 'locked'),
-                        type: 'success',
-                    })
-                    close()
-                } else {
-                    const error = getErrorMessage(result)
-                    messageStore.fireToastMessage({
-                        message: error.message || 'Failed to update user',
-                        type: 'error',
-                    })
-                }
-            },
-        })
-    }
+    const { onLockClick } = useUserLock(updateCustomer)
 
     const rowClass =
-        'grid-cols-[8rem,1fr,3fr,auto,7rem] gap-4 border-b-primary-500/50 py-2 items-center'
+        'grid-cols-[8rem,1fr,3fr,7rem,auto,7rem] gap-4 border-b-primary-500/50 py-2 items-center'
 </script>
 <template>
     <div class="h-full flex flex-col">
@@ -82,7 +47,9 @@
                 Search
             </button>
             <div class="flex-grow"></div>
-            <ButtonsBase> New Customer </ButtonsBase>
+            <ButtonsBase @click="router.push('/dashboard/customers/0')">
+                New Customer
+            </ButtonsBase>
         </form>
         <ClientOnly>
             <div class="flex flex-col flex-grow pt-4 text-sm">
@@ -99,18 +66,29 @@
                         <div></div>
                         <div>Name</div>
                         <div>Email</div>
+                        <div>Phone</div>
                         <div>Reg Date</div>
                         <div>&nbsp;</div>
                     </template>
                     <template #default="{ item }">
                         <div>
                             <UploadedImage
-                                class="image-grid"
+                                class="aspect-square rounded pane-secondary flex items-center h-[8rem]"
                                 :src="item.profile?.image?.path"
-                            />
+                                rounded
+                            >
+                                <template #placeholder>
+                                    <SvgIcon
+                                        :icon="mdiEmoticonExcitedOutline"
+                                        size="fit"
+                                        class="mx-auto text-4xl opacity-70"
+                                    />
+                                </template>
+                            </UploadedImage>
                         </div>
                         <div>{{ item.firstName }} {{ item.lastName }}</div>
                         <div>{{ item.email }}</div>
+                        <div>{{ item.profile.phone }}</div>
                         <div>
                             {{
                                 dayjs(item.createdAt)
@@ -123,6 +101,7 @@
                                 size="sm"
                                 rounded
                                 :hidden="['Delete']"
+                                title="Edit"
                                 @edit="
                                     router.push(
                                         `/dashboard/customers/${item.id}`,
@@ -130,6 +109,7 @@
                                 "
                             >
                                 <ButtonsIcon
+                                    title="Lock/Unlock"
                                     :rounded="false"
                                     size="sm"
                                     :icon="

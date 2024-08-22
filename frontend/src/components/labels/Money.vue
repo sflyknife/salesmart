@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    defineProps<{ value: number }>()
+    defineProps<{ value?: number | null }>()
 </script>
 <template>
-    <span v-if="value">{{ formatCurrency(value) }}</span>
+    <span v-if="value">{{ value ?? false ? formatCurrency(value) : '' }}</span>
 </template>

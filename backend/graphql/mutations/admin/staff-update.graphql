@@ -1,0 +1,5 @@
+extend type Mutation {
+  adminStaffUpdate(id: Int! @eq, input: StaffUpdateInput!): User!
+    @field(resolver: "App\\GraphQL\\Mutations\\Admin\\StaffUpdate")
+    @canQuery(ability: "update")
+}

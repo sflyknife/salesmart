@@ -1,0 +1,6 @@
+## Auto generated at 2024-08-22 12:02:55
+type Permission {
+  id: Int!
+  title: String!
+  key: String!
+}

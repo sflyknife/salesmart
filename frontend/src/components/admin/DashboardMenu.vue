@@ -39,9 +39,14 @@
             <SvgIcon class="inline-block mr-2" :icon="mdiAccountGroup" />
             Customer
         </NuxtLink>
-        <div v-if="isAdmin">
+        <NuxtLink
+            v-if="isAdmin"
+            to="/dashboard/staffs"
+            class="block"
+            active-class="font-bold"
+        >
             <SvgIcon class="inline-block mr-2" :icon="mdiAccountTieHat" /> Staff
-        </div>
+        </NuxtLink>
         <NuxtLink
             to="/dashboard/categories"
             class="block"

@@ -39,7 +39,7 @@ return new class () extends Migration {
         });
 
         $admin = new Role([
-            'name'   => 'Administer',
+            'name'   => 'Administrator',
             'key'    => 'admin',
             'system' => true,
         ]);

@@ -72,4 +72,16 @@ class Role extends Model
         }
         return $this->permissions()->whereIn('key', $permissions)->exists();
     }
+
+    public function getPermissionGroup(): string
+    {
+        switch($this->key) {
+            case 'admin':
+                return 'admin';
+            case 'customer':
+                return 'customer';
+            default:
+                return 'staff';
+        }
+    }
 }

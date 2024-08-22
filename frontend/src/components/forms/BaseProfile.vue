@@ -47,17 +47,6 @@
 <template>
     <form name="profile" @submit.prevent="onSubmit">
         <div class="form-field gap-2">
-            <label class="label-primary" for="email">Email</label>
-            <ControlsInput
-                id="email"
-                readonly
-                type="text"
-                name="email"
-                required
-                class="rounded"
-                :value="data.email"
-                :error="errors.email"
-            />
             <label class="label-primary" for="first-name">First Name</label>
             <div
                 v-if="errors.email"
@@ -96,6 +85,17 @@
             >
                 {{ errors.lastName }}
             </div>
+            <label class="label-primary" for="email">Email</label>
+            <ControlsInput
+                id="email"
+                readonly
+                type="text"
+                name="email"
+                required
+                class="rounded"
+                :value="data.email"
+                :error="errors.email"
+            />
             <label class="label-primary" for="phone">Phone</label>
             <ControlsInput
                 id="phone"

@@ -8,6 +8,9 @@ export interface BaseProfileDataType {
 }
 
 export interface CustomerProfileDataType extends BaseProfileDataType {
+    id: number
+    enabled: boolean
+    password: string
     shippingAddress?: Address | null
     billingAddress?: Address | null
 }

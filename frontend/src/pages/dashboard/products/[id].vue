@@ -9,16 +9,16 @@
     } from '~~/graphql/types'
 
     const route = useRoute()
-    const id = route.params.id as string
+    const id = computed(() => Number(route.params.id as string) || 0)
     const messageStore = useMessageStore()
     const updatingImage = ref(false)
     const primaryImage = shallowRef<File | null>(null)
 
-    const { data, fetching, executeQuery } = useAdminProductQuery({
+    const { data, fetching, executeQuery, resume } = useAdminProductQuery({
         variables: {
-            id: Number(id),
+            id,
         },
-        pause: isNaN(Number(id)),
+        pause: computed(() => !id.value),
         requestPolicy: 'cache-and-network',
     })
     const { executeMutation: createProduct, fetching: creating } =
@@ -31,7 +31,7 @@
         successMessage?: string,
     ) => {
         const resp = await updateProduct({
-            id: Number(id),
+            id: id.value,
             input,
         })
         if (resp.data?.adminProductUpdate) {
@@ -64,16 +64,16 @@
         })
     }
 
-    const onProductSubmit = (data: ProductData) => {
-        const categoryId = data.categoryId
+    const onProductSubmit = async (formData: ProductData) => {
+        const categoryId = formData.categoryId
         if (categoryId) {
-            delete data.categoryId
+            delete formData.categoryId
         }
-        if (id === 'new') {
+        if (!id.value) {
             if (!categoryId) return
 
             const input: ProductCreateInput = {
-                ...data,
+                ...formData,
                 categories: [categoryId],
             }
             if (primaryImage.value) {
@@ -82,10 +82,18 @@
             if (!Object.keys(input).length) {
                 return
             }
-            createProduct({ input })
+            const resp = await createProduct({ input })
+            messageStore.fireGraphQLResult(resp, 'Product created successfully')
+            if (resp.data?.adminProductCreate) {
+                navigateTo({
+                    path: `/dashboard/products/${resp.data.adminProductCreate.id}`,
+                    replace: true,
+                })
+                resume()
+            }
         } else {
             const input: ProductUpdateInput = {
-                ...data,
+                ...formData,
             }
             if (categoryId) {
                 input.categories = [categoryId]
@@ -119,7 +127,7 @@
                     rounded
                     size="sm"
                     :image-src="data?.adminProduct?.primaryImage?.path"
-                    :with-button="id !== 'new'"
+                    :with-button="!!id"
                     :updating="updatingImage"
                     @submit.prevent="onImageSubmit"
                     @update:image="primaryImage = $event"

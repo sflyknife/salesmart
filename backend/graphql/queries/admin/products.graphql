@@ -1,3 +1,7 @@
 extend type Query {
-  adminProducts: [Product!]! @orderBy(column: "title") @paginate @guard
+  adminProducts(input: ProductSearchInput): [Product!]!
+    @orderBy(column: "title")
+    @paginate(builder: "App\\GraphQL\\Queries\\Admin\\Products")
+    @guard
+    @canModel(ability: "viewAny", model: "App\\Models\\Product")
 }

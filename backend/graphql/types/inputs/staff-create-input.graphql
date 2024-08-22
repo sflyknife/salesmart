@@ -1,0 +1,10 @@
+input StaffCreateInput {
+  firstName: String! @rename(attribute: "first_name")
+  lastName: String! @rename(attribute: "last_name")
+  email: String!
+  password: String!
+  phone: String
+  disabled: Boolean
+  image: Upload
+  role_id: Int!
+}

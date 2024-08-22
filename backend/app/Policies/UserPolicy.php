@@ -20,7 +20,11 @@ class UserPolicy
      */
     public function view(User $user, User $model): bool
     {
-        return ($user->id === $model->id) || $user->role->hasPermissions(['customer:view']);
+        if ($user->role->isAdmin()) {
+            return true;
+        }
+        $permissionGroup = $model->role->getPermissionGroup();
+        return ($user->id === $model->id) || $user->role->hasPermissions(["$permissionGroup:view"]);
     }
 
     /**

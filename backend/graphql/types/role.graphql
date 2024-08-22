@@ -2,4 +2,6 @@ type Role {
   id: Int!
   title: String!
   key: String!
+
+  permissions: [Permission!]!
 }

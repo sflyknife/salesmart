@@ -8,6 +8,8 @@
         rounded?: boolean
         loading?: boolean
         circle?: boolean
+        iconOff?: string
+        iconOn?: string
     }>()
     const enabled = defineModel<boolean>()
     const toggle = () => {
@@ -17,7 +19,7 @@
 </script>
 <template>
     <div
-        class="inline-block ring-1 transition-colors p-[1px]"
+        class="inline-block align-middle ring-1 transition-colors p-[1px]"
         :class="{
             'w-12 h-6': size === 'sm',
             'w-16 h-8': size === 'md' || !size,
@@ -60,11 +62,15 @@
             }"
         >
             <SvgIcon
-                :icon="loading ? mdiLoading : mdiCheckCircle"
+                :icon="
+                    loading
+                        ? mdiLoading
+                        : (enabled ? iconOn : iconOff) || mdiCheckCircle
+                "
                 class="transition-opacity"
                 :class="{
-                    'opacity-0': !enabled && !loading,
-                    'opacity-100': enabled || loading,
+                    'opacity-0': !enabled && !loading && !iconOff,
+                    'opacity-100': enabled || loading || iconOff,
                     'animate-spin': loading,
                 }"
             />

@@ -13,7 +13,7 @@ class ProductPolicy
      */
     public function viewAny(User $user): bool
     {
-        //
+        logger('ProductPolicy viewAny');
         return $user->role->hasPermissions(['product:viewAny']);
     }
 
@@ -23,6 +23,7 @@ class ProductPolicy
     public function view(User $user, Product $product): bool
     {
         //
+        logger('ProductPolicy view');
         return $user->role->hasPermissions(['product:view']);
     }
 
