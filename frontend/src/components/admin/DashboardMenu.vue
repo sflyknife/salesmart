@@ -66,7 +66,11 @@
             <SvgIcon class="inline-block mr-2" :icon="mdiCubeOutline" />
             Products
         </NuxtLink>
-        <NuxtLink to="/dashboard/warehouses">
+        <NuxtLink
+            to="/dashboard/warehouses"
+            class="block"
+            active-class="font-bold"
+        >
             <SvgIcon class="inline-block mr-2" :icon="mdiWarehouse" />
             Warehouses
         </NuxtLink>

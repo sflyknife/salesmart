@@ -985,6 +985,43 @@ export default {
             },
             {
                 kind: 'OBJECT',
+                name: 'PermissionPaginator',
+                fields: [
+                    {
+                        name: 'data',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'LIST',
+                                ofType: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'OBJECT',
+                                        name: 'Permission',
+                                        ofType: null,
+                                    },
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'paginatorInfo',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'PaginatorInfo',
+                                ofType: null,
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
                 name: 'PingResult',
                 fields: [
                     {
@@ -1328,6 +1365,36 @@ export default {
                 name: 'Query',
                 fields: [
                     {
+                        name: 'adminPermissions',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'PermissionPaginator',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'first',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'page',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'adminProduct',
                         type: {
                             kind: 'OBJECT',
@@ -1380,6 +1447,26 @@ export default {
                                 type: {
                                     kind: 'SCALAR',
                                     name: 'Any',
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminRole',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Role',
+                            ofType: null,
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
                                 },
                             },
                         ],
@@ -1706,6 +1793,14 @@ export default {
                 name: 'Role',
                 fields: [
                     {
+                        name: 'description',
+                        type: {
+                            kind: 'SCALAR',
+                            name: 'Any',
+                        },
+                        args: [],
+                    },
+                    {
                         name: 'id',
                         type: {
                             kind: 'NON_NULL',
@@ -1741,6 +1836,17 @@ export default {
                                         ofType: null,
                                     },
                                 },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'system',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
                             },
                         },
                         args: [],

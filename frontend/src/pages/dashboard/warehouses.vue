@@ -15,7 +15,7 @@
 
     const warehouseModalOpen = ref(false)
     const rowClass =
-        'grid-cols-[1fr,3fr,6rem,7rem] border-b-primary-500/50 py-2 gap-x-4 items-center'
+        'grid-cols-[8rem,1fr,3fr,6rem,7rem] border-b-primary-500/50 py-2 gap-x-4 items-center'
     const onDelete = (id: number) => () => {
         console.log('delete', id)
     }
@@ -58,12 +58,20 @@
                 :row-class="rowClass"
             >
                 <template #header>
+                    <div></div>
                     <div>Name</div>
                     <div>Address</div>
                     <div>Description</div>
                     <div></div>
                 </template>
                 <template #default="{ item }">
+                    <div>
+                        <UploadedImage
+                            :src="item.image?.path"
+                            class="aspect-square block rounded pane-secondary"
+                            rounded
+                        />
+                    </div>
                     <div>{{ item.title }}</div>
                     <div>
                         {{

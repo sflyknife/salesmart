@@ -9,6 +9,8 @@ query AdminRoles($first: Int!, $page: Int) {
             id
             key
             title
+            description
+            system
         }
     }
 }

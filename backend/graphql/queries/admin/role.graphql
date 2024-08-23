@@ -1,0 +1,3 @@
+extend type Query {
+  adminRole(id: Int! @eq): Role @find @adminOnly
+}
