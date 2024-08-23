@@ -41,8 +41,8 @@ class Role extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'key',
         'title',
+        'description',
     ];
 
     public function permissions()

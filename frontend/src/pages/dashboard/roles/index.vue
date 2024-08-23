@@ -10,17 +10,11 @@
         },
     })
 
-    const modelOpen = ref(false)
-    const selectedRole = ref<{ id: number }>()
-
-    const onEdit = (role: { id: number }) => {
-        selectedRole.value = role
-        modelOpen.value = true
-    }
-
-    const onClose = () => {
-        modelOpen.value = false
-        selectedRole.value = undefined
+    const onEdit = (role: { id: number; system: boolean }) => {
+        if (role.system) {
+            return
+        }
+        navigateTo(`/dashboard/roles/${role.id}`)
     }
 
     const rowClass =
@@ -28,7 +22,15 @@
 </script>
 <template>
     <div class="h-full flex flex-col">
-        <AdminDashboardTitle :icon="mdiAccountGroup">Roles</AdminDashboardTitle>
+        <AdminDashboardTitle
+            :icon="mdiAccountGroup"
+            title="Roles"
+            class="flex justify-between items-center"
+        >
+            <ButtonsBase rounded @click="navigateTo('/dashboard/roles/0')"
+                >New Role</ButtonsBase
+            >
+        </AdminDashboardTitle>
         <LayoutGrid
             v-model:current-page="currentPage"
             :skeleton="{
@@ -62,10 +64,5 @@
                 </div>
             </template>
         </LayoutGrid>
-        <DialogsRoleEdit
-            :model-value="modelOpen"
-            :role="selectedRole"
-            @update:model-value="onClose"
-        />
     </div>
 </template>

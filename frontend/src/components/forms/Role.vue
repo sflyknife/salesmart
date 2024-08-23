@@ -85,14 +85,14 @@
                 v-model="data.description"
                 class="rounded h-24"
                 name="description"
-                required
+                placeholder="Optional description"
             />
         </div>
         <h3 class="text-lg my-4 font-medium label-primary">Permissions:</h3>
         <fieldset
             v-for="group in permissionGroups"
             :key="group.title"
-            class="border rounded p-4"
+            class="border-2 rounded p-4 box-primary mb-2"
         >
             <legend class="capitalize px-2">{{ group.title }}</legend>
             <div class="grid grid-cols-5 text-sm gap-2">
