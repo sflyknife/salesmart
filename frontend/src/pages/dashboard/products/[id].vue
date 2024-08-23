@@ -151,7 +151,7 @@
                 <span>Product Link:</span>
                 <a
                     class="link-primary"
-                    href="`/product/${data.adminProduct.slug}`"
+                    :href="`/product/${data.adminProduct.slug}`"
                     target="_blank"
                 >
                     /product/{{ data.adminProduct.slug }}
