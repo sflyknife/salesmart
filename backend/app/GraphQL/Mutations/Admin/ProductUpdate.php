@@ -18,9 +18,6 @@ final readonly class ProductUpdate
         /** @var User $user */
         $user = Auth::user();
 
-        if ($user->role->key !== 'admin') {
-            throw new \Exception('You are not authorized to perform this action');
-        }
         /** @var Product $product */
         $product = Product::findOrFail($args['id']);
         $input = $args['input'];

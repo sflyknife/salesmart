@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace App\GraphQL\Mutations\Admin;
 
-use App\Models\AuditTrail;
 use App\Models\Product;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\UnauthorizedException;
 
 final readonly class ProductDelete
 {
@@ -17,10 +15,6 @@ final readonly class ProductDelete
     {
         $id = $args['id'];
         $user = Auth::user();
-
-        if ($user->role->key !== 'admin') {
-            throw new UnauthorizedException('You are not authorized to delete products');
-        }
 
         /** @var Product $product */
         $product = Product::find($id);

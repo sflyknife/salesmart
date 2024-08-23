@@ -15,11 +15,6 @@ final readonly class ProductStockSave
     public function __invoke(null $_, array $args)
     {
         $input = $args['input'];
-        /** @var User $user */
-        $user = Auth::user();
-        if ($user->role->key !== 'admin') {
-            throw new UnauthorizedException('You are not authorized to perform this action');
-        }
 
         $productStock = ProductStock::firstOrNew([
             'product_id'   => $input['product_id'],

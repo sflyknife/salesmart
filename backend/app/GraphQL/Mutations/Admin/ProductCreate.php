@@ -17,9 +17,6 @@ final readonly class ProductCreate
         /** @var User $user */
         $user = Auth::user();
 
-        if ($user->role->key !== 'admin') {
-            throw new \Exception('You are not authorized to perform this action');
-        }
         /** @var Product $product */
         $input = $args['input'];
         $imageFile = $input['primaryImage'] ?? null;
