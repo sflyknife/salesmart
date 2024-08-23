@@ -11,6 +11,103 @@ export default {
         types: [
             {
                 kind: 'OBJECT',
+                name: 'Address',
+                fields: [
+                    {
+                        name: 'address1',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'address2',
+                        type: {
+                            kind: 'SCALAR',
+                            name: 'Any',
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'city',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'id',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'isPublic',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'postcode',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'region',
+                        type: {
+                            kind: 'SCALAR',
+                            name: 'Any',
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'suburb',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'title',
+                        type: {
+                            kind: 'SCALAR',
+                            name: 'Any',
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
                 name: 'AuthResult',
                 fields: [
                     {
@@ -329,6 +426,29 @@ export default {
                         ],
                     },
                     {
+                        name: 'adminProductCreate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Product',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'adminProductDelete',
                         type: {
                             kind: 'NON_NULL',
@@ -340,6 +460,29 @@ export default {
                         args: [
                             {
                                 name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminProductStockSave',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'ProductStock',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'input',
                                 type: {
                                     kind: 'NON_NULL',
                                     ofType: {
@@ -381,6 +524,36 @@ export default {
                         ],
                     },
                     {
+                        name: 'adminRoleSave',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Role',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'adminShippingMethodDelete',
                         type: {
                             kind: 'NON_NULL',
@@ -392,6 +565,118 @@ export default {
                         args: [
                             {
                                 name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminStaffCreate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'User',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminStaffUpdate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'User',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminWarehouseCreate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Warehouse',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminWarehouseUpdate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Warehouse',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'input',
                                 type: {
                                     kind: 'NON_NULL',
                                     ofType: {
@@ -432,6 +717,29 @@ export default {
                             ofType: {
                                 kind: 'OBJECT',
                                 name: 'AuthResult',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'meUpdate',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'User',
                                 ofType: null,
                             },
                         },
@@ -667,6 +975,83 @@ export default {
             },
             {
                 kind: 'OBJECT',
+                name: 'Permission',
+                fields: [
+                    {
+                        name: 'id',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'key',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'title',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
+                name: 'PermissionPaginator',
+                fields: [
+                    {
+                        name: 'data',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'LIST',
+                                ofType: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'OBJECT',
+                                        name: 'Permission',
+                                        ofType: null,
+                                    },
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'paginatorInfo',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'PaginatorInfo',
+                                ofType: null,
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
                 name: 'PingResult',
                 fields: [
                     {
@@ -838,6 +1223,24 @@ export default {
                         args: [],
                     },
                     {
+                        name: 'stocks',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'LIST',
+                                ofType: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'OBJECT',
+                                        name: 'ProductStock',
+                                        ofType: null,
+                                    },
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
                         name: 'title',
                         type: {
                             kind: 'NON_NULL',
@@ -890,6 +1293,70 @@ export default {
             },
             {
                 kind: 'OBJECT',
+                name: 'ProductStock',
+                fields: [
+                    {
+                        name: 'id',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'product',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Product',
+                                ofType: null,
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'quantity',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'warehouse',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Warehouse',
+                                ofType: null,
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'warehouseId',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
                 name: 'Profile',
                 fields: [
                     {
@@ -927,6 +1394,36 @@ export default {
                 kind: 'OBJECT',
                 name: 'Query',
                 fields: [
+                    {
+                        name: 'adminPermissions',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'PermissionPaginator',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'first',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'page',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                        ],
+                    },
                     {
                         name: 'adminProduct',
                         type: {
@@ -969,6 +1466,63 @@ export default {
                                 },
                             },
                             {
+                                name: 'input',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                            {
+                                name: 'page',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminRole',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Role',
+                            ofType: null,
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminRoles',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'RolePaginator',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'first',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
                                 name: 'page',
                                 type: {
                                     kind: 'SCALAR',
@@ -984,6 +1538,73 @@ export default {
                             ofType: {
                                 kind: 'OBJECT',
                                 name: 'ShippingMethodPaginator',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'first',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'page',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminStaffs',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'UserPaginator',
+                                ofType: null,
+                            },
+                        },
+                        args: [
+                            {
+                                name: 'first',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                            {
+                                name: 'input',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                            {
+                                name: 'page',
+                                type: {
+                                    kind: 'SCALAR',
+                                    name: 'Any',
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'adminWarehouses',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'WarehousePaginator',
                                 ofType: null,
                             },
                         },
@@ -1164,6 +1785,26 @@ export default {
                         ],
                     },
                     {
+                        name: 'user',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'User',
+                            ofType: null,
+                        },
+                        args: [
+                            {
+                                name: 'id',
+                                type: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'SCALAR',
+                                        name: 'Any',
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                    {
                         name: 'version',
                         type: {
                             kind: 'NON_NULL',
@@ -1181,6 +1822,14 @@ export default {
                 kind: 'OBJECT',
                 name: 'Role',
                 fields: [
+                    {
+                        name: 'description',
+                        type: {
+                            kind: 'SCALAR',
+                            name: 'Any',
+                        },
+                        args: [],
+                    },
                     {
                         name: 'id',
                         type: {
@@ -1204,12 +1853,78 @@ export default {
                         args: [],
                     },
                     {
-                        name: 'name',
+                        name: 'permissions',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'LIST',
+                                ofType: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'OBJECT',
+                                        name: 'Permission',
+                                        ofType: null,
+                                    },
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'system',
                         type: {
                             kind: 'NON_NULL',
                             ofType: {
                                 kind: 'SCALAR',
                                 name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'title',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
+                name: 'RolePaginator',
+                fields: [
+                    {
+                        name: 'data',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'LIST',
+                                ofType: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'OBJECT',
+                                        name: 'Role',
+                                        ofType: null,
+                                    },
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'paginatorInfo',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'PaginatorInfo',
+                                ofType: null,
                             },
                         },
                         args: [],
@@ -1402,18 +2117,24 @@ export default {
                     {
                         name: 'profile',
                         type: {
-                            kind: 'OBJECT',
-                            name: 'Profile',
-                            ofType: null,
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Profile',
+                                ofType: null,
+                            },
                         },
                         args: [],
                     },
                     {
                         name: 'role',
                         type: {
-                            kind: 'OBJECT',
-                            name: 'Role',
-                            ofType: null,
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Role',
+                                ofType: null,
+                            },
                         },
                         args: [],
                     },
@@ -1435,6 +2156,126 @@ export default {
                                     ofType: {
                                         kind: 'OBJECT',
                                         name: 'User',
+                                        ofType: null,
+                                    },
+                                },
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'paginatorInfo',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'PaginatorInfo',
+                                ofType: null,
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
+                name: 'Warehouse',
+                fields: [
+                    {
+                        name: 'address',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'OBJECT',
+                                name: 'Address',
+                                ofType: null,
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'description',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'id',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'image',
+                        type: {
+                            kind: 'OBJECT',
+                            name: 'Image',
+                            ofType: null,
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'phone',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'slug',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                    {
+                        name: 'title',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'SCALAR',
+                                name: 'Any',
+                            },
+                        },
+                        args: [],
+                    },
+                ],
+                interfaces: [],
+            },
+            {
+                kind: 'OBJECT',
+                name: 'WarehousePaginator',
+                fields: [
+                    {
+                        name: 'data',
+                        type: {
+                            kind: 'NON_NULL',
+                            ofType: {
+                                kind: 'LIST',
+                                ofType: {
+                                    kind: 'NON_NULL',
+                                    ofType: {
+                                        kind: 'OBJECT',
+                                        name: 'Warehouse',
                                         ofType: null,
                                     },
                                 },

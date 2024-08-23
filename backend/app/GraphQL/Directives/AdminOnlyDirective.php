@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\GraphQL\Directives;
+
+use GraphQL\Type\Definition\ResolveInfo;
+use Nuwave\Lighthouse\Exceptions\DefinitionException;
+use Nuwave\Lighthouse\Schema\Directives\BaseDirective;
+use Nuwave\Lighthouse\Schema\Values\FieldValue;
+use Nuwave\Lighthouse\Support\Contracts\FieldMiddleware;
+use Nuwave\Lighthouse\Support\Contracts\GraphQLContext;
+
+final class AdminOnlyDirective extends BaseDirective implements FieldMiddleware
+{
+    // TODO implement the directive https://lighthouse-php.com/master/custom-directives/getting-started.html
+
+    public static function definition(): string
+    {
+        return /** @lang GraphQL */ <<<'GRAPHQL'
+directive @adminOnly on FIELD_DEFINITION
+GRAPHQL;
+    }
+
+    /**
+     * Wrap around the final field resolver.
+     *
+     * @param  \Nuwave\Lighthouse\Schema\Values\FieldValue  $fieldValue
+     */
+    public function handleField(FieldValue $fieldValue): void
+    {
+        $fieldValue->wrapResolver(fn(callable $resolver) => function (mixed $root, array $args, GraphQLContext $context, ResolveInfo $resolveInfo) use ($resolver) {
+            $user = $context->user();
+            if (
+                // Unauthenticated users don't get to see anything
+                ! $user
+                // The user's role has to match have the required role
+                || $user->role->key !== 'admin'
+            ) {
+                return null;
+            }
+
+            return $resolver($root, $args, $context, $resolveInfo);
+        });
+    }
+}

@@ -1,4 +1,4 @@
-input ProductInput {
+input ProductCreateInput {
   title: String!
   price: Int!
   salePrice: Int @rename(attribute: "sale_price")

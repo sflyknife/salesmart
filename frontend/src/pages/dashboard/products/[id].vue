@@ -1,24 +1,29 @@
 <script setup lang="ts">
     import type { ProductData } from '~/components/forms/Product.vue'
-    import { useAdminProductUpdateMutation } from '~~/graphql/queries/admin/product-update.hook'
+    import { useAdminProductCreateMutation } from '~~/graphql/mutations/admin/product-create.hook'
+    import { useAdminProductUpdateMutation } from '~~/graphql/mutations/admin/product-update.hook'
     import { useAdminProductQuery } from '~~/graphql/queries/admin/product.hook'
-    import type { ProductUpdateInput } from '~~/graphql/types'
+    import type {
+        ProductCreateInput,
+        ProductUpdateInput,
+    } from '~~/graphql/types'
 
     const route = useRoute()
-    const id = route.params.id as string
+    const id = computed(() => Number(route.params.id as string) || 0)
     const messageStore = useMessageStore()
     const updatingImage = ref(false)
     const primaryImage = shallowRef<File | null>(null)
 
-    const { data, fetching, executeQuery } = useAdminProductQuery({
+    const { data, fetching, executeQuery, resume } = useAdminProductQuery({
         variables: {
-            id: Number(id),
+            id,
         },
-        pause: isNaN(Number(id)),
+        pause: computed(() => !id.value),
         requestPolicy: 'cache-and-network',
     })
-
-    const { executeMutation: updateProduct, fetching: uploading } =
+    const { executeMutation: createProduct, fetching: creating } =
+        useAdminProductCreateMutation()
+    const { executeMutation: updateProduct, fetching: updating } =
         useAdminProductUpdateMutation()
 
     const saveProduct = async (
@@ -26,7 +31,7 @@
         successMessage?: string,
     ) => {
         const resp = await updateProduct({
-            id: Number(id),
+            id: id.value,
             input,
         })
         if (resp.data?.adminProductUpdate) {
@@ -58,22 +63,47 @@
             updatingImage.value = false
         })
     }
-    const onProductSubmit = (data: ProductData) => {
-        const categoryId = data.categoryId
+
+    const onProductSubmit = async (formData: ProductData) => {
+        const categoryId = formData.categoryId
         if (categoryId) {
-            delete data.categoryId
+            delete formData.categoryId
         }
-        console.log({ ...data })
-        const input: ProductUpdateInput = {
-            ...data,
+        if (!id.value) {
+            if (!categoryId) return
+
+            const input: ProductCreateInput = {
+                ...formData,
+                categories: [categoryId],
+            }
+            if (primaryImage.value) {
+                input.primaryImage = primaryImage.value
+            }
+            if (!Object.keys(input).length) {
+                return
+            }
+            const resp = await createProduct({ input })
+            messageStore.fireGraphQLResult(resp, 'Product created successfully')
+            if (resp.data?.adminProductCreate) {
+                navigateTo({
+                    path: `/dashboard/products/${resp.data.adminProductCreate.id}`,
+                    replace: true,
+                })
+                resume()
+            }
+        } else {
+            const input: ProductUpdateInput = {
+                ...formData,
+            }
+            if (categoryId) {
+                input.categories = [categoryId]
+            }
+
+            if (!Object.keys(input).length) {
+                return
+            }
+            saveProduct(input)
         }
-        if (categoryId) {
-            input.categories = [categoryId]
-        }
-        if (!Object.keys(input).length) {
-            return
-        }
-        saveProduct(input)
     }
 
     watch(
@@ -95,15 +125,38 @@
             <div class="w-full aspect-square max-w-96">
                 <FormsImageUploadForm
                     rounded
+                    size="sm"
                     :image-src="data?.adminProduct?.primaryImage?.path"
-                    :with-button="Boolean(id)"
-                    :uploading="updatingImage"
+                    :with-button="!!id"
+                    :updating="updatingImage"
                     @submit.prevent="onImageSubmit"
                     @update:image="primaryImage = $event"
                 />
             </div>
+            <ProductChecklist
+                v-if="data?.adminProduct"
+                class="max-w-96"
+                :product="data?.adminProduct"
+            />
         </div>
         <div>
+            <div
+                v-if="data?.adminProduct"
+                class="form-field gap-2 label-primary"
+            >
+                <span>Product ID:</span>
+                <div>
+                    {{ data.adminProduct.id }}
+                </div>
+                <span>Product Link:</span>
+                <a
+                    class="link-primary"
+                    :href="`/product/${data.adminProduct.slug}`"
+                    target="_blank"
+                >
+                    /product/{{ data.adminProduct.slug }}
+                </a>
+            </div>
             <FormsProduct
                 id="product-details-form"
                 :product="data?.adminProduct"
@@ -112,12 +165,17 @@
             />
             <div class="mt-4 text-end">
                 <ButtonsBase
-                    :loading="uploading && !updatingImage"
+                    :loading="(updating && !updatingImage) || creating"
                     form="product-details-form"
                 >
                     {{ data?.adminProduct ? 'Update' : 'Create' }} Product
                 </ButtonsBase>
             </div>
+            <FormsProductStocks
+                v-if="data?.adminProduct"
+                class="mt-4 border-t border-primary-300 dark:border-primary-600 pt-4"
+                :product="data?.adminProduct"
+            />
         </div>
     </div>
 </template>

@@ -13,8 +13,8 @@ class ProductPolicy
      */
     public function viewAny(User $user): bool
     {
-        //
-        return true;
+        logger('ProductPolicy viewAny');
+        return $user->role->hasPermissions(['product:viewAny']);
     }
 
     /**
@@ -23,7 +23,8 @@ class ProductPolicy
     public function view(User $user, Product $product): bool
     {
         //
-        return true;
+        logger('ProductPolicy view');
+        return $user->role->hasPermissions(['product:view']);
     }
 
     /**
@@ -32,7 +33,7 @@ class ProductPolicy
     public function create(User $user): bool
     {
         //
-        return false;
+        return $user->role->hasPermissions(['product:create']);
     }
 
     /**
@@ -41,7 +42,7 @@ class ProductPolicy
     public function update(User $user, Product $product): bool
     {
         //
-        return false;
+        return $user->role->hasPermissions(['product:update']);
     }
 
     /**
@@ -50,7 +51,7 @@ class ProductPolicy
     public function delete(User $user, Product $product): bool
     {
         //
-        return false;
+        return $user->role->hasPermissions(['product:delete']);
     }
 
     /**
@@ -59,7 +60,7 @@ class ProductPolicy
     public function restore(User $user, Product $product): bool
     {
         //
-        return false;
+        return $user->role->isAdmin();
     }
 
     /**
@@ -68,6 +69,6 @@ class ProductPolicy
     public function forceDelete(User $user, Product $product): bool
     {
         //
-        return false;
+        return $user->role->isAdmin();
     }
 }

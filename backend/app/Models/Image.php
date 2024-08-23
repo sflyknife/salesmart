@@ -31,6 +31,16 @@ use Illuminate\Support\Facades\Storage;
  * @method static \Illuminate\Database\Eloquent\Builder|Image whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Image withTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder|Image withoutTrashed()
+ * @property int|null $uploader_id
+ * @property string $targetable_type
+ * @property int $targetable_id
+ * @property int $size
+ * @property-read Model|\Eloquent $targetable
+ * @property-read \App\Models\User|null $user
+ * @method static \Illuminate\Database\Eloquent\Builder|Image whereSize($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Image whereTargetableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Image whereTargetableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Image whereUploaderId($value)
  * @mixin \Eloquent
  */
 class Image extends Model
@@ -43,6 +53,7 @@ class Image extends Model
         'path',
         'filename',
         'uploader_id',
+        'size',
     ];
 
     public static function createWithUploadedFile(UploadedFile $file, int $uploaderId, Model $target): static | null
@@ -57,6 +68,7 @@ class Image extends Model
             'filename'    => $file->getClientOriginalName(),
             'path'        => $path,
             'uploader_id' => $uploaderId,
+            'size'        => $file->getSize(),
         ]);
         $image->targetable()->associate($target);
 
@@ -71,14 +83,15 @@ class Image extends Model
 
     public function replaceImageFile(UploadedFile $file): string | null
     {
-        $path = $file->storePublicly('images');
-        if (!$path) {
+        $newPath = $file->storePublicly('images');
+        if (!$newPath) {
             return null;
         }
 
         $path = $this->path;
-        $this->path = $path;
+        $this->path = $newPath;
         $this->filename = $file->getClientOriginalName();
+        $this->size = $file->getSize();
         $this->save();
         return $path;
     }

@@ -7,7 +7,11 @@ namespace App\GraphQL\Mutations;
 use App\Models\Image;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
+/**
+ * @deprecated
+ */
 final readonly class ProfileImageUpload
 {
     /** @param  array{}  $args */
@@ -35,15 +39,20 @@ final readonly class ProfileImageUpload
         if (!$profile) {
             $profile = $user->profile()->create();
         }
-        if ($profile->image_id) {
-            $profile->image()->delete();
-            // @todo delete the image file
-        }
-        $image = Image::createWithUploadedFile($imageFile, $user->id, $profile);
-        $profile->image_id = $image->id;
-        $profile->save();
+        $oldImageFile = null;
 
+        if ($profile->image_id) {
+            $oldImageFile = $profile->image->replaceImageFile($imageFile);
+        } else {
+            $image = Image::createWithUploadedFile($imageFile, $user->id, $profile);
+            $profile->associate($image);
+        }
+
+        $profile->save();
         DB::commit();
+        if ($oldImageFile) {
+            Storage::delete($oldImageFile);
+        }
         return $profile;
 
     }

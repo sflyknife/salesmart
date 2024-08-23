@@ -1,3 +1,5 @@
+import type { OperationResult } from '@urql/vue'
+
 interface MessageType {
     id: string
     type: 'success' | 'error' | 'info' | 'ai'
@@ -28,6 +30,30 @@ export const useMessageStore = defineStore('message-store', () => {
         return messageId
     }
 
+    const fireGraphQLError = (
+        error: OperationResult,
+        defaultMessage = 'An error occurred',
+    ) => {
+        const e = getErrorMessage(error)
+        fireToastMessage({
+            type: 'error',
+            message: e.message || defaultMessage,
+        })
+    }
+
+    const fireGraphQLResult = (
+        resp: OperationResult,
+        messageSuccess: string,
+        defaultMessageError?: string,
+    ) => {
+        if (resp.error) {
+            fireGraphQLError(resp, defaultMessageError)
+        } else {
+            fireToastMessage({ type: 'success', message: messageSuccess })
+        }
+        return !resp.error
+    }
+
     const close = (id: string | MessageType) => {
         const messageId = typeof id === 'string' ? id : id.id
         messages.value = messages.value.filter((m) => m.id !== messageId)
@@ -36,6 +62,8 @@ export const useMessageStore = defineStore('message-store', () => {
     return {
         messages,
         fireToastMessage,
+        fireGraphQLResult,
+        fireGraphQLError,
         close,
     }
 })

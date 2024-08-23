@@ -45,6 +45,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|Address whereTitle($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Address withTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder|Address withoutTrashed()
+ * @property string $targetable_type
+ * @property int $targetable_id
+ * @property bool $is_public
+ * @property-read Model|\Eloquent $targetable
+ * @method static \Illuminate\Database\Eloquent\Builder|Address whereIsPublic($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Address whereTargetableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Address whereTargetableType($value)
  * @mixin \Eloquent
  */
 class Address extends Model
@@ -53,6 +60,7 @@ class Address extends Model
     use SoftDeletes;
 
     protected $fillable = [
+        'title',
         'address1',
         'address2',
         'city',
@@ -60,6 +68,10 @@ class Address extends Model
         'region',
         'phone',
         'postcode',
-        'user_id',
     ];
+
+    public function targetable()
+    {
+        return $this->morphTo();
+    }
 }

@@ -13,6 +13,7 @@
             page: currentPage,
             first: rows,
         },
+        requestPolicy: 'cache-and-network',
     })
     if (error.value) {
         messageStore.fireToastMessage({

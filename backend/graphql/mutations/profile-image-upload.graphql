@@ -1,5 +1,5 @@
 extend type Mutation {
-    profileImageUpload(
-        input: ProfileImageUploadInput!
-    ): Profile! @guard
+  profileImageUpload(input: ProfileImageUploadInput!): Profile!
+    @guard
+    @deprecated(reason: "Use meUpdate or adminUserUpdate instead")
 }

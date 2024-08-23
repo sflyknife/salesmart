@@ -6,6 +6,8 @@
         hidden?: ButtonType[]
         itemName?: string
         busy?: boolean
+        rounded?: boolean
+        size?: 'sm' | 'md' | 'lg'
     }>()
 
     defineEmits<{
@@ -17,22 +19,22 @@
     <div class="inline-grid grid-flow-col gap-x-[1px]">
         <ButtonsIcon
             v-if="!hidden?.includes('Edit')"
-            size="sm"
+            :size="size"
             :icon="mdiPencil"
             :rounded="false"
-            class="rounded-l"
+            :class="{ 'rounded-l': rounded }"
             :disabled="disabled?.includes('Edit')"
             @click="$emit('edit')"
         />
         <slot />
         <ButtonsIcon
             v-if="!hidden?.includes('Delete')"
-            size="sm"
+            :size="size"
             variant="error"
             :icon="mdiTrashCanOutline"
             :rounded="false"
             :disabled="disabled?.includes('Delete')"
-            class="rounded-r"
+            :class="{ 'rounded-r': rounded }"
             @click="$emit('delete')"
         />
     </div>

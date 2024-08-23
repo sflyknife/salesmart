@@ -1,0 +1,5 @@
+input ProductStockInput {
+  productId: Int! @rename(attribute: "product_id")
+  warehouseId: Int! @rename(attribute: "warehouse_id")
+  quantity: Int!
+}

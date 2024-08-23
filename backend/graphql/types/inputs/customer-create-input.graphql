@@ -1,0 +1,9 @@
+input CustomerCreateInput {
+  firstName: String! @rename(attribute: "first_name")
+  lastName: String! @rename(attribute: "last_name")
+  email: String!
+  password: String!
+  phone: String
+  disabled: Boolean
+  image: Upload
+}

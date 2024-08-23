@@ -1,0 +1,5 @@
+extend type Mutation {
+  meUpdate(input: MeInput! @auth): User!
+    @field(resolver: "App\\GraphQL\\Mutations\\MeUpdate")
+    @guard
+}

@@ -1,0 +1,9 @@
+## Auto generated at 2024-08-21 13:55:28
+type ProductStock {
+  id: Int!
+  quantity: Int!
+
+  warehouseId: Int! @rename(attribute: "warehouse_id")
+  product: Product!
+  warehouse: Warehouse!
+}

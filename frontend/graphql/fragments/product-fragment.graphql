@@ -14,4 +14,9 @@ fragment ProductFragment on Product {
         id
         path
     }
+    categories {
+        id
+        slug
+        title
+    }
 }

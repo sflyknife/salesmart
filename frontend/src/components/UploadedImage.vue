@@ -24,7 +24,7 @@
                 'object-fill': objectFit === 'fill',
                 'object-none': objectFit === 'none',
                 'object-scale-down': objectFit === 'scale-down',
-                rounded: rounded,
+                'rounded-lg': rounded,
             }"
             :src="raw ? src : getAssetUrl(src)"
         />

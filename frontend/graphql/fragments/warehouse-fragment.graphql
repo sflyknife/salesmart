@@ -1,0 +1,16 @@
+fragment WarehouseFragment on Warehouse {
+    id
+    title
+    slug
+    phone
+    description
+
+    image {
+        id
+        path
+    }
+
+    address {
+        ...AddressFragment
+    }
+}

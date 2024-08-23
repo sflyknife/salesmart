@@ -29,6 +29,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|Role whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Role withTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder|Role withoutTrashed()
+ * @property bool $system
+ * @property string $key
+ * @method static \Illuminate\Database\Eloquent\Builder|Role whereKey($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Role whereSystem($value)
  * @mixin \Eloquent
  */
 class Role extends Model
@@ -37,9 +41,8 @@ class Role extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'name',
-        'key',
-        'system',
+        'title',
+        'description',
     ];
 
     public function permissions()
@@ -50,5 +53,35 @@ class Role extends Model
     public function users()
     {
         return $this->hasMany(User::class);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->key === 'admin';
+    }
+
+    public function isCustomer(): bool
+    {
+        return $this->key === 'customer';
+    }
+
+    public function hasPermissions(array $permissions): bool
+    {
+        if ($this->isAdmin()) {
+            return true;
+        }
+        return $this->permissions()->whereIn('key', $permissions)->exists();
+    }
+
+    public function getPermissionGroup(): string
+    {
+        switch($this->key) {
+            case 'admin':
+                return 'admin';
+            case 'customer':
+                return 'customer';
+            default:
+                return 'staff';
+        }
     }
 }

@@ -1,0 +1,11 @@
+mutation AdminStaffCreate($input: StaffCreateInput!) {
+    adminStaffCreate(input: $input) {
+        ...UserFragment
+        role {
+            id
+            title
+        }
+        disabled
+        createdAt
+    }
+}

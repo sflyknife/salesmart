@@ -1,0 +1,5 @@
+input RoleSaveInput {
+  title: String!
+  description: String
+  permissions: [Int!]!
+}
