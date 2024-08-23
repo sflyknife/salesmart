@@ -2,14 +2,23 @@
     defineProps<{
         title: string
         message?: string
+        variant?: 'primary' | 'secondary'
     }>()
 
     const open = defineModel<boolean>({ default: false })
+    const close = () => {
+        open.value = false
+    }
 </script>
 <template>
     <OverlaysModal :open="open">
         <div
-            class="pane-secondary p-4 rounded-lg min-w-80 w-fit shadow-lg shadow-secondary-700/30"
+            class="p-4 rounded-lg min-w-80 w-fit shadow-lg shadow-secondary-700/30"
+            :class="{
+                pane: !variant,
+                'pane-primary': variant === 'primary',
+                'pane-secondary': variant === 'secondary',
+            }"
             @click.stop
         >
             <slot name="header">
@@ -26,16 +35,12 @@
                 name="footer"
                 class="flex flex-row"
                 :open="open"
-                :close="
-                    () => {
-                        open = false
-                    }
-                "
+                :close="close"
             >
                 <div class="flex justify-end w-full">
-                    <slot name="buttons" :close="() => (open = false)">
-                        <ButtonsBase @click="open = false"> Close </ButtonsBase>
-                        <slot name="primaryButton" @close="open = false" />
+                    <slot name="buttons" :close="close">
+                        <ButtonsBase @click="close"> Close </ButtonsBase>
+                        <slot name="primaryButton" @close="close" />
                     </slot>
                 </div>
             </slot>

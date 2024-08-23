@@ -2,19 +2,14 @@
 
 namespace App\Exceptions;
 
-use Exception;
-use GraphQL\Error\ClientAware;
-use GraphQL\Error\ProvidesExtensions;
-
-final class InvalidInputException extends Exception implements ClientAware, ProvidesExtensions
+class InvalidInputException extends FieldException
 {
     /** @var @string */
     protected $reason;
 
-    public function __construct(string $message, string $reason, protected array $fields = [])
+    public function __construct(string $message, string $reason, array $fields = [])
     {
-        parent::__construct($message);
-
+        parent::__construct($message, $fields);
         $this->reason = $reason;
     }
 
@@ -33,18 +28,9 @@ final class InvalidInputException extends Exception implements ClientAware, Prov
      */
     public function getExtensions(): array
     {
-        $extensions = [
-            'reason' => $this->reason,
-        ];
-        if (!empty($this->fields)) {
-            $extensions['fields'] = $this->fields;
-        }
-        return $extensions;
-    }
+        $extensions = parent::getExtensions();
 
-    public function addErrorField(string $field, string $message)
-    {
-        $this->fields[$field] = $message;
-        return $this;
+        $extensions['reason'] = $this->reason;
+        return $extensions;
     }
 }

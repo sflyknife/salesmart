@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\GraphQL\Mutations\Admin;
 
 use App\Models\Image;
+use App\Models\Role;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\UnauthorizedException;
 
 final readonly class CustomerCreate
@@ -22,20 +25,35 @@ final readonly class CustomerCreate
         }
 
         $input = $args['input'];
-        /** @var User $customer */
+
+        /** @var Image|null $image */
+        $image = null;
         DB::beginTransaction();
 
-        $customer = User::create($input);
-        $profile = $customer->profile;
+        try {
+            /** @var User $customer */
+            $customer = new User($input);
+            $customerRole = Role::where('key', 'customer')->first();
+            $customer->role()->associate($customerRole);
+            $customer->save();
 
-        $imageFile = $input['image'] ?? null;
-        if ($imageFile) {
-            $image = Image::createWithUploadedFile($imageFile, $admin->id, $profile);
-            $profile->image()->associate($image);
+            $profile = $customer->profile;
+
+            $imageFile = $input['image'] ?? null;
+            if ($imageFile) {
+                $image = Image::createWithUploadedFile($imageFile, $admin->id, $profile);
+                $profile->image()->associate($image);
+            }
+            $profile->update($input);
+            $profile->save();
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            if ($image) {
+                Storage::delete($image->path);
+            }
+            throw $e;
         }
-        $profile->update($input);
-        $profile->save();
-        DB::commit();
 
         return $customer;
     }

@@ -1,5 +1,5 @@
 extend type Mutation {
-  adminProductDelete(id: Int!): Boolean!
+  adminProductDelete(id: Int! @eq): Boolean!
     @field(resolver: "App\\GraphQL\\Mutations\\Admin\\ProductDelete")
-    @guard
+    @canQuery(ability: "delete")
 }

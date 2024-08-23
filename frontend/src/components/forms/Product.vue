@@ -1,4 +1,6 @@
 <script setup lang="ts">
+    import type { AdminProductFragment } from '~~/graphql/fragments/admin-product-fragment.hook'
+
     export interface ProductData {
         title: string
         description: string
@@ -15,12 +17,7 @@
         onSale: false,
     }
     const props = defineProps<{
-        product?:
-            | (Omit<ProductData, 'categoryId'> & {
-                  liveAt?: number | null
-                  categories: { id: number }[]
-              })
-            | null
+        product?: AdminProductFragment | null
     }>()
 
     const emit = defineEmits<{

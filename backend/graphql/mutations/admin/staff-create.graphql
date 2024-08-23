@@ -1,0 +1,5 @@
+extend type Mutation {
+  adminStaffCreate(input: StaffCreateInput!): User!
+    @field(resolver: "App\\GraphQL\\Mutations\\Admin\\StaffCreate")
+    @staffManager(scopes: ["create"])
+}

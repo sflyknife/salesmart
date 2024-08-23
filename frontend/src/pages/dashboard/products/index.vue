@@ -3,14 +3,18 @@
     import type { ProductListFragment } from '~~/graphql/fragments/product-list-fragment.hook'
     import { useAdminProductDeleteMutation } from '~~/graphql/mutations/admin/product-delete.hook'
     import { useAdminProductsQuery } from '~~/graphql/queries/admin/products.hook'
+    import type { ProductSearchInput } from '~~/graphql/types'
     const rows = 12
     const currentPage = useRoutePaginator()
     const baseUrl = '/dashboard/products'
+    const searchString = ref('')
+    const searchInput = ref<ProductSearchInput>({})
 
     const { data, fetching, error, executeQuery } = useAdminProductsQuery({
         variables: {
             first: rows,
             page: currentPage,
+            input: searchInput,
         },
         requestPolicy: 'cache-and-network',
     })
@@ -22,6 +26,12 @@
     const router = useRouter()
     const rowClass =
         'grid-cols-[8rem,1fr,3fr,4rem,4rem,4rem,6rem] gap-4 py-2 border-b-primary-500/50 items-center'
+
+    const doSearch = () => {
+        searchInput.value = {
+            searchString: searchString.value,
+        }
+    }
 
     const onEdit = (item: ProductListFragment) => {
         router.push(`${baseUrl}/${item.id}`)
@@ -75,11 +85,18 @@
         >
         <form class="flex" @submit.prevent>
             <ControlsInput
+                v-model="searchString"
                 name="Search"
                 placeholder="Search"
                 class="rounded-l-lg"
+                @keydown.enter="doSearch"
             />
-            <button class="button-primary px-4 y-2 rounded-r-lg">Search</button>
+            <button
+                class="button-primary px-4 y-2 rounded-r-lg"
+                @click="doSearch"
+            >
+                Search
+            </button>
             <div class="flex-grow"></div>
             <ButtonsBase @click="router.push(`${baseUrl}/new`)">
                 New Product
@@ -87,7 +104,7 @@
         </form>
         <LayoutGrid
             v-model:current-page="currentPage"
-            :skeleton="{ cols: 5, rows, rowClass: 'h-28' }"
+            :skeleton="{ cols: 7, rows, rowClass: 'h-28' }"
             :row-class="rowClass"
             :total-pages="data?.adminProducts.paginatorInfo.lastPage"
             :fetching="fetching"
@@ -109,6 +126,7 @@
                         :src="item.primaryImage?.path"
                         :alt="item.title"
                         class="image-grid"
+                        object-fit="cover"
                     />
                     <div
                         class="absolute top-0 left-0 text-white text-xs rounded-tl rounded-br p-1 leading-none"
@@ -143,10 +161,27 @@
                         :icon="item.onSale ? mdiTagCheck : mdiTagOffOutline"
                     />
                 </div>
+                <!-- Todo fetch stock and sale data separately-->
                 <div class="text-right">{{ 0 }}</div>
-                <div class="text-right">{{ 0 }}</div>
+                <div
+                    class="text-right"
+                    :class="
+                        item.stocks.every((s) => s.quantity === 0)
+                            ? 'label-error'
+                            : 'label-primary'
+                    "
+                >
+                    {{
+                        item.stocks.reduce(
+                            (acc, current) => acc + current.quantity,
+                            0,
+                        )
+                    }}
+                </div>
                 <div class="flex items-center justify-end">
                     <ButtonsRowActions
+                        size="sm"
+                        rounded
                         @delete="onDelete(item)"
                         @edit="onEdit(item)"
                     />

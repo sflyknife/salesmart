@@ -37,6 +37,14 @@ use Illuminate\Support\Facades\Cache;
  * @method static \Illuminate\Database\Eloquent\Builder|User whereRememberToken($value)
  * @method static \Illuminate\Database\Eloquent\Builder|User whereRoleId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|User whereUpdatedAt($value)
+ * @property string $first_name
+ * @property string $last_name
+ * @property string $uuid
+ * @property bool $disabled
+ * @method static \Illuminate\Database\Eloquent\Builder|User whereDisabled($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|User whereFirstName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|User whereLastName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|User whereUuid($value)
  * @mixin \Eloquent
  */
 class User extends Authenticatable
@@ -55,6 +63,7 @@ class User extends Authenticatable
         'email',
         'password',
         'disabled',
+        'role_id',
     ];
 
     /**

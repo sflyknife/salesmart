@@ -9,6 +9,7 @@
         mdiFileTableBoxMultiple,
         mdiShieldKeyOutline,
         mdiTruckCargoContainer,
+        mdiWarehouse,
     } from '@mdi/js'
 
     const userStore = useUserStore()
@@ -38,9 +39,14 @@
             <SvgIcon class="inline-block mr-2" :icon="mdiAccountGroup" />
             Customer
         </NuxtLink>
-        <div v-if="isAdmin">
+        <NuxtLink
+            v-if="isAdmin"
+            to="/dashboard/staffs"
+            class="block"
+            active-class="font-bold"
+        >
             <SvgIcon class="inline-block mr-2" :icon="mdiAccountTieHat" /> Staff
-        </div>
+        </NuxtLink>
         <NuxtLink
             to="/dashboard/categories"
             class="block"
@@ -59,6 +65,14 @@
         >
             <SvgIcon class="inline-block mr-2" :icon="mdiCubeOutline" />
             Products
+        </NuxtLink>
+        <NuxtLink
+            to="/dashboard/warehouses"
+            class="block"
+            active-class="font-bold"
+        >
+            <SvgIcon class="inline-block mr-2" :icon="mdiWarehouse" />
+            Warehouses
         </NuxtLink>
         <NuxtLink
             to="/dashboard/shipping"

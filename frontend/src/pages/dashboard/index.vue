@@ -11,7 +11,7 @@
 <template>
     <div>
         <div class="text-2xl font-medium">
-            {{ greetings }} {{ userStore.user.firstName }}
+            {{ greetings }} {{ userStore.user!.firstName }}
         </div>
         <p>Welcome to the dashboard. You can perform various actions here.</p>
     </div>

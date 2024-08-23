@@ -6,7 +6,7 @@ fragment UserFragment on User {
     disabled
     role {
         id
-        name
+        title
         key
     }
     profile {

@@ -17,6 +17,12 @@
         }"
     >
         <NuxtLink :to="`/product/${product.slug}`">
+            <div
+                v-if="product.salePrice && product.onSale"
+                class="absolute top-0 left-0 bg-orange-500 text-white text-xl font-semibold px-2 py-1 rounded-br-lg rounded-tl-lg drop-shadow"
+            >
+                Sale
+            </div>
             <div class="aspect-[16/9]">
                 <UploadedImage
                     :src="product.primaryImage?.path"
@@ -24,15 +30,9 @@
                     object-fit="cover"
                 />
             </div>
-            <div class="p-6">
-                <div
-                    v-if="product.salePrice && product.onSale"
-                    class="absolute top-0 left-0 bg-orange-500 text-white text-xl font-semibold px-3 py-1 rounded-br-lg rounded-tl-lg"
-                >
-                    Sale
-                </div>
+            <div class="px-4 pb-4 pt-2.5">
                 <h3
-                    class="text-xl font-bold mb-3"
+                    class="text-xl font-bold mb-2"
                     :class="{
                         'text-primary-500 dark:text-primary-300':
                             variant === 'primary' || !variant,

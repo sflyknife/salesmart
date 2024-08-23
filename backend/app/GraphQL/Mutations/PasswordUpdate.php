@@ -6,6 +6,7 @@ namespace App\GraphQL\Mutations;
 
 use App\Entities\AuthResult;
 use App\Entities\JwtToken;
+use App\Exceptions\InvalidInputException;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -21,7 +22,7 @@ final readonly class PasswordUpdate
         $user = Auth::user();
         $input = $args['input'];
         if (!Hash::check($input['current_password'], $user->password)) {
-            throw new UnauthorizedException('The old password is incorrect');
+            throw new InvalidInputException('Incorrect password.', 'password', ['current_password']);
         }
         $user->update([
             'password' => Hash::make($input['new_password']),

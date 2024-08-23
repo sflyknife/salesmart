@@ -1,6 +1,7 @@
 <script setup lang="ts">
     import { useRoutePaginator } from '#imports'
     import { mdiTruckCargoContainer } from '@mdi/js'
+    import type { ShippingMethodDataType } from '~/types/shippingMethod'
     import { useAdminShippingMethodDeleteMutation } from '~~/graphql/mutations/admin/shipping-method-delete.hook'
     import { useAdminShippingMethodsQuery } from '~~/graphql/queries/admin/shipping-methods.hook'
     const currentPage = useRoutePaginator()
@@ -22,7 +23,15 @@
     const messageStore = useMessageStore()
     const confirmationStore = useConfirmationStore()
     const rowClass =
-        'grid-cols-[1fr,3fr,6rem,7rem] border-b-primary-500/50 py-2 gap-x-4 items-center'
+        'grid-cols-[1fr,3fr,6rem,6rem,6rem,6rem,7rem] border-b-primary-500/50 py-2 gap-x-4 items-center'
+
+    const selectedShipping = shallowRef<ShippingMethodDataType | null>(null)
+    const dialogOpen = ref(false)
+
+    const onEdit = (item: ShippingMethodDataType | null) => {
+        selectedShipping.value = item
+        dialogOpen.value = true
+    }
 
     const onDelete = (id: number) => {
         confirmationStore.openConfirmation({
@@ -72,7 +81,9 @@
                 Search
             </button>
             <div class="flex-grow"></div>
-            <ButtonsBase> New Shipping Method </ButtonsBase>
+            <ButtonsBase @click="onEdit(null)">
+                New Shipping Method
+            </ButtonsBase>
         </form>
         <ClientOnly>
             <LayoutGrid
@@ -91,6 +102,9 @@
                     <div>Name</div>
                     <div>Description</div>
                     <div class="text-right">Price</div>
+                    <div>Max Distance</div>
+                    <div>Max Weight</div>
+                    <div class="text-right">Min Total</div>
                     <div></div>
                 </template>
                 <template #default="{ item }">
@@ -101,13 +115,27 @@
                     <div class="text-right">
                         <LabelsMoney :value="item.price" />
                     </div>
+                    <div>
+                        {{ item.maxDistance ? `${item.maxDistance} km` : '' }}
+                    </div>
+                    <div>{{ item.maxWeight ? `${item.maxWeight} g` : '' }}</div>
+                    <div class="text-right">
+                        <LabelsMoney :value="item.minTotal" />
+                    </div>
                     <ButtonsRowActions
+                        size="sm"
+                        rounded
                         class="w-fit justify-self-end"
                         @delete="onDelete(item.id)"
+                        @edit="onEdit(item)"
                     />
                 </template>
                 <template #empty> No shipping methods available. </template>
             </LayoutGrid>
+            <DialogsShippingMethodEdit
+                :id="selectedShipping"
+                v-model="dialogOpen"
+            />
         </ClientOnly>
     </div>
 </template>

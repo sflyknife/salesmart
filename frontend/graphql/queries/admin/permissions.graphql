@@ -1,0 +1,14 @@
+query AdminPermissions($first: Int!, $page: Int!) {
+    adminPermissions(first: $first, page: $page) {
+        paginatorInfo {
+            total
+            lastPage
+            currentPage
+        }
+        data {
+            id
+            key
+            title
+        }
+    }
+}

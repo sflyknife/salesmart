@@ -1,0 +1,3 @@
+extend type Query {
+  adminWarehouses: [Warehouse!]! @paginate(defaultCount: 10)
+}

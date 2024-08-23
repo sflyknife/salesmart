@@ -1,0 +1,5 @@
+extend type Mutation {
+  adminRoleSave(id: Int, input: RoleSaveInput!): Role!
+    @field(resolver: "App\\GraphQL\\Mutations\\Admin\\RoleSave")
+    @adminOnly
+}

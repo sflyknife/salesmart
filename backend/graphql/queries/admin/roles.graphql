@@ -1,0 +1,6 @@
+extend type Query {
+  adminRoles: [Role!]!
+    @paginate
+    @orderBy(column: "title")
+    @staffManager(scopes: ["readAny"])
+}

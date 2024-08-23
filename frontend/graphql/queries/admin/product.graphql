@@ -1,9 +1,6 @@
+#import ../fragments/admin-product-fragment.graphql
 query AdminProduct($id: Int!) {
     adminProduct(id: $id) {
-        ...ProductFragment
-        liveAt
-        categories {
-            id
-        }
+        ...AdminProductFragment
     }
 }

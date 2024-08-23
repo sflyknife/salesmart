@@ -4,6 +4,7 @@ input ProductUpdateInput {
   salePrice: Int @rename(attribute: "sale_price")
   onSale: Boolean @rename(attribute: "on_sale")
   description: String
+  live: Boolean
 
   categories: [Int!]
 

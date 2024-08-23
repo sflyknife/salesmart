@@ -1,0 +1,6 @@
+extend type Query {
+  adminStaffs(input: UserSearchInput): [User!]!
+    @paginate(builder: "App\\GraphQL\\Queries\\Admin\\Staffs", defaultCount: 12)
+    @guard
+    @canModel(ability: "viewAny", model: "App\\Models\\User")
+}

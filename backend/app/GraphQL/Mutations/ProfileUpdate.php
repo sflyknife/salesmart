@@ -7,6 +7,7 @@ namespace App\GraphQL\Mutations;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\UnauthorizedException;
 
 final readonly class ProfileUpdate
@@ -19,15 +20,12 @@ final readonly class ProfileUpdate
 
         /** @var User $currentUser */
         $currentUser = Auth::user();
-        if ($userId && $currentUser->id !== $userId) {
-            $role = $currentUser->role;
-            if ($role?->key !== 'admin') {
-                throw new UnauthorizedException('You are not authorized to update this profile');
-            }
-            $user = User::query()->findOrFail($userId);
-        } else {
-            $user = $currentUser;
+        $user = $userId ? User::findOrFail($userId) : $currentUser;
+
+        if (!Gate::inspect('update', $user)) {
+            throw new UnauthorizedException('You are not authorized to perform this action');
         }
+
         DB::beginTransaction();
         $user->update($input);
         if ($input['phone']) {

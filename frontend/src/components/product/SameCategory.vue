@@ -1,0 +1,50 @@
+<script setup lang="ts">
+    import { useCategoryQuery } from '~~/graphql/queries/category.hook'
+    const props = defineProps<{
+        categorySlug: string
+        excludeProductSlug?: string
+        count: number
+    }>()
+    const { data } = useCategoryQuery({
+        variables: {
+            slug: props.categorySlug,
+            first: props.count || 4,
+            page: 1,
+            productSearch: props.excludeProductSlug
+                ? {
+                      excludes: [props.excludeProductSlug],
+                  }
+                : null,
+        },
+        requestPolicy: 'cache-and-network',
+    })
+</script>
+<template>
+    <div class="empty:hidden">
+        <template v-if="data?.category?.products.data.length">
+            <h2 class="text-2xl font-medium py-8">
+                More from
+                {{ data.category.title }}
+                <NuxtLink
+                    class="link-primary underline"
+                    :to="`/category/${categorySlug}`"
+                >
+                    View More
+                </NuxtLink>
+            </h2>
+            <div
+                class="grid gap-8"
+                :style="{
+                    gridTemplateColumns: `repeat(${count}, 1fr)`,
+                }"
+            >
+                <ProductFeatured
+                    v-for="product in data?.category?.products.data"
+                    :key="product.slug"
+                    :product="product"
+                    variant="secondary"
+                />
+            </div>
+        </template>
+    </div>
+</template>

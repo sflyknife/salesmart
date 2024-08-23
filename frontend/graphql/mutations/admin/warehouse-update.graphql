@@ -1,0 +1,6 @@
+#import ../../fragments/warehouse-fragment.graphql
+mutation AdminWarehouseUpdate($id: Int!, $input: WarehouseUpdateInput!) {
+    adminWarehouseUpdate(id: $id, input: $input) {
+        ...WarehouseFragment
+    }
+}

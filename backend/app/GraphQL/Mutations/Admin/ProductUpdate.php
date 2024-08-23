@@ -18,9 +18,6 @@ final readonly class ProductUpdate
         /** @var User $user */
         $user = Auth::user();
 
-        if ($user->role->key !== 'admin') {
-            throw new \Exception('You are not authorized to perform this action');
-        }
         /** @var Product $product */
         $product = Product::findOrFail($args['id']);
         $input = $args['input'];
@@ -39,6 +36,13 @@ final readonly class ProductUpdate
             $categories = $input['categories'] ?? null;
             if ($categories) {
                 $product->categories()->sync($categories);
+            }
+
+            $shouldLive = $input['live'] ?? null;
+            if ($shouldLive) {
+                $product->live_at = now();
+            } elseif ($shouldLive === false) {
+                $product->live_at = null;
             }
 
             $product->save();

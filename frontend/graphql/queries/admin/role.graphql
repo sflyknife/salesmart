@@ -1,0 +1,14 @@
+query AdminRole($id: Int!) {
+    adminRole(id: $id) {
+        id
+        key
+        title
+        description
+        system
+        permissions {
+            id
+            key
+            title
+        }
+    }
+}

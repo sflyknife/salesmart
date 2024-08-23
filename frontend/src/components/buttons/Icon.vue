@@ -1,4 +1,6 @@
 <script setup lang="ts">
+    import { mdiLoading } from '@mdi/js'
+
     withDefaults(
         defineProps<{
             loading?: boolean
@@ -30,6 +32,10 @@
         }"
         :disabled="loading"
     >
-        <SvgIcon :size="size" :icon="icon" />
+        <SvgIcon
+            :size="size"
+            :icon="loading ? mdiLoading : icon"
+            :class="loading ? 'animate-spin' : ''"
+        />
     </button>
 </template>

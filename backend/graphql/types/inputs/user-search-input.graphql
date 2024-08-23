@@ -1,0 +1,3 @@
+input UserSearchInput {
+  search: String
+}

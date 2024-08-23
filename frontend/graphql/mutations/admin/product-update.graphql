@@ -1,5 +1,6 @@
+#import ../fragments/admin-product-fragment.graphql
 mutation AdminProductUpdate($id: Int!, $input: ProductUpdateInput!) {
     adminProductUpdate(id: $id, input: $input) {
-        ...ProductFragment
+        ...AdminProductFragment
     }
 }

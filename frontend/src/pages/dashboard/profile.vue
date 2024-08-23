@@ -1,58 +1,77 @@
 <script setup lang="ts">
-    import { useProfileImageUploadMutation } from '~~/graphql/mutations/profile-image-upload.hook'
-    const userStore = useUserStore()
-    const { executeMutation: uploadImage, fetching } =
-        useProfileImageUploadMutation()
+    import type { BaseProfileDataType } from '~/types/profile'
+    import { useMeUpdateMutation } from '~~/graphql/mutations/me-update.hook'
+    import { useMeQuery } from '~~/graphql/queries/me.hook'
+    import type { MeInput } from '~~/graphql/types'
+
+    const { data } = useMeQuery({
+        requestPolicy: 'cache-and-network',
+        variables: {},
+    })
+    const messageStore = useMessageStore()
+
+    const { executeMutation, fetching: updating } = useMeUpdateMutation()
 
     const onUpload = async (event: Event) => {
+        if (!data?.value?.me) {
+            return
+        }
+
         const file = (event.target as HTMLFormElement).file.files[0]
 
-        await uploadImage({
+        const resp = await executeMutation({
             input: {
                 image: file,
-                userId: userStore.user!.id,
             },
         })
+        messageStore.fireGraphQLResult(
+            resp,
+            'Profile image updated successfully',
+        )
+    }
+
+    const onSubmit = async (data: BaseProfileDataType) => {
+        const input: MeInput = {
+            firstName: data.firstName,
+            lastName: data.lastName,
+            phone: data.phone,
+        }
+        if (Object.keys(input).length === 0) {
+            return
+        }
+        const resp = await executeMutation({
+            input,
+        })
+        messageStore.fireGraphQLResult(resp, 'Profile updated successfully')
     }
 </script>
 <template>
-    <div v-if="userStore.user" class="grid grid-cols-2 gap-8">
-        <div>
-            <div class="pane-secondary aspect-square rounded-lg max-w-96">
-                <UploadedImage
-                    v-if="userStore.user.profile?.image"
-                    :src="userStore.user.profile.image.path"
-                    alt="Profile Image"
-                    class="rounded-lg w-full h-full block object-contain"
-                />
-            </div>
-            <form
-                enctype="multipart/form-data"
-                name="profile-image-form"
+    <div v-if="data" class="grid grid-cols-2 gap-8">
+        <div class="max-w-96">
+            <FormsImageUploadForm
+                id="image-upload"
+                :image-src="data.me?.profile?.image?.path"
+                with-button
+                rounded
+                size="sm"
+                :uploading="updating"
                 @submit.prevent="onUpload"
-            >
-                <div class="mb-2">
-                    <input type="file" name="file" class="mt-4" />
-                </div>
-                <div>
-                    <ButtonsBase type="submit" size="sm" :loading="fetching"
-                        >Upload Photo</ButtonsBase
-                    >
-                </div>
-            </form>
+            />
         </div>
         <div>
             <div class="font-medium text-2xl mb-8">Edit My Profile</div>
             <FormsBaseProfile
                 id="profile-form"
-                :profile="{
-                    firstName: userStore.user!.firstName,
-                    lastName: userStore.user!.lastName,
-                    phone: userStore.user!.profile?.phone ?? '',
-                }"
+                :user="data.me"
+                @submit="onSubmit"
             />
             <p class="text-right">
-                <ButtonsBase type="submit" class="mt-4" form="profile-form">
+                <ButtonsBase
+                    type="submit"
+                    class="mt-4"
+                    form="profile-form"
+                    :loading="updating"
+                >
                     Update Profile
                 </ButtonsBase>
             </p>
