@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { mdiMinus, mdiPlus } from '@mdi/js'
+    import { mdiMinus, mdiPlus, mdiSaleOutline } from '@mdi/js'
     import { useProductQuery } from '~~/graphql/queries/product.hook'
     const route = useRoute()
     const slug = route.params.slug as string
@@ -20,6 +20,9 @@
     })
     const { value, increase, decrease, canDecrease, canIncrease } =
         useQuantityInput(1, 1, 99)
+    const onSale = computed(() => {
+        return data.value?.product?.salePrice && data.value?.product?.onSale
+    })
 </script>
 <template>
     <div v-if="data?.product" class="pane h-full">
@@ -39,9 +42,7 @@
                     >
                 </template>
                 /
-                <span class="text-primary font-medium">{{
-                    data.product.title
-                }}</span>
+                <span class="text-primary">{{ data.product.title }}</span>
             </div>
             <div class="grid grid-cols-2 gap-x-16">
                 <UploadedImage
@@ -49,32 +50,46 @@
                     class="w-full aspect-square rounded-lg"
                 />
                 <div>
-                    <h1 class="text-4xl py-8 label-primary font-semibold">
+                    <h1
+                        class="text-4xl py-8 font-semibold"
+                        :class="{
+                            'text-orange-500': onSale,
+                            'label-primary': !onSale,
+                        }"
+                    >
+                        <SvgIcon
+                            v-if="onSale"
+                            :icon="mdiSaleOutline"
+                            class="inline-block"
+                            size="fit"
+                        />
                         {{ data.product.title }}
                     </h1>
                     <p>
                         {{ data.product.description }}
                     </p>
                     <div>
-                        <p
-                            v-if="data.product.salePrice && data.product.onSale"
-                            class="my-2"
-                        >
+                        <p class="my-2">
                             <LabelsMoney
-                                :value="data.product.salePrice"
-                                class="label-primary font-semibold text-6xl"
+                                :value="
+                                    onSale
+                                        ? data.product.salePrice
+                                        : data.product.price
+                                "
+                                class="font-semibold text-6xl"
+                                :class="{
+                                    'text-orange-500 hover:scale-150 block w-fit transition-transform hover:drop-shadow-lg':
+                                        onSale,
+                                    'label-primary': !onSale,
+                                }"
                             />
                         </p>
-                        <p
-                            v-if="data.product.salePrice && data.product.onSale"
-                            class="my-2 text-lg font-medium"
-                        >
+                        <p v-if="onSale" class="my-2 text-lg font-medium">
                             Was:
                             <LabelsMoney
+                                class="label-primary"
                                 :class="{
-                                    'line-through':
-                                        data.product.salePrice &&
-                                        data.product.onSale,
+                                    'line-through': onSale,
                                 }"
                                 :value="data.product.price"
                             />
