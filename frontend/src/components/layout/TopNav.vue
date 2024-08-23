@@ -60,9 +60,14 @@
                         >Home</NuxtLink
                     >
                     <NuxtLink
-                        href="/categories"
+                        to="/categories"
                         class="link-primary hover:underline"
                         >Categories</NuxtLink
+                    >
+                    <NuxtLink
+                        to="/products"
+                        class="link-primary hover:underline"
+                        >Products</NuxtLink
                     >
                     <template v-if="!userStore.user">
                         <NuxtLink

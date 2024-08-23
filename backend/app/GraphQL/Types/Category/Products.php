@@ -12,11 +12,18 @@ final readonly class Products
     /** @param  array{}  $args */
     public function __invoke(Category $category, array $args)
     {
-        // $input = $args['input'] ?? [];
-        return Product::query()
+        $input = $args['input'] ?? [];
+        $excludes = $input['excludes'] ?? [];
+
+        $query = Product::query()
             ->whereNotNull('live_at')
             ->whereHas('categories', function ($query) use ($category) {
                 $query->where('slug', $category->slug);
             });
+
+        if ($excludes) {
+            $query = $query->whereNotIn('slug', $excludes);
+        }
+        return $query;
     }
 }

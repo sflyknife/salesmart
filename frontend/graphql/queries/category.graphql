@@ -1,4 +1,9 @@
-query Category($slug: String!, $first: Int!, $page: Int!) {
+query Category(
+    $slug: String!
+    $first: Int!
+    $page: Int!
+    $productSearch: ProductSearchInput
+) {
     category(slug: $slug) {
         id
         title
@@ -7,7 +12,7 @@ query Category($slug: String!, $first: Int!, $page: Int!) {
             id
             path
         }
-        products(first: $first, page: $page) {
+        products(first: $first, page: $page, input: $productSearch) {
             paginatorInfo {
                 total
                 currentPage

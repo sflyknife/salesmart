@@ -15,12 +15,34 @@
             message: 'Product not found',
         })
     }
+    const primaryCategory = computed(() => {
+        return data.value?.product?.categories[0]
+    })
     const { value, increase, decrease, canDecrease, canIncrease } =
         useQuantityInput(1, 1, 99)
 </script>
 <template>
     <div v-if="data?.product" class="pane h-full">
         <div class="container mx-auto">
+            <div class="py-2">
+                <NuxtLink class="link-primary underline" to="/">Home</NuxtLink>
+                /
+                <NuxtLink class="link-primary underline" to="/products"
+                    >Products</NuxtLink
+                >
+                <template v-if="primaryCategory">
+                    /
+                    <NuxtLink
+                        class="link-primary underline"
+                        :to="`/category/${primaryCategory.slug}`"
+                        >{{ primaryCategory.title }}</NuxtLink
+                    >
+                </template>
+                /
+                <span class="text-primary font-medium">{{
+                    data.product.title
+                }}</span>
+            </div>
             <div class="grid grid-cols-2 gap-x-16">
                 <UploadedImage
                     :src="data.product.primaryImage?.path"
@@ -93,6 +115,15 @@
                         </div>
                     </div>
                 </div>
+            </div>
+            <div v-if="primaryCategory" class="mb-8">
+                <ClientOnly>
+                    <ProductSameCategory
+                        :exclude-product-slug="data.product.slug"
+                        :category-slug="primaryCategory.slug"
+                        :count="4"
+                    />
+                </ClientOnly>
             </div>
         </div>
     </div>
