@@ -2,7 +2,7 @@ import type { AddressType } from '~/types/address'
 import type { CartItemType } from '~/types/shoppingCart'
 
 export const useShoppingCartStore = defineStore('shopping-cart-store', () => {
-    const cartItems = shallowRef<CartItemType[]>([])
+    const cartItems = ref<CartItemType[]>([])
     const userStore = useUserStore()
     const shippingMethod = ref<{
         id: number
@@ -59,16 +59,23 @@ export const useShoppingCartStore = defineStore('shopping-cart-store', () => {
     })
 
     const removeNewItem = (item: CartItemType) => {
-        newAddedItems.value = newAddedItems.value.filter((i) => i === item)
+        newAddedItems.value = newAddedItems.value.filter(
+            (i) => i.slug === item.slug,
+        )
     }
 
     onMounted(() => {
         if (!import.meta.client) {
             return
         }
-        cartItems.value = JSON.parse(
+        const items = JSON.parse(
             window?.localStorage?.getItem('shopping-cart-items') || '[]',
         )
+        const map = new Map<string, CartItemType>()
+        items.forEach((item: CartItemType) => {
+            map.set(item.slug, item)
+        })
+        cartItems.value = Array.from(map.values())
     })
 
     return {

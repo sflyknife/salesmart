@@ -30,16 +30,16 @@
                 .filter(Boolean) as CartItemWithProductType[]) || []
         )
     })
-    const onItemUpdate = (item: CartItemWithProductType) => {
-        console.log('onItemUpdate', item)
-        shoppingCartStore.items = shoppingCartStore.items.map((cartItem) =>
-            cartItem.slug === item.slug
-                ? item
-                : {
+    const onItemUpdate = (updates: CartItemWithProductType) => {
+        const newItems = shoppingCartStore.items.map((item) =>
+            item.slug === updates.slug
+                ? {
                       ...item,
-                      quantity: cartItem.quantity,
-                  },
+                      quantity: updates.quantity,
+                  }
+                : item,
         )
+        shoppingCartStore.items = newItems
     }
     const onItemRemove = (slug: string) => {
         shoppingCartStore.items = shoppingCartStore.items.filter(

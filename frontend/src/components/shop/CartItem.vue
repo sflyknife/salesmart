@@ -38,9 +38,16 @@
         </div>
         <div>
             <ControlsInput
-                v-model="item.quantity"
+                :model-value="item.quantity"
                 class="w-full block rounded"
                 type="number"
+                min="1"
+                @update:model-value="
+                    item = {
+                        ...item,
+                        quantity: Number($event) ?? item.quantity,
+                    }
+                "
             />
         </div>
         <div class="text-right">
