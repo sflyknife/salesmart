@@ -5,6 +5,7 @@
     const props = defineProps<{
         name: string // Form name is required for input id prefix
         address?: AddressFragment | null
+        withTitle?: boolean
     }>()
     const initialData = {
         title: '',
@@ -54,6 +55,7 @@
     <form :name="name" @submit.prevent="onSubmit">
         <FormsAddressFields
             v-model="data"
+            :with-title="withTitle"
             class="form-field gap-2"
             :name="name"
         />

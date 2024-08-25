@@ -14,7 +14,7 @@
 </script>
 <template>
     <div
-        class="grid grid-cols-[9rem,1fr,7rem,4rem,8rem,3rem] items-center box-secondary gap-4 border rounded-lg pr-4"
+        class="grid grid-cols-[9rem,1fr,7rem,4rem,8rem,3rem] items-center gap-4 pr-4"
     >
         <div>
             <UploadedImage

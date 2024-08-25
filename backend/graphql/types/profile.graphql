@@ -1,5 +1,8 @@
 type Profile {
-    userId: Int! @rename(attribute: "user_id")
-    phone: String
-    image: Image
+  userId: Int! @rename(attribute: "user_id")
+  phone: String
+  image: Image
+
+  shippingAddress: Address
+  billingAddress: Address
 }

@@ -1,19 +1,19 @@
 <script setup lang="ts">
     import { useShippingMethodsQuery } from '~~/graphql/queries/shipping-methods.hook'
 
-    const selected = ref<number | null>(null)
+    const shoppingCartStore = useShoppingCartStore()
     const { data } = useShippingMethodsQuery({
         variables: {
             first: 10,
             page: 1,
         },
     })
-    const selectedMethod = computed(() => {
-        if (!data.value) return null
-        return data.value.shippingMethods?.data.find(
-            (method) => method.id === selected.value,
-        )
-    })
+    const onSelect = (id: number | null) => {
+        shoppingCartStore.shippingMethod =
+            data.value?.shippingMethods?.data.find(
+                (method) => method.id === id,
+            ) ?? null
+    }
 </script>
 <template>
     <div class="form-field">
@@ -22,12 +22,13 @@
         </label>
         <ControlsShippingSelect
             id="shipping-method"
-            v-model="selected"
+            :model-value="shoppingCartStore.shippingMethod?.id"
             class="rounded"
             preselect
+            @update:model-value="onSelect"
         />
-        <div v-if="selectedMethod" class="col-start-2 mt-2">
-            {{ selectedMethod.description }}
+        <div v-if="shoppingCartStore.shippingMethod" class="col-start-2 mt-2">
+            {{ shoppingCartStore.shippingMethod.description }}
         </div>
     </div>
 </template>
