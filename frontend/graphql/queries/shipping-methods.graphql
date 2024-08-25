@@ -1,0 +1,14 @@
+query ShippingMethods($first: Int!, $page: Int!) {
+    shippingMethods(first: $first, page: $page) {
+        data {
+            id
+            title
+            description
+            price
+        }
+        paginatorInfo {
+            currentPage
+            lastPage
+        }
+    }
+}

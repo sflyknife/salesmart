@@ -2,4 +2,5 @@ input ProductSearchInput {
   searchString: String
   category: String
   excludes: [String!]
+  slugs: [String!]
 }

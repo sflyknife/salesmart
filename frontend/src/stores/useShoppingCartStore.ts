@@ -1,10 +1,13 @@
-import type { CartItem } from '~/types/shoppingCart'
+import type { CartItemType } from '~/types/shoppingCart'
 
 export const useShoppingCartStore = defineStore('shopping-cart-store', () => {
-    const cartItems = shallowRef<CartItem[]>([])
+    const cartItems = shallowRef<CartItemType[]>([])
 
     const items = computed({
-        set: (value: CartItem[]) => {
+        set: (value: CartItemType[]) => {
+            if (!import.meta.client) {
+                return
+            }
             cartItems.value = value
             const json = JSON.stringify(value)
             window?.localStorage?.setItem('shopping-cart-items', json)
@@ -14,7 +17,7 @@ export const useShoppingCartStore = defineStore('shopping-cart-store', () => {
         },
     })
 
-    const newAddedItems = shallowRef<CartItem[]>([])
+    const newAddedItems = shallowRef<CartItemType[]>([])
 
     const addItem = (slug: string, quantity: number) => {
         const existing = items.value.find((item) => item.slug === slug)
@@ -36,7 +39,7 @@ export const useShoppingCartStore = defineStore('shopping-cart-store', () => {
         return items.value.reduce((acc, item) => acc + item.quantity, 0)
     })
 
-    const removeNewItem = (item: CartItem) => {
+    const removeNewItem = (item: CartItemType) => {
         newAddedItems.value = newAddedItems.value.filter((i) => i === item)
     }
     onMounted(() => {
