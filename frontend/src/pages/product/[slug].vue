@@ -3,18 +3,27 @@
     import { useProductQuery } from '~~/graphql/queries/product.hook'
     const route = useRoute()
     const slug = route.params.slug as string
+
+    const shoppingCartStore = useShoppingCartStore()
+    const messageStore = useMessageStore()
+
     const { data } = await useProductQuery({
         variables: {
             slug: slug,
         },
         requestPolicy: 'cache-and-network',
     })
+
     if (!data.value?.product) {
         throw createError({
             statusCode: 404,
             message: 'Product not found',
         })
     }
+    useHead({
+        title: data.value.product.title,
+    })
+
     const primaryCategory = computed(() => {
         return data.value?.product?.categories[0]
     })
@@ -23,6 +32,13 @@
     const onSale = computed(() => {
         return data.value?.product?.salePrice && data.value?.product?.onSale
     })
+    const addToCart = () => {
+        shoppingCartStore.addItem(data.value!.product!.slug, value.value)
+        messageStore.fireToastMessage({
+            message: `${value.value} x ${data.value!.product!.title} added to cart`,
+            type: 'success',
+        })
+    }
 </script>
 <template>
     <div v-if="data?.product" class="pane h-full">
@@ -123,7 +139,11 @@
                                     :disabled="!canIncrease"
                                     @click="increase"
                                 />
-                                <ButtonsBase :rounded="false" class="rounded-r">
+                                <ButtonsBase
+                                    :rounded="false"
+                                    class="rounded-r"
+                                    @click="addToCart"
+                                >
                                     Add to Cart
                                 </ButtonsBase>
                             </div>

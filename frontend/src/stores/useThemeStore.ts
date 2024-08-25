@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 
 export const useThemeStore = defineStore('theme-store', () => {
-    const theme = useCookie<'dark' | 'light' | 'auto'>('theme-store-theme', {
+    const theme = useCookie<'dark' | 'light' | 'auto'>('theme-store', {
         default: () => 'auto',
     })
     const isPreferredDark = useMediaQuery('(prefers-color-scheme: dark)')
