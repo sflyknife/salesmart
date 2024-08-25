@@ -24,7 +24,7 @@
                 userStore.setUser(user)
             }
         } catch (e) {
-            console.error('Failed to refresh token:', e)
+            console.error('Failed to refresh token:')
         }
     } else if (
         decodedAccessToken &&
@@ -33,7 +33,7 @@
         try {
             await userStore.refreshUser()
         } catch (e) {
-            console.error('Failed to refresh user:', e)
+            console.error('Failed to refresh user:')
         }
     }
 </script>

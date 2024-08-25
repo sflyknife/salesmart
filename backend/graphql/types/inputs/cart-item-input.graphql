@@ -1,0 +1,4 @@
+input CartItemInput {
+  slug: String!
+  quantity: Int!
+}

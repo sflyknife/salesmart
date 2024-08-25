@@ -1,7 +1,6 @@
 <script setup lang="ts">
     import {
         mdiAccount,
-        mdiCart,
         mdiCreation,
         mdiMagnify,
         mdiThemeLightDark,
@@ -82,9 +81,7 @@
                         >
                     </template>
                     <template v-else>
-                        <a href="#" class="link-primary">
-                            <SvgIcon class="inline-block" :icon="mdiCart" />
-                        </a>
+                        <ButtonsShoppingCart />
                         <NuxtLink to="/dashboard" class="link-primary">
                             <SvgIcon class="inline-block" :icon="mdiAccount" />
                         </NuxtLink>
