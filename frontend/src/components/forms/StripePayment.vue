@@ -38,6 +38,20 @@
         elementsRef.value = elements
         const paymentElement = elements.create('card', {
             hidePostalCode: true,
+            style: {
+                base: {
+                    color: themeStore.colors.textPrimary,
+                    padding: '4px 8px',
+                    fontSize: '16px',
+                    iconColor: themeStore.colors.textPrimary,
+                    '::placeholder': {
+                        color: themeStore.colors.textPrimary,
+                    },
+                },
+                invalid: {
+                    color: themeStore.colors.textError,
+                },
+            },
             // fields: {
             //     billingDetails: {
             //         address: {
@@ -69,5 +83,5 @@
     })
 </script>
 <template>
-    <div ref="divRef"></div>
+    <div ref="divRef" class="py-2 px-3 input-primary rounded"></div>
 </template>

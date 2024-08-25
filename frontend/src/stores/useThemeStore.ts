@@ -45,7 +45,7 @@ export const useThemeStore = defineStore('theme-store', () => {
             primary: isDarkModeOn.value ? '#61C035' : '#43AC1E',
             backgroundPrimary: isDarkModeOn.value ? '#307911' : '#FFFFFF',
             textPrimary: isDarkModeOn.value ? '#D7EFC2' : '#255F0C',
-            textError: isDarkModeOn.value ? '#fee2e2' : '#7f1d1d',
+            textError: isDarkModeOn.value ? '#b91c1c' : '#ef4444',
         }
     })
     return {
