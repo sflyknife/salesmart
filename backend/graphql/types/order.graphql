@@ -1,0 +1,14 @@
+## Auto generated at 2024-08-25 10:44:45
+type Order {
+  id: Int!
+  itemTotal: Int! @rename(attribute: "item_total")
+  taxTotal: Int! @rename(attribute: "tax_total")
+  discountTotal: Int! @rename(attribute: "discount_total")
+  shippingTotal: Int! @rename(attribute: "shipping_total")
+  grandTotal: Int! @rename(attribute: "grand_total")
+  invoiceNumber: String! @rename(attribute: "invoice_number")
+  status: String!
+  orderNumber: String! @rename(attribute: "order_number")
+
+  items: [OrderItem!]!
+}
