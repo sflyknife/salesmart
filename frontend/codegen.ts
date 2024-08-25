@@ -1,15 +1,16 @@
 import type { CodegenConfig } from '@graphql-codegen/cli'
 
 const config: CodegenConfig = {
-    schema: process.env.VITE_GRAPHQL_ENDPOINT,
+    schema: process.env.CODEGEN_INTROSPECTION_ENDPOINT,
     documents: ['./graphql/**/*.graphql'],
     config: {
-        useTypeImports: true,
+        minify: true,
     },
     generates: {
         './graphql/types.ts': {
             plugins: ['typescript', 'typescript-urql-graphcache'],
             config: {
+                useTypeImports: true,
                 scalars: {
                     Timestamp: 'number',
                     DateTime: 'string',
@@ -19,6 +20,7 @@ const config: CodegenConfig = {
         './graphql/': {
             preset: 'near-operation-file',
             presetConfig: {
+                useTypeImports: true,
                 extension: '.hook.ts',
                 baseTypesPath: 'types.ts',
             },
@@ -31,9 +33,16 @@ const config: CodegenConfig = {
                 dedupeOperationSuffix: true,
             },
         },
-        './graphql/introspection.ts': {
-            plugins: ['urql-introspection'],
-        },
+        ...(process.env.CODEGEN_WITH_INTROSPECTION === 'true'
+            ? {
+                  './graphql/introspection.json': {
+                      plugins: ['introspection'],
+                      config: {
+                          minify: true,
+                      },
+                  },
+              }
+            : {}),
     },
 }
 

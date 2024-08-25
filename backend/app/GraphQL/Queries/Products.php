@@ -15,6 +15,7 @@ final readonly class Products
         $searchString = $input['searchString'] ?? '';
         $category = $input['category'] ?? '';
         $excludes = $input['excludes'] ?? [];
+        $slugs = $input['slugs'] ?? [];
 
         $query = Product::whereNotNull('live_at');
         if ($searchString) {
@@ -27,6 +28,9 @@ final readonly class Products
         }
         if ($excludes) {
             $query = $query->whereNotIn('slug', $excludes);
+        }
+        if (!empty($slugs)) {
+            $query = $query->whereIn('slug', $slugs);
         }
         return $query;
     }

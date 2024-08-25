@@ -51,16 +51,19 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
                 }
                 console.log('freshing token')
 
-                const results = await utils.mutate<
-                    RefreshTokenMutation,
-                    RefreshTokenMutationVariables
-                >(RefreshTokenDocument, {
-                    token: refreshToken,
-                })
+                const results = await utils
+                    .mutate<
+                        RefreshTokenMutation,
+                        RefreshTokenMutationVariables
+                    >(RefreshTokenDocument, {
+                        token: refreshToken,
+                    })
+                    .catch((e) => {
+                        console.error('Error refreshing token')
+                        return e
+                    })
 
                 console.log('token refreshed')
-
-                removeRefreshToken()
 
                 if (results.data?.refreshToken) {
                     const { accessToken, refreshToken } =
@@ -68,6 +71,9 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
                     // cookies.set('access_token', accessToken, { path: '/' })
                     writeAccessToken(accessToken, ssrContext)
                     writeRefreshToken(refreshToken, ssrContext)
+                } else if (results.extensions?.reason === 'INVALID_TOKEN') {
+                    console.log('Result', results)
+                    removeRefreshToken()
                 }
             },
             willAuthError(operation) {
@@ -105,7 +111,7 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
                     return false
                 }
 
-                console.log('willAuthError')
+                console.log('Check refresh token')
 
                 if (
                     decodedRefreshToken &&
@@ -114,15 +120,18 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
                     console.log('refresh token valid')
                     return true
                 } else {
+                    console.log('Refresh token expired')
                     removeRefreshToken()
                 }
+                console.log('No token')
                 return false
             },
             didAuthError(error) {
-                console.error('didAuthError', error)
-                return error.graphQLErrors.some((err) => {
+                const wasAuthError = error.graphQLErrors.some((err) => {
                     return err.extensions?.code === 'FORBIDDEN'
                 })
+                console.error('didAuthError', wasAuthError)
+                return wasAuthError
             },
         }
     })
