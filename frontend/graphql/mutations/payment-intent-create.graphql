@@ -1,0 +1,7 @@
+mutation PaymentIntentCreate($input: PaymentIntentInput!) {
+    paymentIntentCreate(input: $input) {
+        id
+        clientSecret
+        amount
+    }
+}

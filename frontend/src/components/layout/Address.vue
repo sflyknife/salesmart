@@ -15,13 +15,16 @@
         </div>
         <div>
             {{ address.suburb }}
+        </div>
+        <div>
+            {{ address.city }}
             {{
-                !address.region || address.region === address.suburb
+                !address.region || address.region === address.city
                     ? address.postcode
                     : ''
             }}
         </div>
-        <div v-if="address.region && address.region !== address.suburb">
+        <div v-if="address.region && address.region !== address.city">
             <div>{{ address.region }} {{ address.postcode }}</div>
         </div>
     </div>

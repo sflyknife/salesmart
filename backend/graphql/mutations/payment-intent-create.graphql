@@ -1,0 +1,3 @@
+extend type Mutation {
+  paymentIntentCreate(input: PaymentIntentInput!): PaymentIntent!
+}

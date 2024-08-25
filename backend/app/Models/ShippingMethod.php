@@ -61,4 +61,17 @@ class ShippingMethod extends Model
             static::recordModelAction($shippingMethod, 'shipping_method:delete');
         });
     }
+
+    public function getSnapshot(): array
+    {
+        return [
+            'id'           => $this->id,
+            'title'        => $this->title,
+            'description'  => $this->description,
+            'price'        => $this->price,
+            'min_total'    => $this->min_total,
+            'max_weight'   => $this->max_weight,
+            'max_distance' => $this->max_distance,
+        ];
+    }
 }

@@ -113,4 +113,21 @@ class Product extends Model
     {
         return $this->hasMany(ProductStock::class);
     }
+
+    public function getSnapshot()
+    {
+        return [
+            'id'            => $this->id,
+            'title'         => $this->title,
+            'description'   => $this->description,
+            'price'         => $this->price,
+            'sale_price'    => $this->sale_price,
+            'on_sale'       => $this->on_sale,
+            'primary_image' => $this->primaryImage ? [
+                'id'    => $this->primaryImage->id,
+                'path'  => $this->primaryImage->path,
+                'title' => $this->primaryImage->title,
+            ] : null,
+        ];
+    }
 }

@@ -70,8 +70,11 @@ class Order extends Model
         'grand_total',
         'invoice_number',
         'status',
+        'shipping_method_id',
         'shipping_address_id',
         'billing_address_id',
+        'snapshot',
+        'order_number',
     ];
 
     public function user()

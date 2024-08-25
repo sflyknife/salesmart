@@ -3,6 +3,8 @@
 
     const userStore = useUserStore()
     const shoppingCartStore = useShoppingCartStore()
+    const shippingAddressRef = ref<{ getFormData: () => AddressType }>()
+    const billingAddressRef = ref<{ getFormData: () => AddressType }>()
     const emtpyAddress: AddressType = {
         title: '',
         address1: '',
@@ -21,6 +23,18 @@
             ...emtpyAddress,
         }
     }
+    defineExpose({
+        collect: () => {
+            const shippingAddress = shippingAddressRef.value?.getFormData()
+            if (shippingAddress) {
+                shoppingCartStore.shippingAddress = shippingAddress
+            }
+            const billingAddress = billingAddressRef.value?.getFormData()
+            if (billingAddress) {
+                shoppingCartStore.billingAddress = billingAddress
+            }
+        },
+    })
 </script>
 <template>
     <div class="grid grid-cols-2 gap-4">
@@ -30,6 +44,7 @@
             </h3>
             <FormsAddress
                 v-if="shoppingCartStore.shippingAddress"
+                ref="shippingAddressRef"
                 name="shipping"
                 :address="userStore.user!.profile!.shippingAddress"
             />
@@ -45,6 +60,7 @@
             </h3>
             <FormsAddress
                 v-if="shoppingCartStore.billingAddress"
+                ref="billingAddressRef"
                 name="billing"
                 :address="userStore.user!.profile!.billingAddress"
             />

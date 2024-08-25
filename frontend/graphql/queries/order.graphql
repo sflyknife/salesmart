@@ -1,0 +1,32 @@
+query Order($orderNumber: String!) {
+    order(orderNumber: $orderNumber) {
+        id
+        itemTotal
+        taxTotal
+        discountTotal
+        shippingTotal
+        grandTotal
+        orderNumber
+        shippingAddress {
+            ...AddressFragment
+        }
+        billingAddress {
+            ...AddressFragment
+        }
+        items {
+            id
+            quantity
+            price
+            salePrice
+            snapshot {
+                id
+                title
+                description
+                primaryImage {
+                    id
+                    path
+                }
+            }
+        }
+    }
+}

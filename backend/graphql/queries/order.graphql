@@ -1,5 +1,5 @@
 extend type Query {
-  order(orderNumber: String! @rename(attribute: "order_number") @eq): Order
+  order(orderNumber: String! @eq(key: "order_number")): Order
     @first
-    @canModel(ability: "view")
+    @canQuery(ability: "view")
 }

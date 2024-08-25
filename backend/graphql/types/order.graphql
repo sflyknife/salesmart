@@ -11,4 +11,6 @@ type Order {
   orderNumber: String! @rename(attribute: "order_number")
 
   items: [OrderItem!]!
+  shippingAddress: Address!
+  billingAddress: Address!
 }

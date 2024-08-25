@@ -4,14 +4,17 @@ import type { CartItemType } from '~/types/shoppingCart'
 export const useShoppingCartStore = defineStore('shopping-cart-store', () => {
     const cartItems = ref<CartItemType[]>([])
     const userStore = useUserStore()
+
     const shippingMethod = ref<{
         id: number
         price: number
         title: string
         description: string
     } | null>(null)
+
     const shippingAddress = ref<AddressType | null>()
     const billingAddress = ref<AddressType | null>()
+
     const contact = ref<{
         name: string
         email: string
