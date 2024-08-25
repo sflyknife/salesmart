@@ -39,7 +39,7 @@ export default defineNuxtConfig({
         '/dashboard': {
             ssr: false,
         },
-        '/shpping-cart': {
+        '/shopping-cart': {
             ssr: false,
         },
         '/checkout': {
