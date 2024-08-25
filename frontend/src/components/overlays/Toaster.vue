@@ -10,7 +10,7 @@
 </script>
 <template>
     <div
-        class="fixed bottom-12 w-fit left-1/2 -translate-x-1/2 flex items-center flex-col-reverse z-50"
+        class="fixed bottom-24 w-fit left-1/2 -translate-x-1/2 flex items-center flex-col-reverse z-50"
     >
         <TransitionsSlideUpGroup>
             <div

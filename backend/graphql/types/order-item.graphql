@@ -1,0 +1,23 @@
+## Auto generated at 2024-08-25 10:50:38
+type OrderItem {
+  id: Int!
+  quantity: Int!
+  price: Int!
+  salePrice: Int @rename(attribute: "sale_price")
+  snapshot: OrderItemSnapshot! @jsonDecode
+}
+
+type OrderItemSnapshot {
+  id: Int!
+  title: String!
+  description: String!
+  price: Int!
+  salePrice: Int @rename(attribute: "sale_price")
+  primaryImage: ImageSnapshot @rename(attribute: "primary_image")
+}
+
+type ImageSnapshot {
+  id: Int!
+  path: String!
+  title: String
+}

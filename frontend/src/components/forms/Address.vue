@@ -9,7 +9,6 @@
     }>()
     const initialData = {
         title: '',
-        phone: '',
         address1: '',
         address2: '',
         city: '',
@@ -28,7 +27,9 @@
     }
 
     defineExpose({
-        getFormData: () => data.value,
+        getFormData: () => {
+            return data.value
+        },
     })
 
     watch(

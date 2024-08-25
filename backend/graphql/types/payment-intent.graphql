@@ -1,0 +1,5 @@
+type PaymentIntent {
+  id: String!
+  clientSecret: String!
+  amount: Int!
+}

@@ -1,82 +1,40 @@
 <script setup lang="ts">
     import type { CartItemWithProductType } from '~/types/shoppingCart'
-    import { useProductsQuery } from '~~/graphql/queries/products.hook'
 
     const shoppingCartStore = useShoppingCartStore()
-    const { data, fetching, pause, resume } = useProductsQuery({
-        variables: {
-            page: 1,
-            first: computed(() => shoppingCartStore.items.length),
-            input: computed(() => ({
-                slugs: shoppingCartStore.items.map((item) => item.slug),
-            })),
-        },
-        pause: !shoppingCartStore.items.length,
-    })
+    const messageStore = useMessageStore()
+    const { conbimedCartItems, summary, fetching, validate } = useCartSummary()
+    const addressRef = ref<{ collect: () => void }>()
 
-    const conbimedCartItems = computed<CartItemWithProductType[]>(() => {
-        return (
-            (data.value?.products.data
-                .map((product) => {
-                    const cartItem = shoppingCartStore.items.find(
-                        (item) => item.slug === product.slug,
-                    )
-                    if (!cartItem) return null
-                    return {
-                        product,
-                        ...cartItem,
-                    }
-                })
-                .filter(Boolean) as CartItemWithProductType[]) || []
-        )
-    })
-    const onItemUpdate = (item: CartItemWithProductType) => {
-        console.log('onItemUpdate', item)
-        shoppingCartStore.items = shoppingCartStore.items.map((cartItem) =>
-            cartItem.slug === item.slug
-                ? item
-                : {
+    const onItemUpdate = (updates: CartItemWithProductType) => {
+        const newItems = shoppingCartStore.items.map((item) =>
+            item.slug === updates.slug
+                ? {
                       ...item,
-                      quantity: cartItem.quantity,
-                  },
+                      quantity: updates.quantity,
+                  }
+                : item,
         )
+        shoppingCartStore.items = newItems
     }
     const onItemRemove = (slug: string) => {
         shoppingCartStore.items = shoppingCartStore.items.filter(
             (item) => item.slug !== slug,
         )
     }
+    const onCheckout = () => {
+        addressRef.value?.collect()
+        const error = validate()
 
-    const summary = computed(() => {
-        const total = conbimedCartItems.value.reduce(
-            (acc, item) =>
-                acc +
-                (item.product.onSale && item.product.salePrice
-                    ? item.product.salePrice
-                    : item.product.price) *
-                    item.quantity,
-            0,
-        )
-        const gst = total * 0.15
-        const shipping = shoppingCartStore.shippingMethod?.price || 0
-        return {
-            total,
-            gst,
-            shipping,
-            grandTotal: total + gst + shipping,
+        if (error) {
+            messageStore.fireToastMessage({
+                message: error,
+                type: 'error',
+            })
+            return
         }
-    })
-
-    watch(
-        () => shoppingCartStore.items,
-        (items) => {
-            if (items.length) {
-                resume()
-            } else {
-                pause()
-            }
-        },
-    )
+        navigateTo('/checkout')
+    }
 </script>
 <template>
     <div class="pane h-full">
@@ -144,42 +102,12 @@
                         </div>
                     </div>
 
-                    <ShopCartAddress />
+                    <ShopCartAddress ref="addressRef" />
                 </div>
-                <div
-                    class="box-primary border rounded justify-self-end p-4 w-full h-fit"
-                >
-                    <h2 class="font-medium text-2xl label-primary mb-4">
-                        Cart summary
-                    </h2>
-                    <dl
-                        class="grid grid-cols-2 justify-between items-center w-full [&>dd]:text-right"
-                    >
-                        <dt>Item total:</dt>
-                        <dd>
-                            <LabelsMoney :value="summary.total" />
-                        </dd>
-                        <template v-if="summary.shipping">
-                            <dt>Shipping:</dt>
-                            <dd>
-                                <LabelsMoney :value="summary.shipping" />
-                            </dd>
-                        </template>
-                        <dt class="text-sm">GST (included)</dt>
-                        <dd>
-                            <LabelsMoney class="text-sm" :value="summary.gst" />
-                        </dd>
-                        <dt class="font-medium label-primary text-xl">
-                            Total:
-                        </dt>
-                        <dd class="font-medium label-primary text-xl">
-                            <LabelsMoney :value="summary.grandTotal" />
-                        </dd>
-                    </dl>
-                </div>
+                <ShopCartSummary :summary="summary" />
             </div>
             <div class="text-end my-8">
-                <ButtonsBase variant="primary" @click="navigateTo('/checkout')">
+                <ButtonsBase variant="primary" @click="onCheckout">
                     Proceed to checkout
                 </ButtonsBase>
             </div>
