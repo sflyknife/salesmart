@@ -52,13 +52,6 @@
                     color: themeStore.colors.textError,
                 },
             },
-            // fields: {
-            //     billingDetails: {
-            //         address: {
-            //             country: 'never',
-            //         },
-            //     },
-            // },
         })
         paymentElement.mount(divRef.value)
         paymentElementRef.value = paymentElement

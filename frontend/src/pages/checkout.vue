@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import type { ConfirmationToken } from '@stripe/stripe-js'
+    import type { TokenResult } from '@stripe/stripe-js'
     import { useCheckoutMutation } from '~~/graphql/mutations/checkout.hook'
     import { usePaymentIntentCreateMutation } from '~~/graphql/mutations/payment-intent-create.hook'
 
@@ -13,9 +13,10 @@
 
     const { summary, fetching: fetchingCart, fullfilled } = useCartSummary()
     const shoppingCartStore = useShoppingCartStore()
+    const userStore = useUserStore()
     const messageStore = useMessageStore()
     const paymentFormRef = ref<{
-        collect: () => Promise<ConfirmationToken | null>
+        collect: () => Promise<TokenResult | null>
     }>()
     const processing = ref(false)
 
@@ -28,8 +29,7 @@
         paymentFormRef.value
             ?.collect()
             .then((result) => {
-                if (result) {
-                    console.log('Payment result', result.token.id)
+                if (result?.token) {
                     const token = result.token.id
                     executeCheckout({
                         input: {
@@ -55,8 +55,15 @@
                             )
                         }
                     })
+                } else {
+                    messageStore.fireToastMessage({
+                        message:
+                            result?.error?.message ||
+                            'Payment failed, please try again',
+                        type: 'error',
+                    })
+                    processing.value = false
                 }
-                processing.value = false
             })
             .catch((error) => {
                 messageStore.fireToastMessage({
@@ -81,7 +88,7 @@
             if (summary.value.total > 0) {
                 executeMutation({
                     input: {
-                        amount: summary.value.total,
+                        amount: summary.value.grandTotal,
                     },
                 })
             }
@@ -117,7 +124,9 @@
                                 <dd>
                                     <LayoutAddress
                                         :address="
-                                            shoppingCartStore.billingAddress
+                                            shoppingCartStore.billingAddress ||
+                                            userStore.user?.profile
+                                                .billingAddress
                                         "
                                     />
                                 </dd>
