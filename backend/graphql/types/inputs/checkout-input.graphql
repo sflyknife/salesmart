@@ -1,0 +1,17 @@
+input CheckoutItemInput {
+  slug: String!
+  quantity: Int!
+}
+
+input CheckoutInput {
+  name: String!
+  email: String!
+  phone: String!
+
+  items: [CheckoutItemInput!]!
+  shippingMethod: Int!
+  billingAddress: AddressCreateInput
+  shippingAddress: AddressCreateInput
+  token: String!
+  intentId: String!
+}

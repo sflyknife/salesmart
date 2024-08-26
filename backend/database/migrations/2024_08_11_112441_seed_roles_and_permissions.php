@@ -1,8 +1,5 @@
 <?php
 
-use App\Models\Permission;
-use App\Models\Role;
-use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
@@ -38,38 +35,33 @@ return new class () extends Migration {
             $table->string('key')->unique();
         });
 
-        $admin = new Role([
+        DB::table('roles')->insert([
             'name'   => 'Administrator',
             'key'    => 'admin',
             'system' => true,
-        ]);
-        $admin->save();
-
-        $custemer = new Role([
+        ], [
             'name'   => 'Customer',
             'key'    => 'customer',
             'system' => true,
-        ]);
-
-        $custemer->save();
-
-        $staff = new Role([
+        ], [
             'name'   => 'Staff',
             'key'    => 'staff',
             'system' => false,
         ]);
-        $staff->save();
+
+        $admin = DB::table('roles')->where('key', 'admin')->first();
+        $staff = DB::table('roles')->where('key', 'staff')->first();
+
 
         foreach ($this->permissions as $resource => $actions) {
             foreach ($actions as $action) {
-                $permission = new Permission([
+                $permissionId = DB::table('permissions')->insertGetId([
                     'name' => $action . ' ' . $resource,
                     'key'  => $action . '.' . $resource,
                 ]);
-                $permission->save();
 
                 if ($resource === 'product') {
-                    $staff->permissions()->attach([$permission->id]);
+                    $staff->permissions()->attach([$permissionId]);
                 }
             }
         }
@@ -78,17 +70,17 @@ return new class () extends Migration {
             $table->dropColumn('first_name');
             $table->dropColumn('last_name');
         });
-
-        $superUser = new User([
-            'first_name' => 'Shawn',
-            'last_name'  => 'Huang',
-            'email'      => 'shawn.huang@lincolnuni.ac.nz',
-            'password'   => Hash::make('password'),
+        $userId = DB::table('users')->insertGetId([
+            'first_name'        => 'Shawn',
+            'last_name'         => 'Huang',
+            'email'             => 'shawn.huang@lincolnuni.ac.nz',
+            'password'          => Hash::make('password'),
+            'email_verified_at' => now(),
+            'role_id'           => $admin->id,
         ]);
-
-        $superUser->email_verified_at = now();
-        $superUser->role()->associate($admin);
-        $superUser->save();
+        DB::table('user_profiles')->insertGetId([
+            'user_id' => $userId,
+        ]);
     }
 
     /**
@@ -96,7 +88,8 @@ return new class () extends Migration {
      */
     public function down(): void
     {
-        $superUser = User::where('email', 'shawn.huang@lincolnuni.ac.nz')->first();
+        $superUser = DB::table('users')->where('email', 'shawn.huang@lincolnuni.ac.nz')->first();
+
         if ($superUser) {
             DB::table('user_profiles')->where('user_id', $superUser->id)->delete();
             DB::table('users')->where('id', $superUser->id)->delete();

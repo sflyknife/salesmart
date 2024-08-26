@@ -1,9 +1,8 @@
 <?php
 
-use App\Models\Category;
-use App\Models\Product;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
@@ -17,10 +16,11 @@ return new class () extends Migration {
             $table->string('slug')->unique()->nullable(true);
         });
 
-        Category::all()->each(
-            function (Category $category) {
-                $category->slug = Str::slug($category->title);
-                $category->save();
+        DB::table('categories')->get()->each(
+            function ($category) {
+                DB::table('categories')
+                    ->where('id', $category->id)
+                    ->update(['slug' => Str::slug($category->title)]);
             },
         );
         Schema::table('categories', function (Blueprint $table) {

@@ -1,10 +1,35 @@
-import type { CartItem } from '~/types/shoppingCart'
+import type { AddressType } from '~/types/address'
+import type { CartItemType } from '~/types/shoppingCart'
 
 export const useShoppingCartStore = defineStore('shopping-cart-store', () => {
-    const cartItems = shallowRef<CartItem[]>([])
+    const cartItems = ref<CartItemType[]>([])
+    const userStore = useUserStore()
+
+    const shippingMethod = ref<{
+        id: number
+        price: number
+        title: string
+        description: string
+    } | null>(null)
+
+    const shippingAddress = ref<AddressType | null>()
+    const billingAddress = ref<AddressType | null>()
+
+    const contact = ref<{
+        name: string
+        email: string
+        phone: string
+    }>({
+        name: `${userStore.user?.firstName} ${userStore.user?.lastName}`,
+        email: userStore.user?.email || '',
+        phone: userStore.user?.profile?.phone || '',
+    })
 
     const items = computed({
-        set: (value: CartItem[]) => {
+        set: (value: CartItemType[]) => {
+            if (!import.meta.client) {
+                return
+            }
             cartItems.value = value
             const json = JSON.stringify(value)
             window?.localStorage?.setItem('shopping-cart-items', json)
@@ -14,7 +39,7 @@ export const useShoppingCartStore = defineStore('shopping-cart-store', () => {
         },
     })
 
-    const newAddedItems = shallowRef<CartItem[]>([])
+    const newAddedItems = shallowRef<CartItemType[]>([])
 
     const addItem = (slug: string, quantity: number) => {
         const existing = items.value.find((item) => item.slug === slug)
@@ -36,16 +61,24 @@ export const useShoppingCartStore = defineStore('shopping-cart-store', () => {
         return items.value.reduce((acc, item) => acc + item.quantity, 0)
     })
 
-    const removeNewItem = (item: CartItem) => {
-        newAddedItems.value = newAddedItems.value.filter((i) => i === item)
+    const removeNewItem = (item: CartItemType) => {
+        newAddedItems.value = newAddedItems.value.filter(
+            (i) => i.slug === item.slug,
+        )
     }
+
     onMounted(() => {
         if (!import.meta.client) {
             return
         }
-        cartItems.value = JSON.parse(
+        const items = JSON.parse(
             window?.localStorage?.getItem('shopping-cart-items') || '[]',
         )
+        const map = new Map<string, CartItemType>()
+        items.forEach((item: CartItemType) => {
+            map.set(item.slug, item)
+        })
+        cartItems.value = Array.from(map.values())
     })
 
     return {
@@ -54,5 +87,9 @@ export const useShoppingCartStore = defineStore('shopping-cart-store', () => {
         itemCount,
         newAddedItems,
         removeNewItem,
+        shippingMethod,
+        shippingAddress,
+        billingAddress,
+        contact,
     }
 })

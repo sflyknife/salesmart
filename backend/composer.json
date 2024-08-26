@@ -11,7 +11,8 @@
         "laravel/framework": "^11.9",
         "laravel/tinker": "^2.9",
         "mll-lab/laravel-graphiql": "^3.2",
-        "nuwave/lighthouse": "^6.38"
+        "nuwave/lighthouse": "^6.38",
+        "stripe/stripe-php": "^15.7"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^3.1",

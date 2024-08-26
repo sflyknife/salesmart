@@ -85,7 +85,7 @@
                         {{ data.product.description }}
                     </p>
                     <div>
-                        <p class="my-2">
+                        <p class="my-8">
                             <LabelsMoney
                                 :value="
                                     onSale
@@ -100,7 +100,7 @@
                                 }"
                             />
                         </p>
-                        <p v-if="onSale" class="my-2 text-lg font-medium">
+                        <p v-if="onSale" class="mb-8 text font-medium">
                             Was:
                             <LabelsMoney
                                 class="label-primary"

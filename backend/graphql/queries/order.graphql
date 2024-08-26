@@ -1,0 +1,5 @@
+extend type Query {
+  order(orderNumber: String! @eq(key: "order_number")): Order
+    @first
+    @canQuery(ability: "view")
+}

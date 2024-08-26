@@ -5,10 +5,10 @@
     const props = defineProps<{
         name: string // Form name is required for input id prefix
         address?: AddressFragment | null
+        withTitle?: boolean
     }>()
     const initialData = {
         title: '',
-        phone: '',
         address1: '',
         address2: '',
         city: '',
@@ -27,7 +27,9 @@
     }
 
     defineExpose({
-        getFormData: () => data.value,
+        getFormData: () => {
+            return data.value
+        },
     })
 
     watch(
@@ -54,6 +56,7 @@
     <form :name="name" @submit.prevent="onSubmit">
         <FormsAddressFields
             v-model="data"
+            :with-title="withTitle"
             class="form-field gap-2"
             :name="name"
         />

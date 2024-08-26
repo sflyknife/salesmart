@@ -40,9 +40,18 @@ export const useThemeStore = defineStore('theme-store', () => {
                     ? 'auto'
                     : 'dark'
     }
+    const colors = computed(() => {
+        return {
+            primary: isDarkModeOn.value ? '#61C035' : '#43AC1E',
+            backgroundPrimary: isDarkModeOn.value ? '#307911' : '#FFFFFF',
+            textPrimary: isDarkModeOn.value ? '#D7EFC2' : '#255F0C',
+            textError: isDarkModeOn.value ? '#b91c1c' : '#ef4444',
+        }
+    })
     return {
         theme,
         isDarkModeOn,
         toggleTheme,
+        colors,
     }
 })

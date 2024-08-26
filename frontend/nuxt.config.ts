@@ -23,6 +23,7 @@ export default defineNuxtConfig({
         },
         public: {
             ASSET_URL_PREFIX: process.env.VITE_ASSET_URL,
+            STRIPE_PUBLIC_KEY: process.env.VITE_STRIPE_PUBLIC_KEY,
         },
     },
     app: {
@@ -39,13 +40,13 @@ export default defineNuxtConfig({
         '/dashboard': {
             ssr: false,
         },
-        '/shpping-cart': {
+        '/shopping-cart': {
             ssr: false,
         },
         '/checkout': {
             ssr: false,
         },
-        '/checkout/**': {
+        '/order/**': {
             ssr: false,
         },
     },

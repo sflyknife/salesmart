@@ -1,7 +1,7 @@
 #import ../fragments/product-list-fragment.graphql
 
-query Products($first: Int, $page: Int) {
-    products(first: $first, page: $page) {
+query Products($first: Int, $page: Int, $input: ProductSearchInput) {
+    products(first: $first, page: $page, input: $input) {
         paginatorInfo {
             total
             currentPage

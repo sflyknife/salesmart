@@ -5,7 +5,7 @@ import { defineNuxtPlugin, useRuntimeConfig } from '#app'
 import { cacheExchange as graphCacheExchange } from '@urql/exchange-graphcache'
 import { makeDefaultStorage } from '@urql/exchange-graphcache/default-storage'
 import { ref } from 'vue'
-import schema from '~~/graphql/introspection'
+import schema from '~~/graphql/introspection.json'
 import type { GraphCacheConfig } from '~~/graphql/types'
 import { createAuthExchange } from '~/utils/urqlAuthExchange'
 

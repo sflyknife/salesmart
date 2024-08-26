@@ -16,5 +16,11 @@ fragment UserFragment on User {
             id
             path
         }
+        shippingAddress {
+            ...AddressFragment
+        }
+        billingAddress {
+            ...AddressFragment
+        }
     }
 }

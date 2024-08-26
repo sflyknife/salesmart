@@ -2,6 +2,7 @@
     import type { AddressType } from '~/types/address'
     defineProps<{
         name: string
+        withTitle?: boolean
     }>()
     const data = defineModel<AddressType>({
         default: {
@@ -17,13 +18,23 @@
 </script>
 <template>
     <div>
-        <label :for="`${name}-title`" class="label-primary">Title</label>
+        <label
+            :for="`${name}-title`"
+            class="label-primary"
+            :class="{
+                hidden: !withTitle,
+            }"
+            >Title</label
+        >
         <ControlsInput
             :id="`${name}-title`"
             v-model="data.title"
             type="text"
             size="sm"
             class="rounded"
+            :class="{
+                hidden: !withTitle,
+            }"
         />
 
         <label :for="`${name}-address1`" class="label-primary"
