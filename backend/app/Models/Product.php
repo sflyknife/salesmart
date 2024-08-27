@@ -117,7 +117,7 @@ class Product extends Model
     public function getSnapshot()
     {
         return [
-            'id'            => $this->id,
+            'product_id'    => $this->id,
             'title'         => $this->title,
             'description'   => $this->description,
             'price'         => $this->price,

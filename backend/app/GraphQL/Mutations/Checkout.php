@@ -123,7 +123,9 @@ final readonly class Checkout
                         ? $product->sale_price
                         : null,
                     'quantity' => $item['quantity'],
-                    'snapshot' => json_encode($product->getSnapshot()),
+                    'snapshot' => json_encode([
+                        'product' => $product->getSnapshot(),
+                    ]),
                 ]);
             }
             /** @var StripeService $service */

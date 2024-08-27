@@ -16,6 +16,9 @@ final class JsonDecodeDirective extends BaseDirective implements FieldResolver
     {
         return /** @lang GraphQL */ <<<'GRAPHQL'
 directive @jsonDecode on FIELD_DEFINITION
+{
+    hasId: Boolean
+}
 GRAPHQL;
     }
 
@@ -29,7 +32,11 @@ GRAPHQL;
         $fieldName = $fieldValue->getFieldName();
 
         return function ($root, array $args, \Nuwave\Lighthouse\Support\Contracts\GraphQLContext $context, \Nuwave\Lighthouse\Execution\ResolveInfo $resolveInfo) use ($fieldName) {
-            return json_decode($root->$fieldName);
+            $item = json_decode($root->$fieldName);
+            if (!$this->directiveArgValue('hasId', false)) {
+                $item->id = $root->id;
+            }
+            return $item;
         };
     }
 }
