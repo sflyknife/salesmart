@@ -13,20 +13,6 @@
             >
                 {{ shoppingCartStore.itemCount }}
             </span>
-            <div
-                class="absolute flex flex-col items-center justify-center w-fit"
-            >
-                <TransitionsSlideUpGroup>
-                    <div
-                        v-for="(item, i) in shoppingCartStore.newAddedItems"
-                        :key="`flash-${item.slug}-${i}`"
-                        :delay="5000"
-                        class="pane-primary box-primary text-xs shadow px-2 py-1 rounded font-medium text-nowrap mb-2"
-                    >
-                        + {{ item.quantity }}
-                    </div>
-                </TransitionsSlideUpGroup>
-            </div>
         </ClientOnly>
     </NuxtLink>
 </template>

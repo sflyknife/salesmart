@@ -8,4 +8,5 @@ type User {
   profile: Profile!
   disabled: Boolean!
   createdAt: Timestamp! @rename(attribute: "created_at")
+  ordersCount: Int! @count(relation: "orders")
 }

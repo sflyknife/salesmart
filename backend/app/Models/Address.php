@@ -52,6 +52,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|Address whereIsPublic($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Address whereTargetableId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Address whereTargetableType($value)
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @method static \Illuminate\Database\Eloquent\Builder|Address whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Address whereUpdatedAt($value)
  * @mixin \Eloquent
  */
 class Address extends Model

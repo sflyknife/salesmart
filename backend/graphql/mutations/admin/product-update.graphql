@@ -1,5 +1,5 @@
 extend type Mutation {
   adminProductUpdate(id: Int! @eq, input: ProductUpdateInput!): Product
     @field(resolver: "App\\GraphQL\\Mutations\\Admin\\ProductUpdate")
-    @canQuery(ability: "edit")
+    @canQuery(ability: "update")
 }

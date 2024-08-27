@@ -29,7 +29,8 @@ final readonly class WarehouseUpdate
         $input = $args['input'];
 
         DB::beginTransaction();
-        $warehouse::updated($input);
+        $warehouse->fill($input);
+        $warehouse->save();
 
         $addressInput = $input['address'] ?? null;
         if ($addressInput) {

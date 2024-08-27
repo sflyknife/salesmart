@@ -8,7 +8,7 @@
 }
 
 .pane-primary {
-    @apply bg-primary-50 text-primary-800 dark:bg-primary-700 dark:text-primary-100;
+    @apply bg-primary-50 text-primary-800 dark:bg-primary-800 dark:text-primary-100;
 }
 
 .pane-ai {

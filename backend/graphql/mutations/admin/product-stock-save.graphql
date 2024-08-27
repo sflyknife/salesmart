@@ -1,5 +1,5 @@
 extend type Mutation {
   adminProductStockSave(input: ProductStockInput!): ProductStock!
     @field(resolver: "App\\GraphQL\\Mutations\\Admin\\ProductStockSave")
-    @canQuery(ability: "create")
+    @hasPermissions(keys: ["product:update"])
 }

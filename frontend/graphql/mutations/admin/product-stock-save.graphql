@@ -3,5 +3,12 @@ mutation AdminProductStockSave($input: ProductStockInput!) {
         id
         quantity
         warehouseId
+        product {
+            stocks {
+                id
+                quantity
+                warehouseId
+            }
+        }
     }
 }

@@ -37,6 +37,13 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|Transaction whereType($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Transaction whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Transaction whereUserId($value)
+ * @property string $transactable_type
+ * @property int $transactable_id
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Order> $orders
+ * @property-read int|null $orders_count
+ * @property-read Model|\Eloquent $transactable
+ * @method static \Illuminate\Database\Eloquent\Builder|Transaction whereTransactableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Transaction whereTransactableType($value)
  * @mixin \Eloquent
  */
 class Transaction extends Model
@@ -54,5 +61,17 @@ class Transaction extends Model
         'payment_status',
         'currency',
         'data',
+        'transactable_id',
+        'transactable_type',
     ];
+
+    public function transactable()
+    {
+        return $this->morphTo();
+    }
+
+    public function orders()
+    {
+        return $this->belongsToMany(Order::class);
+    }
 }

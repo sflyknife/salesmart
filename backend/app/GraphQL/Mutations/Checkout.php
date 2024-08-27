@@ -9,6 +9,7 @@ use App\Models\Address;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ShippingMethod;
+use App\Models\Transaction;
 use App\Services\StripeService;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
@@ -137,12 +138,28 @@ final readonly class Checkout
             ]);
 
             logger('Charge created', ['charge' => $charge, $charge->id]);
-            if ($charge) {
-                $order->stripe_charge_id = $charge->id;
-                $order->save();
-                DB::commit();
+            if (!$charge) {
+                throw new \Exception('Failed to create charge');
             }
 
+            $transaction = Transaction::create([
+                'user_id'           => $customer->id,
+                'type'              => 'charge',
+                'amount'            => $orderTotal,
+                'status'            => 'completed',
+                'payment_method'    => $charge->payment_method,
+                'payment_gateway'   => 'stripe',
+                'payment_id'        => $charge->id,
+                'payment_status'    => $charge->status,
+                'currency'          => 'NZD',
+                'data'              => json_encode($charge),
+                'transactable_id'   => $order->id,
+                'transactable_type' => Order::class,
+            ]);
+            $order->transactions()->attach($transaction);
+            $order->save();
+
+            DB::commit();
             return $order;
         } catch(\Exception $e) {
             DB::rollBack();

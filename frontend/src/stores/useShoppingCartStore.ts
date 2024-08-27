@@ -66,6 +66,10 @@ export const useShoppingCartStore = defineStore('shopping-cart-store', () => {
             (i) => i.slug === item.slug,
         )
     }
+    const reset = () => {
+        items.value = []
+        shippingMethod.value = null
+    }
 
     onMounted(() => {
         if (!import.meta.client) {
@@ -75,10 +79,15 @@ export const useShoppingCartStore = defineStore('shopping-cart-store', () => {
             window?.localStorage?.getItem('shopping-cart-items') || '[]',
         )
         const map = new Map<string, CartItemType>()
+        // Deduplicate items
         items.forEach((item: CartItemType) => {
             map.set(item.slug, item)
         })
         cartItems.value = Array.from(map.values())
+        window.localStorage?.setItem(
+            'shopping-cart-items',
+            JSON.stringify(items),
+        )
     })
 
     return {
@@ -91,5 +100,6 @@ export const useShoppingCartStore = defineStore('shopping-cart-store', () => {
         shippingAddress,
         billingAddress,
         contact,
+        reset,
     }
 })

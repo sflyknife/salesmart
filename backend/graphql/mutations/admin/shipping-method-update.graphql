@@ -1,0 +1,6 @@
+extend type Mutation {
+  adminShippingMethodUpdate(
+    id: Int! @eq
+    input: ShippingMethodUpdateInput! @spread
+  ): ShippingMethod @canQuery(ability: "update") @update
+}

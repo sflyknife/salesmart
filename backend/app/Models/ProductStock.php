@@ -19,6 +19,12 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|ProductStock whereProductId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|ProductStock whereQuantity($value)
  * @method static \Illuminate\Database\Eloquent\Builder|ProductStock whereWarehouseId($value)
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read \App\Models\Product $product
+ * @property-read \App\Models\Warehouse $warehouse
+ * @method static \Illuminate\Database\Eloquent\Builder|ProductStock whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|ProductStock whereUpdatedAt($value)
  * @mixin \Eloquent
  */
 class ProductStock extends Model

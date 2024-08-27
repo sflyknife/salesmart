@@ -1,0 +1,5 @@
+extend type Mutation {
+  adminShippingMethodCreate(
+    input: ShippingMethodCreateInput! @spread
+  ): ShippingMethod! @create @hasPermissions(keys: ["shipping:create"])
+}

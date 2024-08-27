@@ -146,4 +146,9 @@ class User extends Authenticatable
     {
         return "user:{$uuid}";
     }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
 }

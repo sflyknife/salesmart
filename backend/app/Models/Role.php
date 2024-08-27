@@ -33,6 +33,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $key
  * @method static \Illuminate\Database\Eloquent\Builder|Role whereKey($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Role whereSystem($value)
+ * @property string $title
+ * @property string|null $description
+ * @method static \Illuminate\Database\Eloquent\Builder|Role whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Role whereTitle($value)
  * @mixin \Eloquent
  */
 class Role extends Model

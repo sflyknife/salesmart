@@ -33,6 +33,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|Warehouse whereDeletedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Warehouse whereImageId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Warehouse whereSlug($value)
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property string $phone
+ * @method static \Illuminate\Database\Eloquent\Builder|Warehouse whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Warehouse wherePhone($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Warehouse whereUpdatedAt($value)
  * @mixin \Eloquent
  */
 class Warehouse extends Model

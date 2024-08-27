@@ -7,6 +7,7 @@
         mdiCubeOutline,
         mdiExitToApp,
         mdiFileTableBoxMultiple,
+        mdiShieldAccount,
         mdiShieldKeyOutline,
         mdiTruckCargoContainer,
         mdiWarehouse,
@@ -46,6 +47,10 @@
             active-class="font-bold"
         >
             <SvgIcon class="inline-block mr-2" :icon="mdiAccountTieHat" /> Staff
+        </NuxtLink>
+        <NuxtLink to="/dashboard/roles" class="block" active-class="font-bold">
+            <SvgIcon class="inline-block mr-2" :icon="mdiShieldAccount" />
+            Roles and Permissions
         </NuxtLink>
         <NuxtLink
             to="/dashboard/categories"
