@@ -65,13 +65,13 @@ class ShippingMethod extends Model
     public function getSnapshot(): array
     {
         return [
-            'shippind_method_id' => $this->id,
-            'title'              => $this->title,
-            'description'        => $this->description,
-            'price'              => $this->price,
-            'min_total'          => $this->min_total,
-            'max_weight'         => $this->max_weight,
-            'max_distance'       => $this->max_distance,
+            'id'           => "ShippingMethod:{$this->id}@" . date('YmdHis', $this->updated_at->getTimestamp()),
+            'title'        => $this->title,
+            'description'  => $this->description,
+            'price'        => $this->price,
+            'min_total'    => $this->min_total,
+            'max_weight'   => $this->max_weight,
+            'max_distance' => $this->max_distance,
         ];
     }
 }

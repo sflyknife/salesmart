@@ -117,17 +117,13 @@ class Product extends Model
     public function getSnapshot()
     {
         return [
-            'product_id'    => $this->id,
+            'id'            => "Product:{$this->id}@" . date('YmdHis', $this->updated_at->getTimestamp()),
             'title'         => $this->title,
             'description'   => $this->description,
             'price'         => $this->price,
             'sale_price'    => $this->sale_price,
             'on_sale'       => $this->on_sale,
-            'primary_image' => $this->primaryImage ? [
-                'id'    => $this->primaryImage->id,
-                'path'  => $this->primaryImage->path,
-                'title' => $this->primaryImage->title,
-            ] : null,
+            'primary_image' => $this->primary_image_id ? $this->primaryImage->getSnapshot() : null,
         ];
     }
 }

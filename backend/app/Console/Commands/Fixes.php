@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\OrderItem;
 use Illuminate\Console\Command;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -28,7 +29,15 @@ class Fixes extends Command
      */
     public function handle()
     {
-        $this->output->title('Pass');
-        $this->output->text(Str::title(Str::snake('HelloWorld another')));
+        $this->output->title('Fix snapshot');
+        $orderItems = OrderItem::all();
+
+        foreach ($orderItems as $orderItem) {
+            $product = $orderItem->product;
+            $orderItem->snapshot = json_encode([
+                'product' => $product->getSnapshot(),
+            ]);
+            $orderItem->save();
+        }
     }
 }

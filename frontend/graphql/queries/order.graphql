@@ -20,11 +20,14 @@ query Order($orderNumber: String!) {
             salePrice
             snapshot {
                 id
-                title
-                description
-                primaryImage {
+                product {
                     id
-                    path
+                    title
+                    description
+                    primaryImage {
+                        id
+                        path
+                    }
                 }
             }
         }

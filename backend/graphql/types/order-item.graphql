@@ -1,29 +1,29 @@
 ## Auto generated at 2024-08-25 10:50:38
-type ProductSnapshot {
+type OrderItem {
   id: Int!
+  price: Int!
+  salePrice: Int @rename(attribute: "sale_price")
+  quantity: Int!
+
+  snapshot: OrderItemSnapshot! @jsonDecode
+}
+
+type ProductSnapshot {
+  id: String!
   title: String!
   description: String!
   price: Int!
   salePrice: Int @rename(attribute: "sale_price")
   primaryImage: ImageSnapshot @rename(attribute: "primary_image")
-}
-
-type OrderItem {
-  id: Int!
-  snapshot: ProductSnapshot! @jsonDecode
 }
 
 type OrderItemSnapshot {
   id: Int!
-  title: String!
-  description: String!
-  price: Int!
-  salePrice: Int @rename(attribute: "sale_price")
-  primaryImage: ImageSnapshot @rename(attribute: "primary_image")
+  product: ProductSnapshot
 }
 
 type ImageSnapshot {
-  id: Int!
+  id: String!
   path: String!
   title: String
 }

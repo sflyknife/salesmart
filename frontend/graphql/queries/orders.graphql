@@ -1,0 +1,19 @@
+query Orders($first: Int!, $page: Int!) {
+    orders(first: $first, page: $page) {
+        data {
+            id
+            itemTotal
+            taxTotal
+            discountTotal
+            shippingTotal
+            grandTotal
+            orderNumber
+        }
+        paginatorInfo {
+            total
+            hasMorePages
+            currentPage
+            lastPage
+        }
+    }
+}

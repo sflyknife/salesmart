@@ -105,4 +105,15 @@ class Image extends Model
     {
         return $this->morphTo();
     }
+
+    public function getSnapshot(): array
+    {
+        return [
+            'id'       => "Image:{$this->id}@" . date('YmdHis', strtotime($this->updated_at->getTimestamp())),
+            'title'    => $this->title,
+            'path'     => $this->path,
+            'filename' => $this->filename,
+            'size'     => $this->size,
+        ];
+    }
 }
