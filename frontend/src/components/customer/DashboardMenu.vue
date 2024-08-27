@@ -30,10 +30,10 @@
                 :icon="mdiCartArrowRight"
             />Orders
             <div
-                v-if="userStore.user?.ordersCount"
+                v-if="userStore.user?.pendingOrderCount"
                 class="absolute right-4 top-2.5 w-6 h-6 bg-red-500/70 text-white rounded-full flex items-center justify-center"
             >
-                {{ userStore.user?.ordersCount }}
+                {{ userStore.user?.pendingOrderCount }}
             </div>
         </NuxtLink>
         <div

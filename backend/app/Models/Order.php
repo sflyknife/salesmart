@@ -114,4 +114,11 @@ class Order extends Model
     {
         return $this->hasMany(OrderRefund::class);
     }
+
+
+    public function scopePending($query)
+    {
+        return $query->where('status', 'pending');
+    }
+
 }
