@@ -1,7 +1,7 @@
 <script setup lang="ts">
     import { useRoutePaginator } from '#imports'
     import { mdiTruckCargoContainer } from '@mdi/js'
-    import type { ShippingMethodDataType } from '~/types/shippingMethod'
+    import type { ShippingMethodFragment } from '~~/graphql/fragments/shipping-method-fragment.hook'
     import { useAdminShippingMethodDeleteMutation } from '~~/graphql/mutations/admin/shipping-method-delete.hook'
     import { useAdminShippingMethodsQuery } from '~~/graphql/queries/admin/shipping-methods.hook'
     const currentPage = useRoutePaginator()
@@ -25,10 +25,10 @@
     const rowClass =
         'grid-cols-[1fr,3fr,6rem,6rem,6rem,6rem,7rem] border-b-primary-500/50 py-2 gap-x-4 items-center'
 
-    const selectedShipping = shallowRef<ShippingMethodDataType | null>(null)
+    const selectedShipping = shallowRef<ShippingMethodFragment | null>(null)
     const dialogOpen = ref(false)
 
-    const onEdit = (item: ShippingMethodDataType | null) => {
+    const onEdit = (item: ShippingMethodFragment | null) => {
         selectedShipping.value = item
         dialogOpen.value = true
     }
@@ -133,8 +133,8 @@
                 <template #empty> No shipping methods available. </template>
             </LayoutGrid>
             <DialogsShippingMethodEdit
-                :id="selectedShipping"
                 v-model="dialogOpen"
+                :shipping-method="selectedShipping"
             />
         </ClientOnly>
     </div>

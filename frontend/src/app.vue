@@ -8,6 +8,9 @@
 
     const userStore = useUserStore()
     const confirmationStore = useConfirmationStore()
+    useHead({
+        title: 'Sale Smart',
+    })
     if (
         (!decodedAccessToken || decodedAccessToken.exp < Date.now() / 1000) &&
         decodedRefreshToken &&

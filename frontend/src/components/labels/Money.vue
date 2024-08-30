@@ -2,5 +2,5 @@
     defineProps<{ value?: number | null }>()
 </script>
 <template>
-    <span v-if="value">{{ value ?? false ? formatCurrency(value) : '' }}</span>
+    <span>{{ (value ?? false) !== false ? formatCurrency(value!) : '' }}</span>
 </template>

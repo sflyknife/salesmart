@@ -23,6 +23,8 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|Permission whereUpdatedAt($value)
  * @property string $key
  * @method static \Illuminate\Database\Eloquent\Builder|Permission whereKey($value)
+ * @property string $title
+ * @method static \Illuminate\Database\Eloquent\Builder|Permission whereTitle($value)
  * @mixin \Eloquent
  */
 class Permission extends Model

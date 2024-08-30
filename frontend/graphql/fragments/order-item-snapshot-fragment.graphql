@@ -1,0 +1,12 @@
+fragment OrderItemSnapshotFragment on OrderItemSnapshot {
+    id
+    product {
+        id
+        title
+        description
+        primaryImage {
+            id
+            path
+        }
+    }
+}

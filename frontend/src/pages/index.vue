@@ -3,7 +3,7 @@
 
     const { data } = await useProductsQuery({
         variables: {
-            first: 12,
+            first: 8,
         },
         requestPolicy: 'cache-and-network',
     })

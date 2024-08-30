@@ -11,6 +11,8 @@
         items?: T[]
         rowClass?: string
         fetching?: boolean
+        headerClass?: string
+        itemRowClass?: string
         skeleton?: {
             cols: number
             rows: number
@@ -24,7 +26,7 @@
     })
 </script>
 <template>
-    <div class="grid border-b-2" :class="rowClass">
+    <div class="grid border-b-2" :class="[rowClass, headerClass]">
         <slot name="header" />
     </div>
     <LayoutGridSkeleton
@@ -37,8 +39,7 @@
         <div
             v-for="item in items"
             :key="item.id"
-            class="grid border-b"
-            :class="rowClass"
+            :class="[rowClass, itemRowClass ?? 'grid border-b']"
         >
             <slot :item="item" />
         </div>

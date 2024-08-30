@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\GraphQL\Directives;
 
+use App\Exceptions\OperationNotAllowedException;
 use GraphQL\Type\Definition\ResolveInfo;
 use Nuwave\Lighthouse\Exceptions\DefinitionException;
 use Nuwave\Lighthouse\Schema\Directives\BaseDirective;
@@ -53,7 +54,7 @@ GRAPHQL;
                             ->count() !== count($permissions)
                 )
             ) {
-                return null;
+                throw new OperationNotAllowedException('You don\'t have the necessary permissions to perform this action.');
             }
 
             return $resolver($root, $args, $context, $resolveInfo);

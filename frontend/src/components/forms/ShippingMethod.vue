@@ -11,6 +11,10 @@
         price: 0,
     }
     const data = ref<ShippingMethodDataType>(initialData)
+
+    const emit = defineEmits<{
+        submit: [ShippingMethodDataType]
+    }>()
     watch(
         () => props.shippingMethod,
         (shippingMethod) => {
@@ -29,9 +33,18 @@
             immediate: true,
         },
     )
+    const onSubmit = (e: Event) => {
+        console.log('submit', e)
+        const form = e.target as HTMLFormElement
+        if (!form.checkValidity()) {
+            form.reportValidity()
+            return
+        }
+        emit('submit', data.value)
+    }
 </script>
 <template>
-    <form class="grid grid-cols-2 gap-4 items-start">
+    <form class="grid grid-cols-2 gap-4 items-start" @submit.prevent="onSubmit">
         <p class="col-span-2 text-wrap max-w-[800px] mb-2 text-sm">
             Define a shipping method for your store. The max distance is the
             maximum distance in kilometers that the shipping method will cover.

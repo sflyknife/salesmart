@@ -3,12 +3,14 @@
 
     const route = useRoute()
     const orderNumber = route.params.num as string
-    const { data, error } = await useOrderQuery({
+    const { data, error } = useOrderQuery({
         variables: {
             orderNumber: orderNumber,
         },
         requestPolicy: 'cache-and-network',
     })
+    const shoppingCartStore = useShoppingCartStore()
+    shoppingCartStore.reset()
 </script>
 <template>
     <div class="pane h-full">
@@ -54,7 +56,7 @@
                                 Order Items
                             </h3>
                             <ShopOrderItem
-                                v-for="item in data.order.items"
+                                v-for="item in data.order.items.data"
                                 :key="item.id"
                                 class="pane-secondary rounded-lg mb-4"
                                 :item="item"

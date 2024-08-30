@@ -1,14 +1,15 @@
 ## Auto generated at 2024-08-25 10:50:38
 type OrderItem {
   id: Int!
-  quantity: Int!
   price: Int!
   salePrice: Int @rename(attribute: "sale_price")
+  quantity: Int!
+
   snapshot: OrderItemSnapshot! @jsonDecode
 }
 
-type OrderItemSnapshot {
-  id: Int!
+type ProductSnapshot {
+  id: String!
   title: String!
   description: String!
   price: Int!
@@ -16,8 +17,13 @@ type OrderItemSnapshot {
   primaryImage: ImageSnapshot @rename(attribute: "primary_image")
 }
 
-type ImageSnapshot {
+type OrderItemSnapshot {
   id: Int!
+  product: ProductSnapshot!
+}
+
+type ImageSnapshot {
+  id: String!
   path: String!
   title: String
 }

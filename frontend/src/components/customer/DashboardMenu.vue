@@ -12,6 +12,9 @@
         userStore.logout()
         navigateTo('/login')
     }
+    useHead({
+        title: 'My Dashboard',
+    })
 </script>
 <template>
     <div
@@ -20,17 +23,22 @@
         <NuxtLink class="font-medium text-lg block" to="/dashboard"
             >Dashboard</NuxtLink
         >
-        <div class="relative">
+        <NuxtLink
+            to="/dashboard/my-orders"
+            class="relative block"
+            active-class="text-bold"
+        >
             <SvgIcon
                 class="inline-block mr-2"
                 :icon="mdiCartArrowRight"
             />Orders
             <div
-                class="absolute right-4 top-2 w-6 h-6 bg-red-500/70 text-white rounded-full flex items-center justify-center"
+                v-if="userStore.user?.pendingOrderCount"
+                class="absolute right-4 top-2.5 w-6 h-6 bg-red-500/70 text-white rounded-full flex items-center justify-center"
             >
-                1
+                {{ userStore.user?.pendingOrderCount }}
             </div>
-        </div>
+        </NuxtLink>
         <div
             class="border-b m-2 border-b-primary-200 dark:border-b-primary-600"
         ></div>

@@ -1,0 +1,5 @@
+mutation AdminShippingMethodCreate($input: ShippingMethodCreateInput!) {
+    adminShippingMethodCreate(input: $input) {
+        ...ShippingMethodFragment
+    }
+}

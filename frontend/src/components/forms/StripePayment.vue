@@ -2,7 +2,6 @@
     import {
         type StripeElements,
         loadStripe,
-        type Appearance,
         type Stripe,
         type StripeCardElement,
     } from '@stripe/stripe-js'
@@ -21,18 +20,8 @@
         const stripe = await loadStripe(config.public.STRIPE_PUBLIC_KEY)
         stripeRef.value = stripe
         if (!divRef.value || !stripe) return
-        const appearance: Appearance = {
-            theme: themeStore.isDarkModeOn ? 'night' : 'flat',
-            // theme: 'flat',
-            variables: {
-                colorPrimary: themeStore.colors.primary,
-                colorText: themeStore.colors.textPrimary,
-                colorBackground: themeStore.colors.backgroundPrimary,
-                colorDanger: themeStore.colors.textError,
-            },
-        }
+
         const elements = stripe.elements({
-            appearance,
             clientSecret: props.clientSecret,
         })
         elementsRef.value = elements
@@ -52,13 +41,6 @@
                     color: themeStore.colors.textError,
                 },
             },
-            // fields: {
-            //     billingDetails: {
-            //         address: {
-            //             country: 'never',
-            //         },
-            //     },
-            // },
         })
         paymentElement.mount(divRef.value)
         paymentElementRef.value = paymentElement
@@ -83,5 +65,8 @@
     })
 </script>
 <template>
-    <div ref="divRef" class="py-2 px-3 input-primary rounded"></div>
+    <div
+        ref="divRef"
+        class="py-2 px-3 input-primary rounded border input-primary min-h-8"
+    ></div>
 </template>

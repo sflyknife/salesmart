@@ -9,8 +9,23 @@ type Order {
   invoiceNumber: String! @rename(attribute: "invoice_number")
   status: String!
   orderNumber: String! @rename(attribute: "order_number")
+  createdAt: Timestamp! @rename(attribute: "created_at")
 
-  items: [OrderItem!]!
+  customer: User! @rename(attribute: "user")
+  items: [OrderItem!]! @hasMany(type: "PAGINATOR")
   shippingAddress: Address!
   billingAddress: Address!
+  snapshot: OrderSnapshot! @jsonDecode
+}
+
+type OrderSnapshot {
+  id: Int!
+  shippingMethod: ShippingMethodSnapshot! @rename(attribute: "shipping_method")
+}
+
+type ShippingMethodSnapshot {
+  id: String!
+  title: String!
+  discription: String
+  price: Int!
 }

@@ -49,6 +49,8 @@ use Illuminate\Support\Facades\Auth;
  * @method static \Illuminate\Database\Eloquent\Builder|Product whereLiveAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Product whereSlug($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Product whereUpdatedAt($value)
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\ProductStock> $stocks
+ * @property-read int|null $stocks_count
  * @mixin \Eloquent
  */
 class Product extends Model
@@ -117,17 +119,13 @@ class Product extends Model
     public function getSnapshot()
     {
         return [
-            'id'            => $this->id,
+            'id'            => "Product:{$this->id}@" . date('YmdHis', $this->updated_at->getTimestamp()),
             'title'         => $this->title,
             'description'   => $this->description,
             'price'         => $this->price,
             'sale_price'    => $this->sale_price,
             'on_sale'       => $this->on_sale,
-            'primary_image' => $this->primaryImage ? [
-                'id'    => $this->primaryImage->id,
-                'path'  => $this->primaryImage->path,
-                'title' => $this->primaryImage->title,
-            ] : null,
+            'primary_image' => $this->primary_image_id ? $this->primaryImage->getSnapshot() : null,
         ];
     }
 }

@@ -8,6 +8,7 @@
             first: 10,
             page: 1,
         },
+        requestPolicy: 'cache-and-network',
     })
     const options = computed(() => {
         return data.value?.shippingMethods.data.map((method) => ({

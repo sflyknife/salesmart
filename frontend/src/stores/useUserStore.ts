@@ -33,7 +33,9 @@ export const useUserStore = defineStore('user-store', () => {
     }
 
     const refreshUser = async () => {
-        await executeQuery().then((resp) => {
+        await executeQuery({
+            requestPolicy: 'network-only',
+        }).then((resp) => {
             if (resp.data.value?.me) {
                 setUser(resp.data.value.me)
             } else {

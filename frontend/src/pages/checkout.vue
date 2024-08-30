@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import type { ConfirmationToken } from '@stripe/stripe-js'
+    import type { TokenResult } from '@stripe/stripe-js'
     import { useCheckoutMutation } from '~~/graphql/mutations/checkout.hook'
     import { usePaymentIntentCreateMutation } from '~~/graphql/mutations/payment-intent-create.hook'
 
@@ -13,9 +13,10 @@
 
     const { summary, fetching: fetchingCart, fullfilled } = useCartSummary()
     const shoppingCartStore = useShoppingCartStore()
+    const userStore = useUserStore()
     const messageStore = useMessageStore()
     const paymentFormRef = ref<{
-        collect: () => Promise<ConfirmationToken | null>
+        collect: () => Promise<TokenResult | null>
     }>()
     const processing = ref(false)
 
@@ -28,8 +29,7 @@
         paymentFormRef.value
             ?.collect()
             .then((result) => {
-                if (result) {
-                    console.log('Payment result', result.token.id)
+                if (result?.token) {
                     const token = result.token.id
                     executeCheckout({
                         input: {
@@ -47,16 +47,31 @@
                             shippingMethod:
                                 shoppingCartStore.shippingMethod?.id ?? 0,
                         },
-                    }).then((resp) => {
-                        messageStore.fireGraphQLResult(resp, 'Order placed')
-                        if (resp.data?.checkout.orderNumber) {
-                            navigateTo(
-                                '/order/' + resp.data.checkout.orderNumber,
-                            )
-                        }
                     })
+                        .then((resp) => {
+                            if (resp.data?.checkout.orderNumber) {
+                                messageStore.fireGraphQLResult(
+                                    resp,
+                                    'Order placed',
+                                )
+                                userStore.refreshUser()
+                                navigateTo(
+                                    '/order/' + resp.data.checkout.orderNumber,
+                                )
+                            }
+                        })
+                        .finally(() => {
+                            processing.value = false
+                        })
+                } else {
+                    messageStore.fireToastMessage({
+                        message:
+                            result?.error?.message ||
+                            'Payment failed, please try again',
+                        type: 'error',
+                    })
+                    processing.value = false
                 }
-                processing.value = false
             })
             .catch((error) => {
                 messageStore.fireToastMessage({
@@ -66,10 +81,13 @@
                 })
                 processing.value = false
             })
-            .finally(() => {
-                processing.value = false
-            })
     }
+    const billingAddress = computed(() => {
+        return (
+            shoppingCartStore.billingAddress ||
+            userStore.user?.profile.billingAddress
+        )
+    })
 
     watch(
         summary,
@@ -81,7 +99,7 @@
             if (summary.value.total > 0) {
                 executeMutation({
                     input: {
-                        amount: summary.value.total,
+                        amount: summary.value.grandTotal,
                     },
                 })
             }
@@ -99,7 +117,7 @@
                 <div class="h-full flex flex-col">
                     <div v-if="fetchingCart">Preparing your order...</div>
                     <div
-                        v-if="shoppingCartStore.billingAddress"
+                        v-if="billingAddress"
                         class="pane-secondary rounded-lg p-4 mb-8"
                     >
                         <h3 class="text-lg label-primary font-medium mb-4">
@@ -109,17 +127,15 @@
                             <dl class="form-field max-w-96">
                                 <dt class="label-primary">Name</dt>
                                 <dd>{{ shoppingCartStore.contact.name }}</dd>
+                                <dt class="label-primary">Phone</dt>
+                                <dd>{{ shoppingCartStore.contact.phone }}</dd>
                                 <dt class="label-primary">Email</dt>
                                 <dd>{{ shoppingCartStore.contact.email }}</dd>
                                 <dt class="label-primary self-start">
                                     Address
                                 </dt>
                                 <dd>
-                                    <LayoutAddress
-                                        :address="
-                                            shoppingCartStore.billingAddress
-                                        "
-                                    />
+                                    <LayoutAddress :address="billingAddress" />
                                 </dd>
                             </dl>
                         </div>
@@ -132,13 +148,26 @@
                             You are almost done! Your payment is secured by
                             <IconsStripe class="w-auto h-10 inline-block" />
                         </div>
-                        <FormsStripePayment
-                            v-if="data?.paymentIntentCreate"
-                            ref="paymentFormRef"
-                            :client-secret="
-                                data.paymentIntentCreate.clientSecret
-                            "
-                        />
+                        <div class="flex items-center justify-between">
+                            <div class="grow">
+                                <FormsStripePayment
+                                    v-if="data?.paymentIntentCreate"
+                                    ref="paymentFormRef"
+                                    :client-secret="
+                                        data.paymentIntentCreate.clientSecret
+                                    "
+                                />
+                            </div>
+                            <div
+                                class="grid grid-cols-5 [&>svg]:w-12 [&>svg]:h-auto [&>svg]:block gap-1 items-center pl-4 w-fit"
+                            >
+                                <IconsAmex />
+                                <IconsMastercard />
+                                <IconsJcb />
+                                <IconsUnionPay />
+                                <IconsVisa />
+                            </div>
+                        </div>
                     </div>
                     <div class="py-4">
                         <div class="mb-4">Plase do NOT refresh this page.</div>

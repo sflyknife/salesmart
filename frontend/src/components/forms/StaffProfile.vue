@@ -6,6 +6,7 @@
     const profile = defineProps<{
         user?: UserFragment | null
     }>()
+    const userStore = useUserStore()
     const initialData = {
         firstName: '',
         lastName: '',
@@ -122,8 +123,15 @@
             />
             <label class="label-primary" for="role">Role</label>
             <ControlsRoleSelect
+                v-if="user?.role.key !== 'admin'"
                 v-model="data.roleId"
                 staff-only
+                class="rounded"
+            />
+            <ControlsInput
+                v-else
+                readonly
+                :value="user?.role.title"
                 class="rounded"
             />
             <label class="label-primary" for="phone">Phone</label>
@@ -142,52 +150,56 @@
             >
                 {{ errors.phone }}
             </div>
-            <label class="label-primary"
-                >Password{{ user?.id ? '' : '*' }}</label
-            >
-            <ControlsInput
-                id="password"
-                v-model="data.password"
-                type="password"
-                name="password"
-                class="rounded"
-                :placeholder="
-                    user?.id ? 'Leave empty if unchanged' : 'Password'
-                "
-                :required="!user?.id"
-            />
-            <label class="label-primary"
-                >Confirm Password{{ user?.id ? '' : '*' }}</label
-            >
-            <ControlsInput
-                id="confirm-password"
-                v-model="data.confirmPassword"
-                type="password"
-                name="confirmPassword"
-                class="rounded"
-                :placeholder="
-                    user?.id ? 'Leave empty if unchanged' : 'Confirm Password'
-                "
-                :required="!user?.id"
-            />
-            <label class="label-primary">Status</label>
-            <div class="flex items-center">
-                <ButtonsToggle
-                    v-model="data.enabled"
-                    :variant="data.enabled ? 'primary' : 'error'"
-                    :icon-off="mdiLock"
-                    rounded
-                />
-                <span
-                    class="ml-2"
-                    :class="{
-                        'label-primary': data.enabled,
-                        'label-error': !data.enabled,
-                    }"
+            <template v-if="userStore.user?.id !== user?.id">
+                <label class="label-primary"
+                    >Password{{ user?.id ? '' : '*' }}</label
                 >
-                    {{ data.enabled ? 'Normal' : 'Locked' }}
-                </span>
-            </div>
+                <ControlsInput
+                    id="password"
+                    v-model="data.password"
+                    type="password"
+                    name="password"
+                    class="rounded"
+                    :placeholder="
+                        user?.id ? 'Leave empty if unchanged' : 'Password'
+                    "
+                    :required="!user?.id"
+                />
+                <label class="label-primary"
+                    >Confirm Password{{ user?.id ? '' : '*' }}</label
+                >
+                <ControlsInput
+                    id="confirm-password"
+                    v-model="data.confirmPassword"
+                    type="password"
+                    name="confirmPassword"
+                    class="rounded"
+                    :placeholder="
+                        user?.id
+                            ? 'Leave empty if unchanged'
+                            : 'Confirm Password'
+                    "
+                    :required="!user?.id"
+                />
+                <label class="label-primary">Status</label>
+                <div class="flex items-center">
+                    <ButtonsToggle
+                        v-model="data.enabled"
+                        :variant="data.enabled ? 'primary' : 'error'"
+                        :icon-off="mdiLock"
+                        rounded
+                    />
+                    <span
+                        class="ml-2"
+                        :class="{
+                            'label-primary': data.enabled,
+                            'label-error': !data.enabled,
+                        }"
+                    >
+                        {{ data.enabled ? 'Normal' : 'Locked' }}
+                    </span>
+                </div>
+            </template>
         </div>
     </form>
 </template>

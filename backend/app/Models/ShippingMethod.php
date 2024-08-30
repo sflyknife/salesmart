@@ -65,7 +65,7 @@ class ShippingMethod extends Model
     public function getSnapshot(): array
     {
         return [
-            'id'           => $this->id,
+            'id'           => "ShippingMethod:{$this->id}@" . date('YmdHis', $this->updated_at->getTimestamp()),
             'title'        => $this->title,
             'description'  => $this->description,
             'price'        => $this->price,

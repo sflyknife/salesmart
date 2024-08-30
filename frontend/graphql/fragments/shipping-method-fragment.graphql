@@ -1,0 +1,9 @@
+fragment ShippingMethodFragment on ShippingMethod {
+    id
+    title
+    description
+    price
+    minTotal
+    maxWeight
+    maxDistance
+}

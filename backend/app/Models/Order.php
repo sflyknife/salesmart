@@ -54,6 +54,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|Order whereUserId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Order withTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder|Order withoutTrashed()
+ * @property string $order_number
+ * @property string|null $stripe_charge_id
+ * @property int|null $shipping_method_id
+ * @property string $snapshot
+ * @method static \Illuminate\Database\Eloquent\Builder|Order whereOrderNumber($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Order whereShippingMethodId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Order whereSnapshot($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Order whereStripeChargeId($value)
  * @mixin \Eloquent
  */
 class Order extends Model
@@ -99,11 +107,18 @@ class Order extends Model
 
     public function transactions()
     {
-        return $this->hasMany(Transaction::class);
+        return $this->belongsToMany(Transaction::class);
     }
 
     public function refunds()
     {
         return $this->hasMany(OrderRefund::class);
     }
+
+
+    public function scopePending($query)
+    {
+        return $query->where('status', 'pending');
+    }
+
 }

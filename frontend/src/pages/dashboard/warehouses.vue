@@ -15,7 +15,7 @@
 
     const warehouseModalOpen = ref(false)
     const rowClass =
-        'grid-cols-[8rem,1fr,3fr,6rem,7rem] border-b-primary-500/50 py-2 gap-x-4 items-center'
+        'grid-cols-[8rem,1fr,6rem,1fr,2fr,7rem] border-b-primary-500/50 py-2 gap-x-4 items-center'
     const onDelete = (id: number) => () => {
         console.log('delete', id)
     }
@@ -60,6 +60,7 @@
                 <template #header>
                     <div></div>
                     <div>Name</div>
+                    <div>Phone</div>
                     <div>Address</div>
                     <div>Description</div>
                     <div></div>
@@ -74,23 +75,10 @@
                     </div>
                     <div>{{ item.title }}</div>
                     <div>
-                        {{
-                            item.address
-                                ? [
-                                      item.address.title,
-                                      item.address.address1,
-                                      item.address.address2,
-                                      item.address.city,
-                                      item.address.suburb,
-                                      [
-                                          item.address.region,
-                                          item.address.postcode,
-                                      ].join(', '),
-                                  ]
-                                      .filter((l) => l?.trim())
-                                      .join(', ')
-                                : ''
-                        }}
+                        {{ item.phone }}
+                    </div>
+                    <div>
+                        <LayoutAddress :address="item.address" />
                     </div>
                     <div class="text-sm max-w-96">
                         {{ item.description }}

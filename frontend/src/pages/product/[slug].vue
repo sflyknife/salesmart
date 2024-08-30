@@ -44,7 +44,9 @@
     <div v-if="data?.product" class="pane h-full">
         <div class="container mx-auto">
             <div class="py-2">
-                <NuxtLink class="link-primary underline" to="/">Home</NuxtLink>
+                <NuxtLink class="link-primary underline" to="/"
+                    >Sale Smart</NuxtLink
+                >
                 /
                 <NuxtLink class="link-primary underline" to="/products"
                     >Products</NuxtLink

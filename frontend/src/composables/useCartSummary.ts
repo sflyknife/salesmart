@@ -47,7 +47,7 @@ export const useCartSummary = () => {
             total,
             gst,
             shipping,
-            grandTotal: total + gst + shipping,
+            grandTotal: total + shipping,
         }
     })
     watch(
