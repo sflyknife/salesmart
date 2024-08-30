@@ -17,10 +17,16 @@ query Orders($first: Int!, $page: Int!) {
             }
             items(first: 4, page: 1) {
                 data {
+                    ...OrderItemFragment
+                }
+            }
+            snapshot {
+                id
+                shippingMethod {
                     id
-                    snapshot {
-                        ...OrderItemSnapshotFragment
-                    }
+                    title
+                    discription
+                    price
                 }
             }
         }

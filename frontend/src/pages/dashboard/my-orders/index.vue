@@ -21,16 +21,16 @@
                 :current-page="currentPage"
                 :total-pages="data?.orders?.paginatorInfo?.lastPage"
                 :fetching="fetching"
-                :skeleton="{ cols: 6, rows: 5, rowClass: 'h-24 pb-2' }"
+                :skeleton="{ cols: 7, rows: 5, rowClass: 'h-24 pb-2' }"
                 item-row-class="pane-secondary grid mb-2 p-1 rounded-lg"
-                header-class="mb-2 pb-2"
+                header-class="mb-2 pb-2 px-1"
                 emtpy-text="No orders available"
             >
                 <template #header>
                     <div></div>
                     <div>Order#</div>
-                    <div>Customer</div>
                     <div>Status</div>
+                    <div>Shipping</div>
                     <div class="text-right">Total</div>
                     <div class="text-end">Date</div>
                     <div></div>
@@ -43,11 +43,10 @@
                         />
                     </div>
                     <div>{{ item.orderNumber }}</div>
-                    <div>
-                        {{ item.customer.firstName }}
-                        {{ item.customer.lastName }}
-                    </div>
                     <div>{{ item.status }}</div>
+                    <div>
+                        {{ item.snapshot.shippingMethod.title }}
+                    </div>
                     <div class="text-right">
                         <LabelsMoney :value="item.grandTotal"></LabelsMoney>
                     </div>
@@ -55,7 +54,13 @@
                         {{ dayjs(item.createdAt).format('ll \n LT') }}
                     </div>
                     <div class="text-right pr-1">
-                        <ButtonsBase to="/dashboard/orders" variant="primary"
+                        <ButtonsBase
+                            variant="primary"
+                            @click="
+                                navigateTo(
+                                    `/dashboard/my-orders/${item.orderNumber}`,
+                                )
+                            "
                             >View</ButtonsBase
                         >
                     </div>

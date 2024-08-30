@@ -12,6 +12,9 @@
         userStore.logout()
         navigateTo('/login')
     }
+    useHead({
+        title: 'My Dashboard',
+    })
 </script>
 <template>
     <div

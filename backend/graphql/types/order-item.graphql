@@ -19,7 +19,7 @@ type ProductSnapshot {
 
 type OrderItemSnapshot {
   id: Int!
-  product: ProductSnapshot
+  product: ProductSnapshot!
 }
 
 type ImageSnapshot {

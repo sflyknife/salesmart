@@ -20,6 +20,9 @@
         userStore.logout()
         navigateTo('/login')
     }
+    useHead({
+        title: 'Dashboard - Admin portal',
+    })
 </script>
 
 <template>
