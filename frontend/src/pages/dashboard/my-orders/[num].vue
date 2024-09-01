@@ -1,5 +1,6 @@
 <script setup lang="ts">
     import dayjs from 'dayjs'
+    import type { OrderStatusType } from '~/types/order'
     import { useOrderQuery } from '~~/graphql/queries/order.hook'
 
     const route = useRoute()
@@ -41,6 +42,10 @@
                         </span>
                     </AdminDashboardTitle>
 
+                    <ShopOrderTimeline
+                        :status="data.order.status as OrderStatusType"
+                        class="w-fit"
+                    />
                     <div
                         class="grid grid-cols-2 pane-secondary p-4 rounded-lg mt-4"
                     >
