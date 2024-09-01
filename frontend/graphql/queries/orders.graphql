@@ -25,7 +25,7 @@ query Orders($first: Int!, $page: Int!) {
                 shippingMethod {
                     id
                     title
-                    discription
+                    description
                     price
                 }
             }

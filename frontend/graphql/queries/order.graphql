@@ -7,11 +7,21 @@ query Order($orderNumber: String!) {
         shippingTotal
         grandTotal
         orderNumber
+        status
+        createdAt
         shippingAddress {
             ...AddressFragment
         }
         billingAddress {
             ...AddressFragment
+        }
+        snapshot {
+            id
+            shippingMethod {
+                id
+                title
+                description
+            }
         }
         items(first: 12, page: 1) {
             data {

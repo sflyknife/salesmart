@@ -42,7 +42,7 @@
                             </div>
                             <div>
                                 <h3
-                                    class="label-primary font-medium text-xl my-4"
+                                    class="label-primary font-medium text-xl mb-4"
                                 >
                                     Billing Address
                                 </h3>

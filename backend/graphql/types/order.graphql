@@ -26,6 +26,6 @@ type OrderSnapshot {
 type ShippingMethodSnapshot {
   id: String!
   title: String!
-  discription: String
+  description: String
   price: Int!
 }
