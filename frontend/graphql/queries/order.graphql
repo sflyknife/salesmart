@@ -15,6 +15,14 @@ query Order($orderNumber: String!) {
         billingAddress {
             ...AddressFragment
         }
+        snapshot {
+            id
+            shippingMethod {
+                id
+                title
+                description
+            }
+        }
         items(first: 12, page: 1) {
             data {
                 id

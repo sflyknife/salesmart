@@ -24,6 +24,10 @@
             dayjs().diff(deadline, 'hour') < 7
         )
     })
+
+    const refundable = computed(() => {
+        return data.value?.order?.status === 'completed'
+    })
 </script>
 <template>
     <div class="pane h-full">
@@ -36,10 +40,11 @@
                             >({{ data.order.status }})
                         </span>
                     </AdminDashboardTitle>
+
                     <div
                         class="grid grid-cols-2 pane-secondary p-4 rounded-lg mt-4"
                     >
-                        <div class="col-span-2">
+                        <div class="col-span-2 mb-2">
                             <div class="flex justify-between">
                                 <div>
                                     <p>
@@ -98,11 +103,40 @@
                         <ShopOrderItem
                             v-for="item in data.order.items.data"
                             :key="item.id"
-                            selectable
+                            :selectable="refundable"
                             class="pane-secondary rounded-lg mb-4"
                             :item="item"
                         />
                     </div>
+                    <div class="mt-2 text-end">
+                        <span class="label-primary font-medium"
+                            >Shipping method:</span
+                        >
+                        {{ data.order.snapshot?.shippingMethod.title }}
+                        {{ data.order.snapshot?.shippingMethod.description }}
+                    </div>
+                    <dl
+                        class="mt-4 grid w-fit ml-auto grid-cols-[1fr,auto] gap-x-4 items-center text-right"
+                    >
+                        <dt>Total:</dt>
+                        <dd>
+                            <LabelsMoney :value="data.order.itemTotal" />
+                        </dd>
+                        <dt>Shipping:</dt>
+                        <dd>
+                            <LabelsMoney :value="data.order.shippingTotal" />
+                        </dd>
+                        <dt>GST:</dt>
+                        <dd>
+                            <LabelsMoney :value="data.order.taxTotal" />
+                        </dd>
+                        <dt class="font-semibold text-xl label-primary">
+                            Grand Total:
+                        </dt>
+                        <dd class="font-semibold text-xl label-primary">
+                            <LabelsMoney :value="data.order.grandTotal" />
+                        </dd>
+                    </dl>
                 </div>
             </template>
             <template v-else>
