@@ -20,18 +20,21 @@
         class="grid items-center gap-4 pr-4"
         :class="{
             'grid-cols-[9rem,1fr,7rem,4rem,8rem]': !selectable,
-            'grid-cols-[1rem,9rem,1fr,7rem,4rem,8rem]': selectable,
+            'grid-cols-[2rem,9rem,1fr,7rem,4rem,8rem]': selectable,
             'box-primary border': selected,
         }"
     >
-        <div v-if="selectable">
+        <div v-if="selectable" class="w-full text-right">
             <ControlsCheckbox v-model="seleted" />
         </div>
         <div>
             <UploadedImage
                 :src="item.snapshot.product.primaryImage?.path"
                 :alt="item.snapshot.product.title"
-                class="aspect-[4/3] block rounded-l-lg [&>img]:blcok [&>img]:rounded-l-lg"
+                class="aspect-[4/3] block [&>img]:blcok"
+                :class="{
+                    'rounded-r-lg [&>img]:rounded-l-lg': !selectable,
+                }"
                 object-fit="cover"
             />
         </div>

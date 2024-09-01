@@ -7,6 +7,8 @@ query Order($orderNumber: String!) {
         shippingTotal
         grandTotal
         orderNumber
+        status
+        createdAt
         shippingAddress {
             ...AddressFragment
         }
