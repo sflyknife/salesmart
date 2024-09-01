@@ -3,15 +3,30 @@
 
     const props = defineProps<{
         item: OrderItemFragment
+        selectable?: boolean
     }>()
+
     const unitPrice = computed(() => {
         return props.item.salePrice || props.item.price
+    })
+
+    const seleted = defineModel<boolean>('selected', {
+        type: Boolean,
+        default: false,
     })
 </script>
 <template>
     <div
-        class="grid grid-cols-[9rem,1fr,7rem,4rem,8rem] items-center gap-4 pr-4"
+        class="grid items-center gap-4 pr-4"
+        :class="{
+            'grid-cols-[9rem,1fr,7rem,4rem,8rem]': !selectable,
+            'grid-cols-[1rem,9rem,1fr,7rem,4rem,8rem]': selectable,
+            'box-primary border': selected,
+        }"
     >
+        <div v-if="selectable">
+            <ControlsCheckbox v-model="seleted" />
+        </div>
         <div>
             <UploadedImage
                 :src="item.snapshot.product.primaryImage?.path"
