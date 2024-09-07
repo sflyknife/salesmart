@@ -29,7 +29,7 @@ final readonly class OrderCancel
 
         $orderDate = $order->created_at;
         if ($orderDate->diffInHours() < 48) {
-            throw new OperationNotAllowedException('Orders can only be cancelled within 48 hours of being placed');
+            throw new OperationNotAllowedException('Orders can only be cancelled after 48 hours of being placed');
         }
 
         /** @var StripeService $service */
@@ -69,9 +69,10 @@ final readonly class OrderCancel
         try {
             $results = $service->cancelCharge($charge->payment_id);
             logger('Refund created', ['refund' => $results]);
+            DB::commit();
 
             $refund->status = 'completed';
-            $refund->payment_status = $refund->status;
+            $refund->payment_status = $results->status;
             $refund->data = json_encode($results);
             $refund->payment_id = $results->id;
             $refund->save();

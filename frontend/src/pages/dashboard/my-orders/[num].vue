@@ -80,13 +80,10 @@
                                     </p>
                                 </div>
                                 <span>
-                                    <ButtonsBase
+                                    <ButtonsOrderCancel
                                         v-if="processDue"
-                                        size="sm"
-                                        variant="warning"
-                                    >
-                                        Cancel Order
-                                    </ButtonsBase>
+                                        :order-number="orderNumber"
+                                    />
                                 </span>
                             </div>
                         </div>
