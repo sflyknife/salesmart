@@ -8,5 +8,5 @@ type User {
   profile: Profile!
   disabled: Boolean!
   createdAt: Timestamp! @rename(attribute: "created_at")
-  pendingOrderCount: Int! @count(relation: "orders", scope: ["pending"])
+  pendingOrderCount: Int! @count(relation: "orders", scopes: ["pending"])
 }

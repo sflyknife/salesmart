@@ -1,0 +1,9 @@
+extend type Mutation {
+  orderCancel(
+    orderNumber: String!
+      @rename(attribute: "order_number")
+      @eq(key: "order_number")
+  ): Order!
+    @canQuery(ability: "cancel")
+    @field(resolver: "App\\GraphQL\\Mutations\\OrderCancel")
+}

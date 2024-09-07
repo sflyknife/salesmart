@@ -58,7 +58,9 @@ class ShippingMethod extends Model
         parent::boot();
 
         static::deleting(function (ShippingMethod $shippingMethod) {
-            static::recordModelAction($shippingMethod, 'shipping_method:delete');
+            static::recordModelAction($shippingMethod, 'shipping_method:delete', [
+                'old_values' => $shippingMethod->toJson(),
+            ]);
         });
     }
 

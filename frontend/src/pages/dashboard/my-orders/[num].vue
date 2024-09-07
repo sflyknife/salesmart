@@ -13,21 +13,22 @@
     })
 
     const processDue = computed(() => {
-        if (data.value?.order?.status !== 'pending') return false
+        const order = data.value?.order
+        if (!order || order.status !== 'pending') return false
         const threshold = 48 // hours
-        const deadline = dayjs(data.value?.order?.createdAt).add(
-            threshold,
-            'hour',
-        )
+        const deadline = dayjs(order.createdAt).add(threshold, 'hour')
         return (
             dayjs().isAfter(deadline) &&
-            ![0, 1].includes(dayjs().day()) &&
-            dayjs().diff(deadline, 'hour') < 7
+            !(
+                [0, 6].includes(dayjs(deadline).day()) &&
+                [0, 6].includes(dayjs().day()) &&
+                dayjs().diff(order.createdAt, 'days') > 5
+            )
         )
     })
 
     const refundable = computed(() => {
-        return data.value?.order?.status === 'completed'
+        return data.value?.order?.status === 'delivered'
     })
 </script>
 <template>
@@ -46,6 +47,11 @@
                         :status="data.order.status as OrderStatusType"
                         class="w-fit"
                     />
+                    <p v-if="data.order.status === 'dispatched'" class="mt-2">
+                        Order dispatched, your package is with NZPost, your
+                        trakcing number is
+                        <a href="#" class="link-primary">#CT123321NZ</a>
+                    </p>
                     <div
                         class="grid grid-cols-2 pane-secondary p-4 rounded-lg mt-4"
                     >
@@ -66,7 +72,7 @@
                                         }}
                                     </p>
                                     <p
-                                        if="data.order.status === 'pending'"
+                                        v-if="data.order.status === 'pending'"
                                         class="text-xs"
                                     >
                                         You can cancel this order if it has not
