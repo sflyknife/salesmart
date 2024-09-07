@@ -4,7 +4,6 @@ namespace App\Policies;
 
 use App\Models\Order;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class OrderPolicy
 {
@@ -66,5 +65,17 @@ class OrderPolicy
     public function forceDelete(User $user, Order $order): bool
     {
         return $user->role->isAdmin();
+    }
+
+    /**
+     * Determine whether the user can cancel the order.
+     */
+    public function cancel(User $user, Order $order): bool
+    {
+        if ($user->role->key === 'customer' && $user->id === $order->user_id) {
+            return true;
+        }
+
+        return $user->role->hasPermissions(['order:update']);
     }
 }

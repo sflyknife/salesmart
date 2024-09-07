@@ -44,6 +44,34 @@ export default {
                 'high-tech': '#E6E8EB',
                 'off-white': '#F1F8E9',
             },
+            keyframes: {
+                'dash-x': {
+                    '0%': {
+                        opacity: 1,
+                        transform: 'translateX(-100%)',
+                    },
+                    '25%': {
+                        opacity: 1,
+                        transform: 'translateX(100%)',
+                    },
+                    '75%': {
+                        opacity: 1,
+                        transform: 'translateX(100%)',
+                    },
+                    '100%': {
+                        opacity: 0,
+                        transform: 'translateX(100%)',
+                    },
+                },
+                wiggle: {
+                    '0%, 100%': { transform: 'rotate(-3deg)' },
+                    '50%': { transform: 'rotate(3deg)' },
+                },
+            },
+            animation: {
+                'dash-x': 'dash-x 3s ease-in-out infinite',
+                wiggle: 'wiggle 1s ease-in-out infinite',
+            },
         },
     },
     plugins: [],

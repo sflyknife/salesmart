@@ -1,0 +1,6 @@
+mutation OrderCancel($orderNumber: String!) {
+    orderCancel(orderNumber: $orderNumber) {
+        id
+        status
+    }
+}

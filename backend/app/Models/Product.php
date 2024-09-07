@@ -86,7 +86,9 @@ class Product extends Model
         });
 
         static::deleting(function ($product) {
-            static::recordModelAction($product, 'product:delete');
+            static::recordModelAction($product, 'product:delete', [
+                'old_values' => $product->toJson(),
+            ]);
         });
 
     }

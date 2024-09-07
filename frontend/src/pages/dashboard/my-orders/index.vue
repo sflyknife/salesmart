@@ -1,5 +1,6 @@
 <script setup lang="ts">
     import dayjs from 'dayjs'
+    import type { OrderStatusType } from '~/types/order'
     import { useOrdersQuery } from '~~/graphql/queries/orders.hook'
     const currentPage = useRoutePaginator()
     const { data, fetching } = useOrdersQuery({
@@ -43,7 +44,11 @@
                         />
                     </div>
                     <div>{{ item.orderNumber }}</div>
-                    <div>{{ item.status }}</div>
+                    <div>
+                        <LabelsOrderStatus
+                            :status="item.status as OrderStatusType"
+                        />
+                    </div>
                     <div>
                         {{ item.snapshot.shippingMethod.title }}
                     </div>

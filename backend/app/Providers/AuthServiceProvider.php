@@ -38,7 +38,6 @@ class AuthServiceProvider extends ServiceProvider
                 if (!$token) {
                     return null;
                 }
-                logger('Token parsed', ['token' => $token->getPayload()]);
 
                 return User::findByUUID($token->getSubject());
             } catch (\Exception) {
