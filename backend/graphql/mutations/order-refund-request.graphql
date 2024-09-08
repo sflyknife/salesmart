@@ -1,0 +1,11 @@
+extend type Mutation {
+  orderRefundRequest(
+    orderNumber: String!
+      @rename(attribute: "order_number")
+      @eq(key: "order_number")
+
+    input: OrderRefundRequestInput!
+  ): Order!
+    @canQuery(ability: "refund")
+    @field(resolver: "App\\GraphQL\\Mutations\\OrderRefundRequest")
+}

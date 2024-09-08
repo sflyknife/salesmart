@@ -1,0 +1,4 @@
+input OrderRefundItemInput {
+  id: Int!
+  quantity: Int!
+}
