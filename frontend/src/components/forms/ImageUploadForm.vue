@@ -1,6 +1,5 @@
 <script setup lang="ts">
     import { mdiLoading } from '@mdi/js'
-    import File from '../controls/File.vue'
 
     const props = defineProps<{
         imageSrc?: string
@@ -103,7 +102,7 @@
                       }
             "
         >
-            <File
+            <ControlsFile
                 :borderless="!withButton || borderless"
                 class="w-full"
                 :name="fileFiledName || 'file'"

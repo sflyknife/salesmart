@@ -26,7 +26,7 @@
         <NuxtLink
             to="/dashboard/my-orders"
             class="relative block"
-            active-class="text-bold"
+            active-class="font-bold"
         >
             <SvgIcon
                 class="inline-block mr-2"

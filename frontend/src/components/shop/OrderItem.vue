@@ -21,7 +21,7 @@
         :class="{
             'grid-cols-[9rem,1fr,7rem,4rem,8rem]': !selectable,
             'grid-cols-[2rem,9rem,1fr,7rem,4rem,8rem]': selectable,
-            'box-primary border': selected,
+            'box-primary ring': selected,
         }"
     >
         <div v-if="selectable" class="w-full text-right">

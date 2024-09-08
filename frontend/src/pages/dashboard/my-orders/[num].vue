@@ -11,6 +11,8 @@
         },
         requestPolicy: 'cache-and-network',
     })
+    const selectedItems = ref<Record<number, boolean>>({})
+    const refundModalOpen = ref(false)
 
     const processDue = computed(() => {
         const order = data.value?.order
@@ -108,14 +110,37 @@
                         <h3 class="label-primary font-medium text-xl my-4">
                             Order Items
                         </h3>
+                        <p v-if="refundable" class="mb-4">
+                            At Sale Smart, we strive to ensure you are satisfied
+                            with your purchase. If you're not completely happy
+                            with any items, you can easily request a refund.
+                        </p>
+
                         <ShopOrderItem
                             v-for="item in data.order.items.data"
                             :key="item.id"
                             :selectable="refundable"
                             class="pane-secondary rounded-lg mb-4"
                             :item="item"
+                            :selected="Boolean(selectedItems[item.id])"
+                            @update:selected="selectedItems[item.id] = $event"
                         />
                     </div>
+                    <p class="text-right my-4">
+                        To request a refund, please select the items you wish to
+                        return and click the 'Request Refund' button.
+                        <ButtonsBase
+                            v-if="refundable"
+                            variant="primary"
+                            class="ml-2"
+                            :disabled="
+                                Object.values(selectedItems).length === 0
+                            "
+                            @click="refundModalOpen = true"
+                        >
+                            Request Refund
+                        </ButtonsBase>
+                    </p>
                     <div class="mt-2 text-end">
                         <span class="label-primary font-medium"
                             >Shipping method:</span
@@ -146,6 +171,14 @@
                         </dd>
                     </dl>
                 </div>
+                <DialogsOrderRefundRequest
+                    v-model="refundModalOpen"
+                    :order-number="orderNumber"
+                    :items="
+                        data.order.items.data.filter((i) => selectedItems[i.id])
+                    "
+                />
+                />
             </template>
             <template v-else>
                 <div v-if="error" class="text-error-500">
