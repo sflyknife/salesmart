@@ -1,3 +1,5 @@
 <div>
-    <!-- Simplicity is the consequence of refined emotions. - Jean D'Alembert -->
+    Dear {{ $order->user->name }}, <br>
+    Thank you for your order, we have received your order and will be processing it shortly. <br>
+    Your order number is {{ $order->order_number }}. <br>
 </div>

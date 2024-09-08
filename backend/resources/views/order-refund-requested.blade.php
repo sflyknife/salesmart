@@ -1,3 +1,4 @@
 <div>
-    <!-- It is not the man who has too little, but the man who craves more, that is poor. - Seneca -->
+    You have received a refund request for order {{ $order->order_number }}. <br>
+    Please review the request and take appropriate action. <br>
 </div>
