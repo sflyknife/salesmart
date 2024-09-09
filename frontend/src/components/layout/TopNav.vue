@@ -10,6 +10,10 @@
     import SvgIcon from '../SvgIcon.vue'
     const themeStore = useThemeStore()
     const userStore = useUserStore()
+    const onSearchSubmit = (event: SubmitEvent) => {
+        const search = (event.target as HTMLFormElement).search.value
+        navigateTo(`/products?search=${search}`)
+    }
 </script>
 
 <template>
@@ -39,11 +43,16 @@
             </div>
             <div class="flex items-center grow">
                 <!-- Search Input -->
-                <div class="relative flex items-center">
+                <form
+                    class="relative flex items-center"
+                    action="/products"
+                    @submit.prevent="onSearchSubmit"
+                >
                     <input
                         type="text"
                         placeholder="Search products..."
                         class="input-primary rounded-l-lg p-2"
+                        name="search"
                     />
                     <!-- Normal Search Button -->
                     <button class="button-primary px-3 py-2">
@@ -52,7 +61,7 @@
                     <button class="button-ai px-3 py-2 rounded-r-lg">
                         <SvgIcon :icon="mdiCreation" />
                     </button>
-                </div>
+                </form>
                 <div class="grow"></div>
                 <div class="flex gap-6">
                     <NuxtLink to="/" class="link-primary hover:underline"
