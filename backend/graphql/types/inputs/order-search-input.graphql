@@ -1,3 +1,4 @@
 input OrderSearchInput {
   search: String
+  status: String
 }

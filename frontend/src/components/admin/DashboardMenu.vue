@@ -12,10 +12,18 @@
         mdiTruckCargoContainer,
         mdiWarehouse,
     } from '@mdi/js'
+    import { useAdminOrdersPendingCountQuery } from '~~/graphql/queries/admin/orders-pending-count.hook'
 
     const userStore = useUserStore()
     const isAdmin = computed(() => userStore.user?.role?.key === 'admin')
     const passwordModalOpen = ref(false)
+    const {
+        data: pendingOrderData,
+        error: pendingOrderError,
+        fetching: pendingOrderFetching,
+    } = useAdminOrdersPendingCountQuery({
+        variables: {},
+    })
     const logout = () => {
         userStore.logout()
         navigateTo('/login')
@@ -90,17 +98,22 @@
             <SvgIcon class="inline-block mr-2" :icon="mdiTruckCargoContainer" />
             Shipping
         </NuxtLink>
-        <div class="relative">
+        <NuxtLink
+            v-if="!pendingOrderError && !pendingOrderFetching"
+            to="/dashboard/orders"
+            class="relative block"
+        >
             <SvgIcon
                 class="inline-block mr-2"
                 :icon="mdiCartArrowRight"
             />Orders
             <div
+                v-if="pendingOrderData?.adminOrdersPendingCount"
                 class="absolute right-4 top-2 w-6 h-6 bg-red-500/70 text-white rounded-full flex items-center justify-center"
             >
-                1
+                {{ pendingOrderData.adminOrdersPendingCount }}
             </div>
-        </div>
+        </NuxtLink>
         <div
             class="border-b m-2 border-b-primary-200 dark:border-b-primary-600"
         ></div>
