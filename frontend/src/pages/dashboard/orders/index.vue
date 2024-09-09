@@ -3,27 +3,84 @@
     import type { OrderStatusType } from '~/types/order'
     import { useAdminOrdersQuery } from '~~/graphql/queries/admin/orders.hook'
     const currentPage = useRoutePaginator()
-    const input = ref({
+    const search = ref('')
+    const status = ref('pending')
+    const inputRef = ref({
         search: '',
+        status: 'pending',
     })
-    const { data, fetching } = useAdminOrdersQuery({
+
+    const rows = 12
+    const { data, fetching, executeQuery } = useAdminOrdersQuery({
         variables: {
             page: currentPage,
-            first: 12,
-            input,
+            first: rows,
+            input: inputRef,
         },
         requestPolicy: 'cache-and-network',
     })
+
+    const supportedStatus = [
+        'pending',
+        'processing',
+        'dispatched',
+        'delivered',
+        'cancelled',
+    ]
+
+    const doSearch = () => {
+        currentPage.value = 1
+        inputRef.value = {
+            search: search.value,
+            status: status.value,
+        }
+        executeQuery({})
+    }
+
+    const onStatusChange = (e: Event) => {
+        const target = e.target as HTMLSelectElement
+        status.value = target.value
+        console.log(status.value, target.value)
+        doSearch()
+    }
     const rowClass =
         'grid-cols-[8rem,10rem,1fr,10rem,6rem,7rem,5rem] gap-4 items-center box-primary text-sm'
 </script>
 <template>
     <div class="pane h-full">
         <div class="container mx-auto h-full">
+            <form class="flex" @submit.prevent>
+                <ControlsInput
+                    v-model="search"
+                    name="Search"
+                    placeholder="Search"
+                    class="rounded-l-lg"
+                    clearable
+                    @keydown.enter="doSearch"
+                />
+                <ControlsSelect v-model="status" @change="onStatusChange">
+                    <option value="">All</option>
+                    <option
+                        v-for="item in supportedStatus"
+                        :key="item"
+                        :value="item"
+                        :selected="item === status"
+                    >
+                        {{ item[0].toUpperCase() + item.slice(1) }}
+                    </option>
+                </ControlsSelect>
+                <button
+                    class="button-primary px-4 y-2 rounded-r-lg"
+                    @click="doSearch"
+                >
+                    Search
+                </button>
+                <div class="flex-grow"></div>
+            </form>
             <LayoutGrid
+                v-model:current-page="currentPage"
                 :items="data?.adminOrders?.data"
                 :row-class="rowClass"
-                :current-page="currentPage"
                 :total-pages="data?.adminOrders?.paginatorInfo?.lastPage"
                 :fetching="fetching"
                 :skeleton="{ cols: 7, rows: 5, rowClass: 'h-24 pb-2' }"

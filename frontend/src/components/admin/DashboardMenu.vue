@@ -102,6 +102,7 @@
             v-if="!pendingOrderError && !pendingOrderFetching"
             to="/dashboard/orders"
             class="relative block"
+            active-class="font-bold"
         >
             <SvgIcon
                 class="inline-block mr-2"
