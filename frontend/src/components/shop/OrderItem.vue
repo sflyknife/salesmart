@@ -47,7 +47,12 @@
                 <LabelsMoney :value="item.price" />
             </div>
         </div>
-        <div>x {{ item.quantity }}</div>
+        <div class="text-right">
+            <p>x {{ item.quantity }}</p>
+            <p v-if="item.refunded">
+                <span class="label-error">- {{ item.refunded }}</span>
+            </p>
+        </div>
         <div class="text-right">
             <LabelsMoney
                 :value="unitPrice * item.quantity"

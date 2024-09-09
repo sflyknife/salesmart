@@ -22,6 +22,13 @@
     @apply bg-secondary-200 text-secondary-800 dark:bg-secondary-600 dark:text-secondary-200;
 }
 
+.pane-error {
+    @apply bg-red-100 text-red-800 dark:bg-red-800 dark:text-red-100;
+}
+.pane-warning {
+    @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-800 dark:text-yellow-100;
+}
+
 /* Buttons */
 .button-primary {
     @apply bg-primary-500 text-white dark:bg-primary-400;

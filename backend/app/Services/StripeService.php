@@ -56,4 +56,12 @@ class StripeService
     {
         return PaymentIntent::retrieve($id);
     }
+
+    public function refundCharge(string $id, int $amount): StripeObject
+    {
+        return Refund::create([
+            'charge' => $id,
+            'amount' => $amount,
+        ]);
+    }
 }

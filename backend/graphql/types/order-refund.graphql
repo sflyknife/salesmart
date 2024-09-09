@@ -4,6 +4,8 @@ type OrderRefund {
   amount: Int!
   reason: String!
   status: String!
+  notes: String
 
   createdAt: Timestamp! @rename(attribute: "created_at")
+  items: [OrderRefundItem!]! @hasMany(type: "PAGINATOR")
 }

@@ -4,6 +4,7 @@ type OrderItem {
   price: Int!
   salePrice: Int @rename(attribute: "sale_price")
   quantity: Int!
+  refunded: Int!
 
   snapshot: OrderItemSnapshot! @jsonDecode
 }

@@ -3,11 +3,15 @@
     import type { OrderStatusType } from '~/types/order'
     import { useAdminOrdersQuery } from '~~/graphql/queries/admin/orders.hook'
     const currentPage = useRoutePaginator()
+    const urlSearch = useRouteSearchParams<{
+        search?: string
+        status?: string
+    }>()
     const search = ref('')
     const status = ref('pending')
     const inputRef = ref({
-        search: '',
-        status: 'pending',
+        search: urlSearch.value.search || '',
+        status: urlSearch.value.status || 'pending',
     })
 
     const rows = 12
@@ -31,6 +35,10 @@
     const doSearch = () => {
         currentPage.value = 1
         inputRef.value = {
+            search: search.value,
+            status: status.value,
+        }
+        urlSearch.value = {
             search: search.value,
             status: status.value,
         }

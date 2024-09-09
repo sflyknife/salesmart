@@ -29,6 +29,7 @@ query Order($orderNumber: String!) {
                 quantity
                 price
                 salePrice
+                refunded
                 snapshot {
                     ...OrderItemSnapshotFragment
                 }
@@ -39,6 +40,8 @@ query Order($orderNumber: String!) {
                 id
                 amount
                 reason
+                status
+                notes
                 createdAt
             }
         }

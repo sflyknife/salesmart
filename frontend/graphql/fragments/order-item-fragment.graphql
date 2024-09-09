@@ -3,6 +3,7 @@ fragment OrderItemFragment on OrderItem {
     quantity
     price
     salePrice
+    refunded
     snapshot {
         ...OrderItemSnapshotFragment
     }

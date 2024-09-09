@@ -45,7 +45,7 @@
                 v-if="editable"
                 v-model="quantity"
                 type="number"
-                :max="item.quantity"
+                :max="item.quantity - item.refunded"
                 class="w-16 rounded text-right"
                 min="0"
             />

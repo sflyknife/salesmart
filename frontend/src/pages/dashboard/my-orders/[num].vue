@@ -114,7 +114,7 @@
                     </div>
                     <ShopOrderRefunds
                         v-if="data.order.refunds.data.length"
-                        class="p-4 pane-primary rounded mt-4"
+                        class="p-4 pane-secondary rounded-lg mt-4"
                         :refunds="data.order.refunds.data"
                     />
                     <div>
@@ -130,7 +130,9 @@
                         <ShopOrderItem
                             v-for="item in data.order.items.data"
                             :key="item.id"
-                            :selectable="refundable"
+                            :selectable="
+                                refundable && item.quantity - item.refunded > 0
+                            "
                             class="pane-secondary rounded-lg mb-4"
                             :item="item"
                             :selected="Boolean(selectedItems[item.id])"
@@ -159,28 +161,7 @@
                         {{ data.order.snapshot?.shippingMethod.title }}
                         {{ data.order.snapshot?.shippingMethod.description }}
                     </div>
-                    <dl
-                        class="mt-4 grid w-fit ml-auto grid-cols-[1fr,auto] gap-x-4 items-center text-right"
-                    >
-                        <dt>Total:</dt>
-                        <dd>
-                            <LabelsMoney :value="data.order.itemTotal" />
-                        </dd>
-                        <dt>Shipping:</dt>
-                        <dd>
-                            <LabelsMoney :value="data.order.shippingTotal" />
-                        </dd>
-                        <dt>GST:</dt>
-                        <dd>
-                            <LabelsMoney :value="data.order.taxTotal" />
-                        </dd>
-                        <dt class="font-semibold text-xl label-primary">
-                            Grand Total:
-                        </dt>
-                        <dd class="font-semibold text-xl label-primary">
-                            <LabelsMoney :value="data.order.grandTotal" />
-                        </dd>
-                    </dl>
+                    <ShopOrderSummary :order="data.order" />
                 </div>
                 <DialogsOrderRefundRequest
                     v-model="refundModalOpen"
