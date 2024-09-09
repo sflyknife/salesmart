@@ -3,6 +3,7 @@
 
     const props = defineProps<{
         orderNumber: string
+        isAdmin?: boolean
     }>()
     const messageStore = useMessageStore()
     const { executeMutation, fetching } = useOrderCancelMutation()
@@ -19,7 +20,9 @@
         })
         messageStore.fireGraphQLResult(
             results,
-            'Order cancelled, you will receive a refund in 3-5 business days.',
+            `Order cancelled, ${
+                props.isAdmin ? 'the customer' : 'you'
+            } will receive a refund in 3-5 business days.`,
         )
         if (results.data?.orderCancel) {
             open.value = false
@@ -35,7 +38,8 @@
         >
             <p class="mb-4">
                 Are you sure you want to cancel this order? The payment will be
-                refunded to your original payment method.
+                refunded to {{ isAdmin ? "the customer's" : 'your' }}
+                original payment method.
             </p>
             <ControlsTextarea
                 v-model="reason"
@@ -55,7 +59,7 @@
                 type="submit"
                 form="order-cancel-form"
             >
-                Yes Cancel Order
+                Yes Cancel this Order
             </ButtonsBase>
         </template>
     </OverlaysDialog>

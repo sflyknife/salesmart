@@ -13,25 +13,6 @@
     })
     const selectedItems = ref<Record<number, boolean>>({})
     const refundModalOpen = ref(false)
-
-    const processDue = computed(() => {
-        const order = data.value?.order
-        if (!order || order.status !== 'pending') return false
-        const threshold = 48 // hours
-        const deadline = dayjs(order.createdAt).add(threshold, 'hour')
-        return (
-            dayjs().isAfter(deadline) &&
-            !(
-                [0, 6].includes(dayjs(deadline).day()) &&
-                [0, 6].includes(dayjs().day()) &&
-                dayjs().diff(order.createdAt, 'days') > 5
-            )
-        )
-    })
-
-    const refundable = computed(() => {
-        return data.value?.order?.status === 'delivered'
-    })
 </script>
 <template>
     <div class="pane h-full">
@@ -44,11 +25,15 @@
                             >({{ data.order.status }})
                         </span>
                     </AdminDashboardTitle>
-                    <p v-if="data.order.status === 'dispatched'" class="mt-2">
-                        Order dispatched, your package is with NZPost, your
-                        trakcing number is
-                        <a href="#" class="link-primary">#CT123321NZ</a>
-                    </p>
+                    <ShopOrderTracking
+                        v-for="(dispatch, index) in data.order.dispatches.data"
+                        :key="dispatch.id"
+                        is-admin
+                        :solo="data.order.dispatches.data.length === 1"
+                        :index="index"
+                        :dispatch="dispatch"
+                        class="mb-2"
+                    />
                     <div
                         class="grid grid-cols-2 pane-secondary p-4 rounded-lg mt-4"
                     >
@@ -75,20 +60,39 @@
                                             "
                                         />
                                     </p>
-                                    <p
-                                        v-if="data.order.status === 'pending'"
-                                        class="text-xs"
-                                    >
-                                        You can cancel this order if it has not
-                                        been processed with 2 business days.
-                                    </p>
                                 </div>
-                                <span>
+                                <div class="flex">
+                                    <ButtonsOrderConfirm
+                                        v-if="data.order.status === 'pending'"
+                                        :rounded="false"
+                                        :order-number="orderNumber"
+                                        class="rounded-l mr-[1px]"
+                                    />
                                     <ButtonsOrderCancel
-                                        v-if="processDue"
+                                        v-if="
+                                            ![
+                                                'dispatched',
+                                                'delivered',
+                                                'cancelled',
+                                            ].includes(data.order.status)
+                                        "
+                                        :rounded="
+                                            data.order.status !== 'pending'
+                                        "
+                                        :class="{
+                                            'rounded-r':
+                                                data.order.status === 'pending',
+                                        }"
+                                        :order-number="orderNumber"
+                                        is-admin
+                                    />
+                                    <ButtonsOrderDelivered
+                                        v-if="
+                                            data.order.status === 'dispatched'
+                                        "
                                         :order-number="orderNumber"
                                     />
-                                </span>
+                                </div>
                             </div>
                         </div>
                         <div>
@@ -118,34 +122,20 @@
                             Order Items
                         </h3>
                         <FormsOrderDispatch
+                            v-if="data.order.status === 'processing'"
+                            :order-number="data.order.orderNumber"
                             class="mb-4 pane-primary p-2 rounded"
                         />
 
                         <ShopOrderItem
                             v-for="item in data.order.items.data"
                             :key="item.id"
-                            :selectable="refundable"
                             class="pane-secondary rounded-lg mb-4"
                             :item="item"
                             :selected="Boolean(selectedItems[item.id])"
                             @update:selected="selectedItems[item.id] = $event"
                         />
                     </div>
-                    <p class="text-right my-4">
-                        To request a refund, please select the items you wish to
-                        return and click the 'Request Refund' button.
-                        <ButtonsBase
-                            v-if="refundable"
-                            variant="primary"
-                            class="ml-2"
-                            :disabled="
-                                Object.values(selectedItems).length === 0
-                            "
-                            @click="refundModalOpen = true"
-                        >
-                            Request Refund
-                        </ButtonsBase>
-                    </p>
                     <div class="mt-2 text-end">
                         <span class="label-primary font-medium"
                             >Shipping method:</span
@@ -182,7 +172,6 @@
                     :items="
                         data.order.items.data.filter((i) => selectedItems[i.id])
                     "
-                />
                 />
             </template>
             <template v-else>

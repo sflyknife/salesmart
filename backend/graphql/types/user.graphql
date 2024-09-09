@@ -9,4 +9,6 @@ type User {
   disabled: Boolean!
   createdAt: Timestamp! @rename(attribute: "created_at")
   pendingOrderCount: Int! @count(relation: "orders", scopes: ["pending"])
+  unreadNotificationCount: Int!
+    @count(relation: "notifications", scopes: ["unread"])
 }

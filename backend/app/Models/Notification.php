@@ -40,4 +40,9 @@ class Notification extends Model
         'sender_id',
         'read_at',
     ];
+
+    public static function scopeUnread($query)
+    {
+        return $query->whereNull('read_at');
+    }
 }

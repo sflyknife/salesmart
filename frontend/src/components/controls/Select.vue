@@ -5,9 +5,11 @@
         error?: string | boolean
         borderless?: boolean
     }>()
+    const value = defineModel<string | null>()
 </script>
 <template>
     <select
+        v-model="value"
         :class="{
             border: !borderless,
             'p-1': size === 'sm',

@@ -50,9 +50,15 @@
                         class="w-fit"
                     />
                     <p v-if="data.order.status === 'dispatched'" class="mt-2">
-                        Order dispatched, your package is with NZPost, your
-                        trakcing number is
-                        <a href="#" class="link-primary">#CT123321NZ</a>
+                        <ShopOrderTracking
+                            v-for="(dispatch, index) in data.order.dispatches
+                                .data"
+                            :key="dispatch.id"
+                            :solo="data.order.dispatches.data.length === 1"
+                            :index="index"
+                            :dispatch="dispatch"
+                            class="mb-2"
+                        />
                     </p>
                     <div
                         class="grid grid-cols-2 pane-secondary p-4 rounded-lg mt-4"
@@ -106,6 +112,11 @@
                             />
                         </div>
                     </div>
+                    <ShopOrderRefunds
+                        v-if="data.order.refunds.data.length"
+                        class="p-4 pane-primary rounded mt-4"
+                        :refunds="data.order.refunds.data"
+                    />
                     <div>
                         <h3 class="label-primary font-medium text-xl my-4">
                             Order Items

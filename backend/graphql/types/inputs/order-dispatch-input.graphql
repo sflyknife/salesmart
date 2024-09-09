@@ -1,0 +1,5 @@
+input OrderDispatchInput {
+  courier: String!
+  trackingNumber: String!
+  trackingUrl: String
+}
