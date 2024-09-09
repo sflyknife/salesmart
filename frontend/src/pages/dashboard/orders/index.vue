@@ -49,7 +49,7 @@
 <template>
     <div class="pane h-full">
         <div class="container mx-auto h-full">
-            <form class="flex" @submit.prevent>
+            <form class="flex mb-4" @submit.prevent>
                 <ControlsInput
                     v-model="search"
                     name="Search"

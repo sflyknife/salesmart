@@ -16,7 +16,7 @@ export interface OrderReturnItem {
             title: string
             primaryImage?: {
                 path: string
-            }
+            } | null
         }
     }
 }

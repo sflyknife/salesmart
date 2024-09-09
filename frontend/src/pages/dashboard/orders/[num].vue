@@ -44,11 +44,6 @@
                             >({{ data.order.status }})
                         </span>
                     </AdminDashboardTitle>
-
-                    <ShopOrderTimeline
-                        :status="data.order.status as OrderStatusType"
-                        class="w-fit"
-                    />
                     <p v-if="data.order.status === 'dispatched'" class="mt-2">
                         Order dispatched, your package is with NZPost, your
                         trakcing number is
@@ -72,6 +67,13 @@
                                                 .format('LT')
                                                 .toLocaleLowerCase()
                                         }}
+                                        <LabelsOrderStatus
+                                            class="font-medium"
+                                            :status="
+                                                data.order
+                                                    .status as OrderStatusType
+                                            "
+                                        />
                                     </p>
                                     <p
                                         v-if="data.order.status === 'pending'"
@@ -106,15 +108,18 @@
                             />
                         </div>
                     </div>
+                    <ShopOrderRefunds
+                        v-if="data.order.refunds.data.length"
+                        class="p-4 pane-primary rounded mt-4"
+                        :refunds="data.order.refunds.data"
+                    />
                     <div>
                         <h3 class="label-primary font-medium text-xl my-4">
                             Order Items
                         </h3>
-                        <p v-if="refundable" class="mb-4">
-                            At Sale Smart, we strive to ensure you are satisfied
-                            with your purchase. If you're not completely happy
-                            with any items, you can easily request a refund.
-                        </p>
+                        <FormsOrderDispatch
+                            class="mb-4 pane-primary p-2 rounded"
+                        />
 
                         <ShopOrderItem
                             v-for="item in data.order.items.data"

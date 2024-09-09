@@ -34,5 +34,13 @@ query Order($orderNumber: String!) {
                 }
             }
         }
+        refunds(first: 12, page: 1) {
+            data {
+                id
+                amount
+                reason
+                createdAt
+            }
+        }
     }
 }

@@ -10,7 +10,7 @@
     import SvgIcon from '../SvgIcon.vue'
     const themeStore = useThemeStore()
     const userStore = useUserStore()
-    const onSearchSubmit = (event: SubmitEvent) => {
+    const onSearchSubmit = (event: Event) => {
         const search = (event.target as HTMLFormElement).search.value
         navigateTo(`/products?search=${search}`)
     }

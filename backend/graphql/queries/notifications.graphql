@@ -1,0 +1,5 @@
+extend type Query {
+  notifications: [Notification!]!
+    @paginate(model: "App\\Models\\Notification")
+    @hasPermissions(keys: ["notification:viewAny"])
+}

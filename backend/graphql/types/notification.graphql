@@ -1,0 +1,11 @@
+## Auto generated at 2024-09-09 03:48:07
+type Notification {
+  id: Int!
+  title: String!
+  content: String!
+  sender: User!
+  receiver: User!
+
+  readAt: Timestamp @rename(attribute: "read_at")
+  createdAt: Timestamp! @rename(attribute: "created_at")
+}

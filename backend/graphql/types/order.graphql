@@ -16,6 +16,7 @@ type Order {
   shippingAddress: Address!
   billingAddress: Address!
   snapshot: OrderSnapshot! @jsonDecode
+  refunds: [OrderRefund!]! @hasMany(type: "PAGINATOR")
 }
 
 type OrderSnapshot {
