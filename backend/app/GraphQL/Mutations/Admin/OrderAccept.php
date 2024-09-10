@@ -7,6 +7,8 @@ namespace App\GraphQL\Mutations\Admin;
 use App\Exceptions\OperationNotAllowedException;
 use App\Models\AuditTrail;
 use App\Models\Order;
+use App\Services\NotificationService;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -20,6 +22,13 @@ final readonly class OrderAccept
         if ($order->status !== 'pending') {
             throw new OperationNotAllowedException('Only pending orders can be accepted');
         }
+
+        /** @var NotificationService $notificationService */
+        $notificationService = App::make(NotificationService::class, [
+            'receiver'  => $order->user,
+            'sender'    => null,
+            'withEmail' => true,
+        ]);
 
         DB::beginTransaction();
         $order->status = 'processing';
@@ -35,6 +44,7 @@ final readonly class OrderAccept
         ]);
 
         $order->save();
+        $notificationService->notifyOrderConfirmed($order);
         DB::commit();
         return $order;
     }

@@ -8,6 +8,7 @@ use App\Models\Order;
 use App\Models\OrderRefund;
 use App\Models\OrderRefundItem;
 use App\Models\Transaction;
+use App\Services\NotificationService;
 use App\Services\StripeService;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
@@ -29,6 +30,14 @@ final readonly class OrderRefundProcess
         $approved = $input['approved'];
 
         DB::beginTransaction();
+
+        /** @var NotificationService $notificationService */
+        $notificationService = App::make(NotificationService::class, [
+            'receiver'  => $order->user,
+            'sender'    => null,
+            'withEmail' => true,
+        ]);
+
         if (!$approved) {
             $orderRefund->status = 'declined';
             $orderRefund->notes = $input['notes'];
@@ -39,6 +48,7 @@ final readonly class OrderRefundProcess
                 $orderItem->refunded -= $item->quantity;
                 $orderItem->save();
             });
+            $notificationService->notifyOrderRefundDeclined($order, $orderRefund);
             DB::commit();
             return $order;
         }
@@ -76,6 +86,8 @@ final readonly class OrderRefundProcess
         $refundTransaction->data = json_encode($results);
         $refundTransaction->payment_id = $results->id;
         $refundTransaction->save();
+
+        $notificationService->notifyOrderRefundApproved($order, $orderRefund);
 
         DB::commit();
         return $order;

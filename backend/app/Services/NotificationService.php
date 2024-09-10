@@ -55,9 +55,10 @@ class NotificationService
     public function notifyOrderDispatched(Order $order, Dispatch $dispatch)
     {
         $orderLink = $this->getOrderLink($order);
+        $dispatchedAt = $dispatch->created_at->format('d/m/Y');
         $message = <<<EOT
             Your order $orderLink has been dispatched.<br />
-            Dispatched on: {$dispatch->dispatched_at}<br />
+            Dispatched on: {$dispatchedAt}<br />
             Tracking number: <a href="{$dispatch->tracking_link}">{$dispatch->tracking_number}</a>
         EOT;
 
@@ -105,7 +106,7 @@ class NotificationService
     public function notifyOrderDelivered(Order $order, Dispatch $dispatch)
     {
         $orderLink = $this->getOrderLink($order);
-        $formatedDate = $dispatch->delivered_at->format('dd/MM/yyyy hh:mm:ss');
+        $formatedDate = $dispatch->delivered_at->format('d/m/Y h:i A');
         $message = <<<EOT
             Your order $orderLink has was delivered on {$formatedDate}. Thank you for shopping with us.
         EOT;
@@ -148,7 +149,7 @@ class NotificationService
         return $notificaiton;
     }
 
-    public function notifyOrderRefundRejected(Order $order, OrderRefund $refund)
+    public function notifyOrderRefundDeclined(Order $order, OrderRefund $refund)
     {
         $orderLink = $this->getOrderLink($order);
         $message = <<<EOT
@@ -173,6 +174,12 @@ class NotificationService
         return $notificaiton;
     }
 
+    public function notifyOrderPlaced(Order $order)
+    {
+        if ($this->shouldSendEmail()) {
+            Mail::to($this->receiver->email)->send(new OrderPlaced($order));
+        }
+    }
 
     private function shouldSendEmail(): bool
     {

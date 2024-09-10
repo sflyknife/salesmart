@@ -1,0 +1,5 @@
+input ReportInput {
+  start: Timestamp!
+  end: Timestamp!
+  flag: String
+}

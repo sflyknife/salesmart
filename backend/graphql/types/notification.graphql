@@ -5,6 +5,7 @@ type Notification {
   content: String!
   sender: User!
   receiver: User!
+  type: String!
 
   readAt: Timestamp @rename(attribute: "read_at")
   createdAt: Timestamp! @rename(attribute: "created_at")

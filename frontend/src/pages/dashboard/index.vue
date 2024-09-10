@@ -14,5 +14,6 @@
             {{ greetings }} {{ userStore.user!.firstName }}
         </div>
         <p>Welcome to the dashboard. You can perform various actions here.</p>
+        <LazyCustomerNotifications />
     </div>
 </template>

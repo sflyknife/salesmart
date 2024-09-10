@@ -90,6 +90,25 @@ export const useShoppingCartStore = defineStore('shopping-cart-store', () => {
         )
     })
 
+    watch(
+        () => userStore.user,
+        () => {
+            if (!userStore.user) {
+                contact.value = {
+                    name: '',
+                    email: '',
+                    phone: '',
+                }
+                return
+            }
+            contact.value = {
+                name: `${userStore.user.firstName} ${userStore.user.lastName}`,
+                email: userStore.user.email,
+                phone: userStore.user.profile?.phone || '',
+            }
+        },
+    )
+
     return {
         items,
         addItem,

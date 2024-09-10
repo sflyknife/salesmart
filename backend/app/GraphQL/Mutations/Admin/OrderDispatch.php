@@ -8,6 +8,8 @@ use App\Exceptions\InvalidInputException;
 use App\Models\AuditTrail;
 use App\Models\Dispatch;
 use App\Models\Order;
+use App\Services\NotificationService;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -43,8 +45,16 @@ final readonly class OrderDispatch
                         'trackingUrl' => 'Tracking URL is required for this courier',
                     ]);
                 }
+                $courier = 'Courier';
                 break;
         }
+
+        /** @var NotificationService $notificationService */
+        $notificationService = App::make(NotificationService::class, [
+            'receiver'  => $order->user,
+            'sender'    => null,
+            'withEmail' => true,
+        ]);
 
         DB::beginTransaction();
 
@@ -69,6 +79,8 @@ final readonly class OrderDispatch
             'new_values'     => json_encode($dispatch->getAttributes()),
             'ip_address'     => request()->ip(),
         ]);
+
+        $notificationService->notifyOrderDispatched($order, $dispatch);
 
         DB::commit();
 

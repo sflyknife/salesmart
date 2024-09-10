@@ -90,10 +90,16 @@
                         >
                     </template>
                     <template v-else>
-                        <ButtonsShoppingCart />
-                        <NuxtLink to="/dashboard" class="link-primary">
-                            <SvgIcon class="inline-block" :icon="mdiAccount" />
-                        </NuxtLink>
+                        <div class="flex gap-2">
+                            <ButtonsShoppingCart />
+                            <ButtonsNotifications />
+                            <NuxtLink to="/dashboard" class="link-primary">
+                                <SvgIcon
+                                    class="inline-block"
+                                    :icon="mdiAccount"
+                                />
+                            </NuxtLink>
+                        </div>
                     </template>
                 </div>
             </div>

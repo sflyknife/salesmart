@@ -10,6 +10,7 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\ShippingMethod;
 use App\Models\Transaction;
+use App\Services\NotificationService;
 use App\Services\StripeService;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
@@ -54,6 +55,13 @@ final readonly class Checkout
 
 
         // $paymentId = ... from Stripe using $itemTotal and $customerId
+
+        /** @var NotificationService $notificationService */
+        $notificationService = App::make(NotificationService::class, [
+            'receiver'  => $customer,
+            'sender'    => null,
+            'withEmail' => true,
+        ]);
 
         $charge = null;
         DB::beginTransaction();
@@ -158,6 +166,8 @@ final readonly class Checkout
             ]);
             $order->transactions()->attach($transaction);
             $order->save();
+
+            $notificationService->notifyOrderPlaced($order);
 
             DB::commit();
             return $order;

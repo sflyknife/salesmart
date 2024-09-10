@@ -35,6 +35,10 @@ class Dispatch extends Model
 {
     use HasFactory;
 
+    protected $casts = [
+        'delivered_at' => 'datetime',
+    ];
+
     protected $fillable = [
         'order_id',
         'courier',

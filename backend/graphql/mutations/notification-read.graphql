@@ -1,0 +1,5 @@
+extend type Mutation {
+  notificationRead(id: Int! @eq): Notification!
+    @canQuery(ability: "update")
+    @field(resolver: "App\\GraphQL\\Mutations\\NotificationRead")
+}
