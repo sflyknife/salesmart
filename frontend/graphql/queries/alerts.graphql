@@ -1,0 +1,7 @@
+query Alerts {
+    me {
+        id
+        unreadNotificationCount
+        pendingOrderCount
+    }
+}

@@ -33,7 +33,7 @@
             <ShopOrderReturnItem
                 v-for="item in items"
                 :key="item.id"
-                class="pane-secondary rounded"
+                class="pane-secondary rounded not-last:mb-2"
                 :item="item"
                 :quantity="quantities[item.id] ?? 1"
                 editable

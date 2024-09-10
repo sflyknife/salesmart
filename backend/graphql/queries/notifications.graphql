@@ -1,7 +1,7 @@
 extend type Query {
-  notifications: [Notification!]!
+  notifications(input: NotificationsInput): [Notification!]!
     @guard
-    @whereAuth(relation: "user")
-    @paginate
+    @whereAuth(relation: "receiver")
+    @paginate(builder: "App\\GraphQL\\Queries\\Notifications")
     @orderBy(column: "created_at", direction: DESC)
 }

@@ -1,0 +1,5 @@
+input OrderRefundProcessInput {
+  refundId: Int!
+  approved: Boolean!
+  notes: String!
+}

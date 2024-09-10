@@ -112,10 +112,12 @@
                             />
                         </div>
                     </div>
-                    <ShopOrderRefunds
+                    <ShopOrderRefundRequests
                         v-if="data.order.refunds.data.length"
                         class="p-4 pane-primary rounded-lg mt-4"
                         :refunds="data.order.refunds.data"
+                        :order-number="data.order.orderNumber"
+                        :order-items="data.order.items.data"
                     />
                     <div>
                         <h3 class="label-primary font-medium text-xl my-4">

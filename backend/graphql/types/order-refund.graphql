@@ -8,4 +8,5 @@ type OrderRefund {
 
   createdAt: Timestamp! @rename(attribute: "created_at")
   items: [OrderRefundItem!]! @hasMany(type: "PAGINATOR")
+  images: [Image!]! @hasMany(type: "PAGINATOR")
 }

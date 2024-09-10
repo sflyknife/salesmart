@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $status
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property string|null $notes
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\OrderRefundItem> $items
  * @property-read int|null $items_count
  * @property-read \App\Models\Order $order
@@ -56,5 +57,10 @@ class OrderRefund extends Model
     public function items()
     {
         return $this->hasMany(OrderRefundItem::class);
+    }
+
+    public function images()
+    {
+        return $this->morphMany(Image::class, 'targetable');
     }
 }

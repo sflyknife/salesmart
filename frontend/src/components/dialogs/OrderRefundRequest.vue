@@ -44,6 +44,12 @@
             open.value = false
         }
     }
+    const onFileChange = (e: Event) => {
+        const target = e.target as HTMLInputElement
+        if (target.files) {
+            attachment.value = target.files[0]
+        }
+    }
 </script>
 <template>
     <OverlaysDialog v-model="open" title="Refund Request">
@@ -60,8 +66,9 @@
             ></ControlsTextarea>
             <div class="label-primary">Attachments</div>
             <ControlsFile
+                file-type="image"
                 class="w-full rounded"
-                @change="attachment = $event"
+                @change="onFileChange"
             />
         </div>
         <FormsRefundItems

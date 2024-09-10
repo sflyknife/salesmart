@@ -6,6 +6,8 @@ namespace App\GraphQL\Mutations\Admin;
 
 use App\Models\AuditTrail;
 use App\Models\Order;
+use App\Services\NotificationService;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -16,6 +18,13 @@ final readonly class OrderDeliver
     {
         /** @var Order $order */
         $order = Order::whereOrderNumber($args['order_number'])->firstOrFail();
+
+        /** @var NotificationService $notificationService */
+        $notificationService = App::make(NotificationService::class, [
+            'receiver'  => $order->user,
+            'sender'    => null,
+            'withEmail' => true,
+        ]);
 
         DB::beginTransaction();
         $order->status = 'delivered';
@@ -31,7 +40,9 @@ final readonly class OrderDeliver
         ]);
 
         $order->save();
-        $order->dispatches()->update(['status' => 'delivered']);
+        $order->dispatches()->update(['status' => 'delivered', 'delivered_at' => now()]);
+
+        $notificationService->notifyOrderDelivered($order, $order->dispatches->first());
         DB::commit();
         return $order;
     }

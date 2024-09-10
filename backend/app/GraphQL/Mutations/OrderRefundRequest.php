@@ -83,7 +83,7 @@ final readonly class OrderRefundRequest
             $image = null;
 
             Mail::to($order->user->email)
-                ->send(new OrderRefundRequested($order));
+                ->send(new OrderRefundRequested($order, $orderRefund));
 
         } catch (\Exception $e) {
             if ($image) {

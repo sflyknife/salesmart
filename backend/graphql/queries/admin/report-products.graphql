@@ -1,0 +1,10 @@
+type ProductReportEntry {
+  product: Product!
+  value: Int!
+}
+
+extend type Query {
+  adminReportProducts(input: ReportInput!): [ProductReportEntry!]!
+    @adminOnly
+    @field(resolver: "App\\GraphQL\\Queries\\Admin\\ReportProducts")
+}

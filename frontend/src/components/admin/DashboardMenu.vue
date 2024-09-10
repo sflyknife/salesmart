@@ -23,6 +23,7 @@
         fetching: pendingOrderFetching,
     } = useAdminOrdersPendingCountQuery({
         variables: {},
+        requestPolicy: 'cache-and-network',
     })
     const logout = () => {
         userStore.logout()
@@ -114,6 +115,17 @@
             >
                 {{ pendingOrderData.adminOrdersPendingCount }}
             </div>
+        </NuxtLink>
+        <NuxtLink
+            to="/dashboard/reports"
+            class="block"
+            active-class="font-bold"
+        >
+            <SvgIcon
+                class="inline-block mr-2"
+                :icon="mdiFileTableBoxMultiple"
+            />
+            Reports
         </NuxtLink>
         <div
             class="border-b m-2 border-b-primary-200 dark:border-b-primary-600"

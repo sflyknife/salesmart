@@ -1,0 +1,17 @@
+query Notifications($first: Int!, $page: Int!, $input: NotificationsInput) {
+    notifications(first: $first, page: $page, input: $input) {
+        data {
+            id
+            type
+            title
+            content
+            readAt
+            createdAt
+        }
+        paginatorInfo {
+            total
+            currentPage
+            lastPage
+        }
+    }
+}

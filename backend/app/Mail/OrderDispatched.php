@@ -2,6 +2,8 @@
 
 namespace App\Mail;
 
+use App\Models\Dispatch;
+use App\Models\Order;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -17,8 +19,10 @@ class OrderDispatched extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct()
-    {
+    public function __construct(
+        private Order $order,
+        private Dispatch $dispatch,
+    ) {
         //
     }
 
@@ -38,7 +42,13 @@ class OrderDispatched extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'view.order-dispatched',
+            view: 'order-dispatched',
+            with: [
+                'order'     => $this->order,
+                'dispatch'  => $this->dispatch,
+                'recipient' => $this->order->user->first_name,
+                'title'     => 'Order Dispatched',
+            ],
         );
     }
 
