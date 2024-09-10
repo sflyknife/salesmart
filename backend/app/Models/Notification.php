@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $receiver_id
  * @property int|null $sender_id
  * @property string|null $read_at
+ * @property string $type
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @method static \Illuminate\Database\Eloquent\Builder|Notification newModelQuery()
@@ -39,10 +40,26 @@ class Notification extends Model
         'receiver_id',
         'sender_id',
         'read_at',
+        'type',
     ];
 
     public static function scopeUnread($query)
     {
         return $query->whereNull('read_at');
+    }
+
+    public function sender()
+    {
+        return $this->belongsTo(User::class, 'sender_id');
+    }
+
+    public function receiver()
+    {
+        return $this->belongsTo(User::class, 'receiver_id');
+    }
+
+    public function notifiable()
+    {
+        return $this->morphTo();
     }
 }

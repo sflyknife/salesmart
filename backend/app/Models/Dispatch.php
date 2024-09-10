@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $tracking_number
  * @property string|null $tracking_url
  * @property string $status
- * @property string|null $delivered_at
+ * @property \Illuminate\Support\Carbon|null $delivered_at
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @method static \Illuminate\Database\Eloquent\Builder|Dispatch newModelQuery()

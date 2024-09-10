@@ -31,7 +31,7 @@ final readonly class OrderDeliver
         ]);
 
         $order->save();
-        $order->dispatches()->update(['status' => 'delivered']);
+        $order->dispatches()->update(['status' => 'delivered', 'delivered_at' => now()]);
         DB::commit();
         return $order;
     }
