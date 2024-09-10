@@ -13,6 +13,7 @@ final readonly class Orders
     {
         $input = $args['input'] ?? [];
         $search = $input['search'] ?? null;
+        $status = $input['status'] ?? null;
 
         $query = Order::query();
 
@@ -36,6 +37,9 @@ final readonly class Orders
                         }
                     });
             });
+        }
+        if ($status) {
+            $query->where('status', $status);
         }
 
         return $query;

@@ -1,0 +1,11 @@
+## Auto generated at 2024-09-09 08:40:02
+type OrderRefund {
+  id: Int!
+  amount: Int!
+  reason: String!
+  status: String!
+  notes: String
+
+  createdAt: Timestamp! @rename(attribute: "created_at")
+  items: [OrderRefundItem!]! @hasMany(type: "PAGINATOR")
+}

@@ -1,0 +1,45 @@
+query AdminOrders($input: OrderSearchInput, $first: Int!, $page: Int!) {
+    adminOrders(input: $input, first: $first, page: $page) {
+        data {
+            id
+            itemTotal
+            taxTotal
+            discountTotal
+            shippingTotal
+            grandTotal
+            orderNumber
+            status
+            createdAt
+            customer {
+                id
+                firstName
+                lastName
+                email
+                profile {
+                    userId
+                    phone
+                }
+            }
+            items(first: 4, page: 1) {
+                data {
+                    ...OrderItemFragment
+                }
+            }
+            snapshot {
+                id
+                shippingMethod {
+                    id
+                    title
+                    description
+                    price
+                }
+            }
+        }
+        paginatorInfo {
+            total
+            hasMorePages
+            currentPage
+            lastPage
+        }
+    }
+}

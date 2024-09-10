@@ -1,6 +1,14 @@
-mutation OrderCancel($orderNumber: String!) {
-    orderCancel(orderNumber: $orderNumber) {
+mutation OrderCancel($orderNumber: String!, $input: OrderCancelInput!) {
+    orderCancel(orderNumber: $orderNumber, input: $input) {
         id
         status
+        refunds(first: 12, page: 1) {
+            data {
+                id
+                amount
+                reason
+                createdAt
+            }
+        }
     }
 }

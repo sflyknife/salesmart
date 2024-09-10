@@ -1,0 +1,5 @@
+extend type Query {
+  adminOrdersPendingCount: Int!
+    @count(model: "App\\Models\\Order", scopes: ["pending"])
+    @hasPermissions(keys: ["order:viewAny"])
+}

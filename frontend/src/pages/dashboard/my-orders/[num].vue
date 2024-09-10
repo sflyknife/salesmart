@@ -50,9 +50,15 @@
                         class="w-fit"
                     />
                     <p v-if="data.order.status === 'dispatched'" class="mt-2">
-                        Order dispatched, your package is with NZPost, your
-                        trakcing number is
-                        <a href="#" class="link-primary">#CT123321NZ</a>
+                        <ShopOrderTracking
+                            v-for="(dispatch, index) in data.order.dispatches
+                                .data"
+                            :key="dispatch.id"
+                            :solo="data.order.dispatches.data.length === 1"
+                            :index="index"
+                            :dispatch="dispatch"
+                            class="mb-2"
+                        />
                     </p>
                     <div
                         class="grid grid-cols-2 pane-secondary p-4 rounded-lg mt-4"
@@ -106,6 +112,11 @@
                             />
                         </div>
                     </div>
+                    <ShopOrderRefunds
+                        v-if="data.order.refunds.data.length"
+                        class="p-4 pane-secondary rounded-lg mt-4"
+                        :refunds="data.order.refunds.data"
+                    />
                     <div>
                         <h3 class="label-primary font-medium text-xl my-4">
                             Order Items
@@ -119,7 +130,9 @@
                         <ShopOrderItem
                             v-for="item in data.order.items.data"
                             :key="item.id"
-                            :selectable="refundable"
+                            :selectable="
+                                refundable && item.quantity - item.refunded > 0
+                            "
                             class="pane-secondary rounded-lg mb-4"
                             :item="item"
                             :selected="Boolean(selectedItems[item.id])"
@@ -148,28 +161,7 @@
                         {{ data.order.snapshot?.shippingMethod.title }}
                         {{ data.order.snapshot?.shippingMethod.description }}
                     </div>
-                    <dl
-                        class="mt-4 grid w-fit ml-auto grid-cols-[1fr,auto] gap-x-4 items-center text-right"
-                    >
-                        <dt>Total:</dt>
-                        <dd>
-                            <LabelsMoney :value="data.order.itemTotal" />
-                        </dd>
-                        <dt>Shipping:</dt>
-                        <dd>
-                            <LabelsMoney :value="data.order.shippingTotal" />
-                        </dd>
-                        <dt>GST:</dt>
-                        <dd>
-                            <LabelsMoney :value="data.order.taxTotal" />
-                        </dd>
-                        <dt class="font-semibold text-xl label-primary">
-                            Grand Total:
-                        </dt>
-                        <dd class="font-semibold text-xl label-primary">
-                            <LabelsMoney :value="data.order.grandTotal" />
-                        </dd>
-                    </dl>
+                    <ShopOrderSummary :order="data.order" />
                 </div>
                 <DialogsOrderRefundRequest
                     v-model="refundModalOpen"

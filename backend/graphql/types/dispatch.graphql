@@ -1,0 +1,10 @@
+## Auto generated at 2024-09-09 11:10:01
+type Dispatch {
+  id: Int!
+  courier: String!
+  trackingNumber: String! @rename(attribute: "tracking_number")
+  trackingUrl: String @rename(attribute: "tracking_url")
+  status: String!
+
+  createdAt: Timestamp! @rename(attribute: "created_at")
+}

@@ -19,7 +19,7 @@ final readonly class Products
 
         $query = Product::whereNotNull('live_at');
         if ($searchString) {
-            $query = $query->where('name', 'like', "%$searchString%");
+            $query = $query->where('title', 'ilike', "%$searchString%");
         }
         if ($category) {
             $query = $query->whereHas('categories', function ($query) use ($category) {

@@ -1,0 +1,7 @@
+extend type Query {
+  notifications: [Notification!]!
+    @guard
+    @whereAuth(relation: "user")
+    @paginate
+    @orderBy(column: "created_at", direction: DESC)
+}

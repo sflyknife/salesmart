@@ -1,14 +1,26 @@
 <script setup lang="ts">
     import type { OrderReturnItem } from '~/types/order'
 
-    defineProps<{
+    const props = defineProps<{
         orderNumber: string
         items: OrderReturnItem[]
     }>()
     const quantities = ref<Record<number, number>>({})
+
+    props.items.forEach((item) => {
+        quantities.value[item.id] = 1
+    })
+
+    const emit = defineEmits<{
+        submit: [Record<number, number>]
+    }>()
+
+    const onSubmit = () => {
+        emit('submit', quantities.value)
+    }
 </script>
 <template>
-    <form>
+    <form @submit.prevent="onSubmit">
         <div
             class="grid grid-cols-[9rem,1fr,7rem,8rem] gap-4 pr-4 py-1 font-medium"
         >

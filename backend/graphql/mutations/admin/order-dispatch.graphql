@@ -1,0 +1,10 @@
+extend type Mutation {
+  adminOrderDispatch(
+    orderNumber: String!
+      @rename(attribute: "order_number")
+      @eq(key: "order_number")
+    input: OrderDispatchInput!
+  ): Order!
+    @canQuery(ability: "update")
+    @field(resolver: "App\\GraphQL\\Mutations\\Admin\\OrderDispatch")
+}

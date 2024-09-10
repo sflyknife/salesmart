@@ -78,4 +78,13 @@ class OrderPolicy
 
         return $user->role->hasPermissions(['order:update']);
     }
+
+    public function refund(User $user, Order $order): bool
+    {
+        if ($user->role->key === 'customer' && $user->id === $order->user_id) {
+            return true;
+        }
+
+        return $user->role->hasPermissions(['order:update']);
+    }
 }

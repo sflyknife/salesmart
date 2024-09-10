@@ -7,6 +7,8 @@ namespace App\GraphQL\Mutations;
 use App\Exceptions\OperationNotAllowedException;
 use App\Models\AuditTrail;
 use App\Models\Order;
+use App\Models\OrderRefund;
+use App\Models\OrderRefundItem;
 use App\Models\Transaction;
 use App\Services\StripeService;
 use Illuminate\Support\Facades\App;
@@ -22,6 +24,8 @@ final readonly class OrderCancel
         /** @var Order $order */
         $order = Order::whereOrderNumber($args['order_number'])->firstOrFail();
         $user = Auth::user();
+        $input = $args['input'];
+        $reason = $input['reason'];
 
         if ($order->status !== 'pending') {
             throw new OperationNotAllowedException('Only pending orders can be cancelled');
@@ -54,6 +58,22 @@ final readonly class OrderCancel
         $refund->transactable()->associate($order);
         $refund->save();
 
+        $orderRefund = new OrderRefund([
+            'reason'   => $reason,
+            'amount'   => $charge->amount,
+            'status'   => 'pending',
+            'order_id' => $order->id,
+        ]);
+        $orderRefund->save();
+
+        $order->items()->each(function ($item) use ($orderRefund) {
+            OrderRefundItem::create([
+                'quantity'        => $item->quantity,
+                'order_item_id'   => $item->id,
+                'order_refund_id' => $orderRefund->id,
+            ]);
+        });
+
         $auditTrail = new AuditTrail([
             'user_id'    => $user->id,
             'event'      => 'order:cancel',
@@ -76,6 +96,10 @@ final readonly class OrderCancel
             $refund->data = json_encode($results);
             $refund->payment_id = $results->id;
             $refund->save();
+
+            $orderRefund->status = 'approved';
+            $orderRefund->save();
+
             DB::commit();
             return $order;
         } catch (\Exception $e) {

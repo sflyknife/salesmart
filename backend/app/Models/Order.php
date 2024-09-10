@@ -115,6 +115,13 @@ class Order extends Model
         return $this->hasMany(OrderRefund::class);
     }
 
+    public function dispatches()
+    {
+        return $this->hasMany(Dispatch::class);
+    }
+
+    // Scopes
+
 
     public function scopePending($query)
     {

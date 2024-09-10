@@ -1,0 +1,3 @@
+input OrderCancelInput {
+  reason: String!
+}

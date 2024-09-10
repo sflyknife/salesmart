@@ -1,4 +1,5 @@
 /** @type {import('tailwindcss').Config} */
+const plugin = require('tailwindcss/plugin')
 export default {
     content: ['src/**/*.vue', 'src/*.ts', 'src/*.vue', 'src/**/*.ts'],
     theme: {
@@ -74,6 +75,11 @@ export default {
             },
         },
     },
-    plugins: [],
+    plugins: [
+        plugin(function ({ addVariant }) {
+            addVariant('not-last', '&:not(:last-child)')
+            addVariant('not-first', '&:not(:first-child)')
+        }),
+    ],
     darkMode: ['selector'],
 }

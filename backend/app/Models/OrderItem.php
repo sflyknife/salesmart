@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property string $snapshot
+ * @property int $refunded
  * @property-read \App\Models\Order $order
  * @property-read \App\Models\Product $product
  * @method static \Illuminate\Database\Eloquent\Builder|OrderItem newModelQuery()
