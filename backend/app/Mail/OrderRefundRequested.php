@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Order;
+use App\Models\OrderRefund;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -20,6 +21,7 @@ class OrderRefundRequested extends Mailable
      */
     public function __construct(
         private Order $order,
+        private OrderRefund $refund,
     ) {
         //
     }
@@ -41,7 +43,12 @@ class OrderRefundRequested extends Mailable
     {
         return new Content(
             view: 'order-refund-requested',
-            with: ['order' => $this->order],
+            with: [
+                'order'     => $this->order,
+                'refund'    => $this->refund,
+                'recipient' => $this->order->user->first_name,
+                'title'     => 'We have received your refund request',
+            ],
         );
     }
 

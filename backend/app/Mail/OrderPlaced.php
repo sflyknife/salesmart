@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\Order;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -17,10 +18,9 @@ class OrderPlaced extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct()
-    {
-        //
-    }
+    public function __construct(
+        private Order $order,
+    ) {}
 
     /**
      * Get the message envelope.
@@ -28,7 +28,7 @@ class OrderPlaced extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Order Placed',
+            subject: 'Thank you for your order!',
         );
     }
 
@@ -39,6 +39,11 @@ class OrderPlaced extends Mailable
     {
         return new Content(
             view: 'order-placed',
+            with: [
+                'order'     => $this->order,
+                'recipient' => $this->order->user->first_name,
+                'title'     => 'Thank you for your order!',
+            ],
         );
     }
 

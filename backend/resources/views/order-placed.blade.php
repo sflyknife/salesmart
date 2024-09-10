@@ -1,7 +1,12 @@
+@extends('email-layout')
+
+@section('main')
 <div>
-    Dear {{ $order->user->name }}, <br>
     <br>
-    Thank you for your order, we have received your order and will be processing it shortly. <br>
-    Your order number is {{ $order->order_number }}. <br>
+    Thank you for shopping with us, we have received your order and will get it proccessed shortly. <br>
+    <br>
+    Your order number is <a class="link" href="{{ url('/dashboard/my-orders/' . $order->order_number) }}">{{ $order->order_number }}</a>. <br>
     <br>
 </div>
+@include('partials.order-details', ['order' => $order])
+@stop

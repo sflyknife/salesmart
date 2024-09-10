@@ -44,4 +44,8 @@ class Dispatch extends Model
         'delivered_at',
     ];
 
+    public function order()
+    {
+        return $this->belongsTo(Order::class);
+    }
 }

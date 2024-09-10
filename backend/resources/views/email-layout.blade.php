@@ -92,6 +92,11 @@
             @yield('main')
 
         </div>
+        <div style="color: #999; margin-top: 20px; line-height: 1.8;">
+            <br>
+            Kind regards, <br>
+            Sale Smart Team
+        </div>
 
         <div class="footer">
             <p>Thank you for choosing Sale Smart. If you need assistance, feel free to contact us:</p>

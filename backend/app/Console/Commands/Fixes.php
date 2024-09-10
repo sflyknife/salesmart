@@ -2,9 +2,14 @@
 
 namespace App\Console\Commands;
 
+use App\Mail\OrderDispatched;
+use App\Mail\OrderPlaced;
+use App\Models\Dispatch;
+use App\Models\Order;
 use App\Models\OrderItem;
 use Illuminate\Console\Command;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
@@ -29,15 +34,16 @@ class Fixes extends Command
      */
     public function handle()
     {
-        $this->output->title('Fix snapshot');
-        $orderItems = OrderItem::all();
+        $this->output->title('Test order placed email');
+        $order = Order::find(16);
 
-        foreach ($orderItems as $orderItem) {
-            $product = $orderItem->product;
-            $orderItem->snapshot = json_encode([
-                'product' => $product->getSnapshot(),
-            ]);
-            $orderItem->save();
-        }
+        Mail::to($order->user->email)
+            ->send(new OrderPlaced($order));
+
+        $dispatch = Dispatch::find(1);
+        $this->output->text(
+            (new OrderDispatched($dispatch->order, $dispatch))->render(),
+        );
+
     }
 }

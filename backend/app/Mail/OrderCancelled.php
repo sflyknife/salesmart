@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\OrderRefund;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -17,8 +18,9 @@ class OrderCancelled extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct()
-    {
+    public function __construct(
+        private OrderRefund $orderRefund,
+    ) {
         //
     }
 
@@ -38,7 +40,13 @@ class OrderCancelled extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'view.order-cancelled',
+            view: 'order-cancelled',
+            with: [
+                'refund'    => $this->orderRefund,
+                'order'     => $this->orderRefund->order,
+                'recipient' => $this->orderRefund->order->user->first_name,
+                'title'     => 'Order Cancelled',
+            ],
         );
     }
 
