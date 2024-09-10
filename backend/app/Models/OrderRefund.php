@@ -57,4 +57,9 @@ class OrderRefund extends Model
     {
         return $this->hasMany(OrderRefundItem::class);
     }
+
+    public function images()
+    {
+        return $this->morphMany(Image::class, 'targetable');
+    }
 }
