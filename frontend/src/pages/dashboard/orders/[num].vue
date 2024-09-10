@@ -35,9 +35,9 @@
                         class="mb-2"
                     />
                     <div
-                        class="grid grid-cols-2 pane-secondary p-4 rounded-lg mt-4"
+                        class="grid grid-cols-3 pane-secondary p-4 rounded-lg mt-4"
                     >
-                        <div class="col-span-2 mb-2">
+                        <div class="col-span-3 mb-2">
                             <div class="flex justify-between">
                                 <div>
                                     <p>
@@ -94,6 +94,21 @@
                                     />
                                 </div>
                             </div>
+                        </div>
+                        <div>
+                            <h3 class="label-primary font-medium text-xl mb-4">
+                                Customer
+                            </h3>
+                            <p>
+                                {{ data.order.customer.firstName }}
+                                {{ data.order.customer.lastName }}
+                            </p>
+                            <p>
+                                {{ data.order.customer.email }}
+                            </p>
+                            <p>
+                                {{ data.order.customer.profile.phone }}
+                            </p>
                         </div>
                         <div>
                             <h3 class="label-primary font-medium text-xl mb-4">
