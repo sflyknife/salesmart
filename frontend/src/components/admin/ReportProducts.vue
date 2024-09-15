@@ -25,6 +25,7 @@
         variables: {
             input: inputRef,
         },
+        requestPolicy: 'cache-and-network',
     })
 
     watch(
@@ -91,6 +92,9 @@
             cleanup(() => {
                 chart.destroy()
             })
+        },
+        {
+            immediate: true,
         },
     )
 </script>

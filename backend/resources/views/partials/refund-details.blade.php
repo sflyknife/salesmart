@@ -17,7 +17,7 @@
         @endphp
     <tr>
         <td>{{ $snapshot->product->title }}</td>
-        <td align="right">@money($orderItem->salePrice ?? $orderItem->price)</td>
+        <td align="right">@money($orderItem->sale_price ?? $orderItem->price)</td>
         <td align="right">{{ $refundItem->quantity }}</td>
     </tr>
     @endforeach

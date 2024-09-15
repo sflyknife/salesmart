@@ -1,6 +1,7 @@
 <script setup lang="ts">
     import type { ChartConfiguration } from 'chart.js'
     import { Chart, registerables } from 'chart.js'
+    import dayjs from 'dayjs'
     import { computed } from 'vue'
     import { useAdminReportCustomersQuery } from '~~/graphql/queries/admin/report-customers.hook'
 
@@ -18,10 +19,11 @@
     }))
     const chartRef = ref<HTMLCanvasElement | null>(null)
 
-    const { data } = useAdminReportCustomersQuery({
+    const { data, fetching } = useAdminReportCustomersQuery({
         variables: {
             input: inputRef,
         },
+        requestPolicy: 'cache-and-network',
     })
 
     watch(
@@ -82,11 +84,24 @@
                 chart.destroy()
             })
         },
+
+        {
+            immediate: true,
+        },
     )
 </script>
 <template>
     <div>
         <h3>Customers by numbers of orders</h3>
-        <canvas ref="chartRef" class="w-full h-96" />
+        <canvas
+            v-if="data?.adminReportCustomers"
+            ref="chartRef"
+            class="w-full h-96"
+        />
+        <div v-else-if="fetching">Loading ...</div>
+        <div v-else>
+            No data available between {{ dayjs(start).format('ll') }} and
+            {{ dayjs(end).format('ll') }}
+        </div>
     </div>
 </template>

@@ -11,6 +11,7 @@
         variables: {
             orderNumber: computed(() => props.orderNumber),
         },
+        requestPolicy: 'cache-and-network',
     })
 </script>
 <template>

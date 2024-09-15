@@ -9,6 +9,16 @@ query Order($orderNumber: String!) {
         orderNumber
         status
         createdAt
+        customer {
+            id
+            firstName
+            lastName
+            email
+            profile {
+                userId
+                phone
+            }
+        }
         shippingAddress {
             ...AddressFragment
         }

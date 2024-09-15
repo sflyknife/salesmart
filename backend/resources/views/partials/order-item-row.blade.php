@@ -5,7 +5,7 @@
     <td>{{ $snapshot->product->title }}</td>
     <td align="right">{{ $orderItem->quantity }}</td>
     <td align="right">
-        @money($orderItem->salePrice ?? $orderItem->price) 
+        @money($orderItem->sale_price ?? $orderItem->price) 
         @if($orderItem->salePrice)
             <del>@money($orderItem->price)</del>
         @endif

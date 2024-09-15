@@ -49,7 +49,7 @@
                         :status="data.order.status as OrderStatusType"
                         class="w-fit"
                     />
-                    <p v-if="data.order.status === 'dispatched'" class="mt-2">
+                    <p v-if="data.order.dispatches?.data" class="mt-2">
                         <ShopOrderTracking
                             v-for="(dispatch, index) in data.order.dispatches
                                 .data"
