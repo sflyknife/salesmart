@@ -1,0 +1,13 @@
+## Auto generated at 2024-09-15 10:12:02
+type ProductReview {
+  id: Int!
+  rating: Int!
+  title: String!
+  content: String!
+
+  createdAt: Timestamp @rename(attribute: "created_at")
+
+  user: User!
+  product: Product!
+  comments: [ProductReviewComment!]! @hasMany(type: "PAGINATOR")
+}

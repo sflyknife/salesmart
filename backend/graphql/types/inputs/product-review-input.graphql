@@ -1,0 +1,5 @@
+input ProductReviewInput {
+  rating: Int!
+  title: String!
+  content: String!
+}

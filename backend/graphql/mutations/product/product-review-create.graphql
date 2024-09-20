@@ -1,0 +1,9 @@
+extend type Mutation {
+  productReviewCreate(
+    slug: String! @eq(key: "slug")
+    input: ProductReviewInput!
+  ): ProductReview!
+    @guard
+    @canQuery(model: "App\\Models\\Product", ability: "view")
+    @field(resolver: "App\\GraphQL\\Mutations\\Product\\ProductReviewCreate")
+}

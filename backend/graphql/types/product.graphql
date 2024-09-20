@@ -14,4 +14,6 @@ type Product {
   images: [Image!]
   shippingMethods: [ShippingMethod!]
   stocks: [ProductStock!]!
+
+  reviews: [ProductReview!]! @hasMany(type: "PAGINATOR")
 }

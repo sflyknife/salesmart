@@ -1,0 +1,4 @@
+input ProductReviewCommentInput {
+  reviewId: Int!
+  content: String!
+}
