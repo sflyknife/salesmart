@@ -162,6 +162,9 @@
                     />
                 </ClientOnly>
             </div>
+            <ClientOnly>
+                <ProductReviews :slug="data.product.slug" />
+            </ClientOnly>
         </div>
     </div>
 </template>

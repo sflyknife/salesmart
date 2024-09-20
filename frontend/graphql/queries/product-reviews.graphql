@@ -1,0 +1,60 @@
+query ProductReviews($slug: String!, $first: Int!, $page: Int!) {
+    product(slug: $slug) {
+        id
+        reviews(first: $first, page: $page) {
+            data {
+                id
+                rating
+                title
+                content
+                user {
+                    id
+                    firstName
+                    lastName
+                    profile {
+                        userId
+                        image {
+                            id
+                            path
+                        }
+                    }
+                }
+                createdAt
+                comments(first: 3, page: 1) {
+                    data {
+                        id
+                        content
+                        user {
+                            id
+                            firstName
+                            lastName
+                            profile {
+                                userId
+                                image {
+                                    id
+                                    path
+                                }
+                            }
+                        }
+                        createdAt
+                    }
+                }
+            }
+            paginatorInfo {
+                total
+                currentPage
+                lastPage
+            }
+        }
+        reviewSummary {
+            id
+            overall
+            count
+            breakdowns {
+                id
+                rating
+                count
+            }
+        }
+    }
+}

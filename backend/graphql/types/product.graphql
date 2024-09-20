@@ -15,5 +15,10 @@ type Product {
   shippingMethods: [ShippingMethod!]
   stocks: [ProductStock!]!
 
-  reviews: [ProductReview!]! @hasMany(type: "PAGINATOR")
+  reviews: [ProductReview!]!
+    @hasMany(type: "PAGINATOR")
+    @orderBy(column: "created_at", direction: DESC)
+
+  reviewSummary: ProductReviewSummary!
+    @field(resolver: "App\\GraphQL\\Types\\Product\\ReviewSummaryField")
 }
