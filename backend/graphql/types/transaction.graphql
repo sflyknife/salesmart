@@ -1,0 +1,17 @@
+## Auto generated at 2024-09-24 13:57:16
+
+union Transactionable = Order
+
+type Transaction {
+  id: Int!
+  type: String!
+  amount: Int!
+  status: String!
+  paymentMethod: String! @rename(attribute: "payment_method")
+  paymentGateway: String! @rename(attribute: "payment_gateway")
+  paymentStatus: String! @rename(attribute: "payment_status")
+  currency: String!
+
+  transactable: Transactionable!
+  createdAt: Timestamp! @rename(attribute: "created_at")
+}

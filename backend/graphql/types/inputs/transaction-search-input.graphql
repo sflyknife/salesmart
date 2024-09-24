@@ -1,0 +1,5 @@
+input TransactionSearchInput {
+  search: String
+  type: String
+  status: String
+}

@@ -7,7 +7,7 @@ mutation ProductReviewCommentCreate(
         content
         productReview {
             id
-            comments {
+            comments(first: 3) {
                 data {
                     id
                     content

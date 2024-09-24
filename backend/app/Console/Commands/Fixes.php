@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Mail\OrderDispatched;
 use App\Mail\OrderPlaced;
 use App\Models\Dispatch;
+use App\Models\Invoice;
 use App\Models\Order;
 use App\Models\OrderItem;
 use Illuminate\Console\Command;
@@ -34,16 +35,17 @@ class Fixes extends Command
      */
     public function handle()
     {
-        $this->output->title('Test order placed email');
-        $order = Order::find(16);
-
-        Mail::to($order->user->email)
-            ->send(new OrderPlaced($order));
-
-        $dispatch = Dispatch::find(1);
-        $this->output->text(
-            (new OrderDispatched($dispatch->order, $dispatch))->render(),
-        );
-
+        Order::all()->each(function (Order $order) {
+            $invoice = Invoice::create([
+                'customer_id'      => $order->user_id,
+                'amount'           => $order->grand_total,
+                'paid_at'          => $order->created_at,
+                'invoiceable_type' => Order::class,
+                'invoiceable_id'   => $order->id,
+                'transaction_id'   => $order->transactions()->first()?->id,
+            ]);
+            $order->invoice_number = $invoice->number;
+            $order->save();
+        });
     }
 }
