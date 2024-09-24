@@ -1,0 +1,9 @@
+## Auto generated at 2024-09-15 10:12:54
+type ProductReviewComment {
+  id: Int!
+  content: String!
+  createdAt: Timestamp! @rename(attribute: "created_at")
+
+  user: User!
+  productReview: ProductReview!
+}

@@ -1,0 +1,11 @@
+extend type Mutation {
+  productReviewCommentCreate(
+    slug: String! @eq(key: "slug")
+    input: ProductReviewCommentInput!
+  ): ProductReviewComment!
+    @guard
+    @canQuery(model: "App\\Models\\Product", ability: "update")
+    @field(
+      resolver: "App\\GraphQL\\Mutations\\Product\\ProductReviewCommentCreate"
+    )
+}

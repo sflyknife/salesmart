@@ -1,0 +1,11 @@
+type ProductReviewBreakdown {
+  id: String!
+  rating: Int!
+  count: Int!
+}
+type ProductReviewSummary {
+  id: String!
+  overall: Float!
+  count: Int!
+  breakdowns: [ProductReviewBreakdown!]!
+}

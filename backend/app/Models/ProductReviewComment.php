@@ -34,4 +34,14 @@ class ProductReviewComment extends Model
         'user_id',
         'content',
     ];
+
+    public function productReview()
+    {
+        return $this->belongsTo(ProductReview::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

@@ -130,4 +130,9 @@ class Product extends Model
             'primary_image' => $this->primary_image_id ? $this->primaryImage->getSnapshot() : null,
         ];
     }
+
+    public function reviews()
+    {
+        return $this->hasMany(ProductReview::class);
+    }
 }
