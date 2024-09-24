@@ -1,6 +1,7 @@
 extend type Query {
-  adminTransactions(search: TransactionSearchInput): [Transaction!]!
+  adminTransactions(input: TransactionSearchInput): [Transaction!]!
     @canModel(model: "App\\Models\\Transaction", ability: "viewAny")
+    @orderBy(column: "id", direction: DESC)
     @paginate(
       builder: "App\\GraphQL\\Queries\\Admin\\Transactions"
       defaultCount: 12

@@ -12,6 +12,6 @@ type Transaction {
   paymentStatus: String! @rename(attribute: "payment_status")
   currency: String!
 
-  transactionable: Transactionable!
+  transactable: Transactionable!
   createdAt: Timestamp! @rename(attribute: "created_at")
 }

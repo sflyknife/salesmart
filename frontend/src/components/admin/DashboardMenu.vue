@@ -2,11 +2,13 @@
     import {
         mdiAccountGroup,
         mdiAccountTieHat,
+        mdiBankOutline,
         mdiCardAccountDetailsOutline,
         mdiCartArrowRight,
         mdiCubeOutline,
         mdiExitToApp,
         mdiFileTableBoxMultiple,
+        mdiInvoiceListOutline,
         mdiShieldAccount,
         mdiShieldKeyOutline,
         mdiTruckCargoContainer,
@@ -99,6 +101,9 @@
             <SvgIcon class="inline-block mr-2" :icon="mdiTruckCargoContainer" />
             Shipping
         </NuxtLink>
+        <div
+            class="border-b m-2 border-b-primary-200 dark:border-b-primary-600"
+        ></div>
         <NuxtLink
             v-if="!pendingOrderError && !pendingOrderFetching"
             to="/dashboard/orders"
@@ -115,6 +120,22 @@
             >
                 {{ pendingOrderData.adminOrdersPendingCount }}
             </div>
+        </NuxtLink>
+        <NuxtLink
+            to="/dashboard/transactions"
+            class="block"
+            active-class="font-bold"
+        >
+            <SvgIcon class="inline-block mr-2" :icon="mdiBankOutline" />
+            Transactions
+        </NuxtLink>
+        <NuxtLink
+            to="/dashboard/invoices"
+            class="block"
+            active-class="font-bold"
+        >
+            <SvgIcon class="inline-block mr-2" :icon="mdiInvoiceListOutline" />
+            Invoices
         </NuxtLink>
         <NuxtLink
             to="/dashboard/reports"

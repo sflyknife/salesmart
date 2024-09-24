@@ -26,7 +26,7 @@ final readonly class Transactions
                         $query->where('first_name', 'ilike', "%$search%")
                             ->orWhere('last_name', 'ilike', "%$search%")
                             ->orWhere('email', 'ilike', "%$search%")
-                            ->orHas('profile', function ($query) use ($search) {
+                            ->orWhereHas('profile', function ($query) use ($search) {
                                 $query->where('phone', 'ilike', "%$search%");
                             });
                     } else {
