@@ -19,6 +19,13 @@
     const onSubmit = () => {
         prompt.value = input.value
     }
+    watch(
+        () => props.defaultPrompt,
+        (p) => {
+            input.value = p
+            prompt.value = p
+        },
+    )
 </script>
 <template>
     <OverlaysDialog v-model="open" title="AI Search" variant="ai">

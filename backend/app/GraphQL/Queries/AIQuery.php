@@ -20,7 +20,7 @@ final readonly class AIQuery
         }
 
         $result = Anthropic::messages()->create([
-            'model'      => 'claude-3-5-sonnet-20240620',
+            'model'      => env('ANTHROPIC_MODEL', 'claude-3-5-sonnet-20240620'),
             'max_tokens' => intval(env('ANTHROPIC_MAX_TOKENS', 500)),
             'system'     => 'You are running a whole sale website',
             'messages'   => [
