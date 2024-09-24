@@ -1,0 +1,12 @@
+## Auto generated at 2024-09-24 13:57:21
+type Invoice {
+  id: Int!
+  number: String!
+  amount: Int!
+  order: Order! @rename(attribute: "invoiceable")
+  paidAt: Timestamp @rename(attribute: "paid_at")
+  createdAt: Timestamp! @rename(attribute: "created_at")
+
+  customer: User!
+  transaction: Transaction
+}

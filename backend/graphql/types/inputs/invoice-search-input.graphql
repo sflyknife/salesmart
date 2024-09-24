@@ -1,0 +1,3 @@
+input InvoiceSearchInput {
+  search: String
+}

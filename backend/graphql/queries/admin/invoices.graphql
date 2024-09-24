@@ -1,0 +1,8 @@
+extend type Query {
+  adminInvoices(search: InvoiceSearchInput): [Invoice!]!
+    @canModel(model: "App\\Models\\Invoice", ability: "viewAny")
+    @paginate(
+      builder: "App\\GraphQL\\Queries\\Admin\\Invoices"
+      defaultCount: 12
+    )
+}

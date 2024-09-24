@@ -10,7 +10,7 @@ class Invoice extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
+        'customer_id',
         'amount',
         'paid_at',
         'transaction_id',
@@ -40,7 +40,7 @@ class Invoice extends Model
         });
     }
 
-    public function user()
+    public function customer()
     {
         return $this->belongsTo(User::class);
     }

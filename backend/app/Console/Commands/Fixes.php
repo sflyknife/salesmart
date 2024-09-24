@@ -37,7 +37,7 @@ class Fixes extends Command
     {
         Order::all()->each(function (Order $order) {
             $invoice = Invoice::create([
-                'user_id'          => $order->user_id,
+                'customer_id'      => $order->user_id,
                 'amount'           => $order->grand_total,
                 'paid_at'          => $order->created_at,
                 'invoiceable_type' => Order::class,
