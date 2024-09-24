@@ -1,6 +1,5 @@
 <script setup lang="ts">
     import { mdiStar, mdiStarHalfFull } from '@mdi/js'
-    import dayjs from 'dayjs'
     import { ref, computed } from 'vue'
     import { useProductReviewsQuery } from '~~/graphql/queries/product-reviews.hook'
     const props = defineProps<{
@@ -73,7 +72,7 @@
                         v-for="breakdown in data?.product?.reviewSummary
                             .breakdowns"
                         :key="breakdown.id"
-                        class="flex w-fit my-1"
+                        class="flex w-fit my-1 text-nowrap"
                     >
                         {{ breakdown.rating }} stars:
                         <span
@@ -125,87 +124,7 @@
                     :key="review.id"
                     class="p-4 pane-secondary rounded-lg mb-2"
                 >
-                    <div class="grid grid-cols-4 gap-x-4">
-                        <div class="flex">
-                            <UploadedImage
-                                :src="review.user.profile.image?.path"
-                                :alt="`Profile image of ${review.user.firstName} ${review.user.lastName}`"
-                                class="w-16 h-16 block"
-                                rounded
-                            />
-                            <div class="ml-4">
-                                <p>
-                                    {{ review.user.firstName }}
-                                    {{ review.user.lastName }}
-                                </p>
-                                <p>
-                                    {{ dayjs(review.createdAt).format('lll') }}
-                                </p>
-                            </div>
-                        </div>
-                        <div class="col-span-3">
-                            <div class="mb-1">
-                                <div class="grid grid-cols-5 gap-x-1 w-fit">
-                                    <SvgIcon
-                                        v-for="i in 5"
-                                        :key="'star-' + i"
-                                        :icon="mdiStar"
-                                        :class="{
-                                            'text-yellow-500':
-                                                i <= review.rating,
-                                            'text-gray-300': i > review.rating,
-                                        }"
-                                    />
-                                </div>
-                                <h5 class="font-medium">
-                                    {{ review.title }}
-                                </h5>
-                            </div>
-                            <div>
-                                {{ review.content }}
-                            </div>
-                            <div
-                                v-if="review.comments.data.length"
-                                class="pt-4 mt-4 border-t"
-                            >
-                                <div
-                                    v-for="comment in review.comments.data"
-                                    :key="comment.id"
-                                    class="p-2"
-                                >
-                                    <div class="grid grid-cols-4 gap-x-4">
-                                        <div class="col-span-3">
-                                            {{ comment.content }}
-                                        </div>
-                                        <div class="flex text-right ml-auto">
-                                            <div class="mr-4">
-                                                <p>
-                                                    {{ comment.user.firstName }}
-                                                    {{ comment.user.lastName }}
-                                                </p>
-                                                <p>
-                                                    {{
-                                                        dayjs(
-                                                            comment.createdAt,
-                                                        ).format('lll')
-                                                    }}
-                                                </p>
-                                            </div>
-                                            <UploadedImage
-                                                :src="
-                                                    comment.user.profile.image
-                                                        ?.path
-                                                "
-                                                :alt="`Profile image of ${comment.user.firstName} ${comment.user.lastName}`"
-                                                class="w-12 h-12 block"
-                                                rounded
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <ProductReview :review="review" :slug="props.slug" />
                 </div>
                 <div
                     v-if="data?.product?.reviews.paginatorInfo.total"

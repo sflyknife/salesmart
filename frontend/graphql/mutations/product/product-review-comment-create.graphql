@@ -1,0 +1,44 @@
+mutation ProductReviewCommentCreate(
+    $slug: String!
+    $input: ProductReviewCommentInput!
+) {
+    productReviewCommentCreate(slug: $slug, input: $input) {
+        id
+        content
+        productReview {
+            id
+            comments {
+                data {
+                    id
+                    content
+                    user {
+                        id
+                        firstName
+                        lastName
+                        profile {
+                            userId
+                            image {
+                                id
+                                path
+                            }
+                        }
+                    }
+                    createdAt
+                }
+            }
+        }
+        user {
+            id
+            firstName
+            lastName
+            profile {
+                userId
+                image {
+                    id
+                    path
+                }
+            }
+        }
+        createdAt
+    }
+}

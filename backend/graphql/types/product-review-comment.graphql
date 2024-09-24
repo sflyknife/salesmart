@@ -2,7 +2,7 @@
 type ProductReviewComment {
   id: Int!
   content: String!
-  createdAt: Timestamp @rename(attribute: "created_at")
+  createdAt: Timestamp! @rename(attribute: "created_at")
 
   user: User!
   productReview: ProductReview!

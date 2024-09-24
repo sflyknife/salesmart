@@ -5,7 +5,7 @@ type ProductReview {
   title: String!
   content: String!
 
-  createdAt: Timestamp @rename(attribute: "created_at")
+  createdAt: Timestamp! @rename(attribute: "created_at")
 
   user: User!
   product: Product!
