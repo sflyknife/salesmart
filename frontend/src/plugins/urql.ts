@@ -46,6 +46,7 @@ export default defineNuxtPlugin((nuxt) => {
         schema,
         keys: {
             Profile: (data) => data.userId!.toString(),
+            AIResponse: () => null,
         },
         resolvers: {},
         storage: defaultStorage,

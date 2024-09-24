@@ -1,0 +1,9 @@
+type AIResponse {
+  prompt: String!
+  response: String!
+}
+extend type Query {
+  aiQuery(prompt: String!): AIResponse!
+    @guard
+    @field(resolver: "App\\GraphQL\\Queries\\AIQuery")
+}

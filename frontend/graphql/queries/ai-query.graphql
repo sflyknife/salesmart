@@ -1,0 +1,6 @@
+query ai($prompt: String!) {
+    aiQuery(prompt: $prompt) {
+        prompt
+        response
+    }
+}
