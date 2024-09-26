@@ -50,7 +50,6 @@
             <ButtonsBase
                 form="ai-search"
                 variant="ai"
-                class="button-secondary px-4 y-2 rounded-r-lg"
                 type="submit"
                 :loading="fetching"
             >

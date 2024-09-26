@@ -26,7 +26,7 @@
 <template>
     <div>
         <AdminDashboardTitle :icon="mdiInvoiceListOutline"
-            >Invoices</AdminDashboardTitle
+            >Transactions</AdminDashboardTitle
         >
         <form class="flex mb-4" @submit.prevent>
             <ControlsInput

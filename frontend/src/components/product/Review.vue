@@ -102,12 +102,7 @@
                 </div>
             </div>
             <div v-if="userStore.user?.role.key === 'admin'" class="mt-4">
-                <TransitionGroup
-                    enter-from-class="opacity-0 grid grid-rows-[0fr] transition-all overflow-hidden"
-                    enter-to-class="opacity-100 grid grid-rows-[1fr] transition-all overflow-hidden"
-                    leave-from-class="opacity-100 grid grid-rows-[1fr] transition-all overflow-hidden"
-                    leave-to-class="opacity-0 grid grid-rows-[0fr] transition-all overflow-hidden"
-                >
+                <TransitionsCollapsibleGroup>
                     <div v-if="!formVisible" class="text-right">
                         <div class="overflow-hidden">
                             <a
@@ -145,7 +140,7 @@
                             </div>
                         </div>
                     </div>
-                </TransitionGroup>
+                </TransitionsCollapsibleGroup>
             </div>
         </div>
     </div>

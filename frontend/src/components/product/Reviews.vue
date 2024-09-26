@@ -42,7 +42,7 @@
             </ButtonsBase>
             <span v-else></span>
         </h3>
-        <div class="flex justify-between">
+        <div class="grid grid-cols-4">
             <div class="pr-4">
                 <div class="pb-2">Overall Reviews</div>
                 <div>
@@ -92,7 +92,7 @@
                     </div>
                 </div>
             </div>
-            <div class="grow">
+            <div class="col-span-3">
                 <div
                     v-if="data?.product?.reviews.data.length === 0"
                     class="ml-32"
