@@ -14,6 +14,7 @@ final readonly class Orders
         $input = $args['input'] ?? [];
         $search = $input['search'] ?? null;
         $status = $input['status'] ?? null;
+        $filter = $input['filter'] ?? null;
 
         $query = Order::query();
 
@@ -40,6 +41,25 @@ final readonly class Orders
         }
         if ($status) {
             $query->where('status', $status);
+        }
+        logger('=============== order filter', $filter);
+
+        if ($filter) {
+            if (isset($filter['startTimestamp'])) {
+                $query->where('created_at', '>=', $filter['startTimestamp']);
+            }
+            if (isset($filter['endTimestamp'])) {
+                $query->where('created_at', '<=', $filter['endTimestamp']);
+            }
+            if (isset($filter['minTotal'])) {
+                $query->where('grand_total', '>=', $filter['minTotal']);
+            }
+            if (isset($filter['maxTotal'])) {
+                $query->where('grand_total', '<=', $filter['maxTotal']);
+            }
+            if (isset($filter['status'])) {
+                $query->whereIn('status', $filter['status']);
+            }
         }
 
         return $query;

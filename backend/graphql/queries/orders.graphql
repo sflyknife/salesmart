@@ -1,7 +1,6 @@
 extend type Query {
-  orders: [Order!]!
+  orders(input: OrderSearchInput): [Order!]!
     @guard
     @whereAuth(relation: "user")
-    @paginate
-    @orderBy(column: "created_at", direction: DESC)
+    @paginate(builder: "App\\GraphQL\\Queries\\Orders")
 }
