@@ -13,7 +13,11 @@
     const searchString = ref('')
     const onSearchSubmit = (event: Event) => {
         const search = (event.target as HTMLFormElement).search.value
-        navigateTo(`/products?search=${search}`)
+        navigateTo(`/products?search=${encodeURIComponent(search)}`)
+    }
+    const onAiSearch = (event: Event) => {
+        const prompt = (event.target as HTMLFormElement).search.value
+        navigateTo(`/products?ai-search=${encodeURIComponent(prompt)}`)
     }
     const aiModelOpen = ref(false)
 </script>
@@ -64,7 +68,7 @@
                     <button
                         class="button-ai px-3 py-2 rounded-r-lg"
                         type="button"
-                        @click="aiModelOpen = true"
+                        @click="onAiSearch"
                     >
                         <SvgIcon :icon="mdiCreation" />
                     </button>

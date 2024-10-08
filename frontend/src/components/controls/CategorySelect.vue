@@ -7,7 +7,9 @@
         borderless?: boolean
     }>()
 
-    const { data, fetching } = useCategoriesQuery({})
+    const { data, fetching } = useCategoriesQuery({
+        requestPolicy: 'cache-and-network',
+    })
     const value = defineModel<number>()
     const onChange = (e: Event) => {
         const target = e.target as HTMLSelectElement

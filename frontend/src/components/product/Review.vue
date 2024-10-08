@@ -3,6 +3,7 @@
 
     defineProps<{
         slug: string
+        productTitle: string
         review: {
             id: number
             title: string
@@ -118,6 +119,8 @@
                                 id="product-review-comment-form"
                                 :slug="slug"
                                 :review-id="review.id"
+                                :product-title="productTitle"
+                                :review-content="review.content"
                                 @submitting="submitting = $event"
                                 @created="formVisible = false"
                             />

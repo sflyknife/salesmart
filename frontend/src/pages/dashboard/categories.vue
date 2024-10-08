@@ -4,11 +4,13 @@
     import type { CategoryCreateInput } from '~~/graphql/types'
     import { mdiFileTableBoxMultiple } from '@mdi/js'
     import { useAdminCategoryDeleteMutation } from '~~/graphql/mutations/admin/category-delete.hook'
+    import { useCategoryUpdateMutation } from '~~/graphql/mutations/product/category-update.hook'
 
     const currentPage = useRoutePaginator()
     const rows = 12
     const messageStore = useMessageStore()
     const confirmationStore = useConfirmationStore()
+    const categoryModalOpen = shallowRef<number | null>(null)
 
     const { data, executeQuery, fetching } = useAdminCategoriesQuery({
         variables: {
@@ -17,7 +19,9 @@
         },
         requestPolicy: 'cache-and-network',
     })
-    const categoryModalOpen = shallowRef(false)
+
+    const { executeMutation: updateCategory, fetching: updating } =
+        useCategoryUpdateMutation()
 
     const {
         executeMutation: createCategory,
@@ -27,26 +31,39 @@
 
     const { executeMutation: deleteCategory } = useAdminCategoryDeleteMutation()
 
-    const onCreate = async (input: CategoryCreateInput) => {
-        const resp = await createCategory({
-            input,
-        })
-        if (resp.data?.categoryCreate) {
-            categoryModalOpen.value = false
-            executeQuery({
-                variables: {
-                    first: rows,
-                    page: currentPage,
-                },
+    const onSubmit = async (input: CategoryCreateInput) => {
+        if (categoryModalOpen.value) {
+            const resp = await updateCategory({
+                id: categoryModalOpen.value,
+                input,
             })
+            if (resp.data?.categoryUpdate) {
+                categoryModalOpen.value = null
+                executeQuery({
+                    variables: {
+                        first: rows,
+                        page: currentPage,
+                    },
+                })
+            }
+        } else {
+            const resp = await createCategory({
+                input,
+            })
+            if (resp.data?.categoryCreate) {
+                categoryModalOpen.value = null
+                executeQuery({
+                    variables: {
+                        first: rows,
+                        page: currentPage,
+                    },
+                })
+            }
         }
     }
 
-    const onEdit = () => {
-        messageStore.fireToastMessage({
-            message: 'Edit category ' + new Date(),
-            type: 'info',
-        })
+    const onEdit = (id: number) => {
+        categoryModalOpen.value = id
     }
     const onDelete = (id: number) => {
         confirmationStore.openConfirmation({
@@ -60,16 +77,13 @@
                     id,
                 })
                     .then((resp) => {
+                        messageStore.fireGraphQLResult(resp, 'Category deleted')
                         if (resp.data?.adminCategoryDelete) {
                             executeQuery({
                                 variables: {
                                     first: rows,
                                     page: currentPage,
                                 },
-                            })
-                            messageStore.fireToastMessage({
-                                message: 'Category deleted',
-                                type: 'success',
                             })
                             confirmationStore.close()
                         }
@@ -98,7 +112,7 @@
                 Search
             </button>
             <div class="flex-grow"></div>
-            <ButtonsBase @click="categoryModalOpen = true">
+            <ButtonsBase @click="categoryModalOpen = 0">
                 New Category
             </ButtonsBase>
         </form>
@@ -137,7 +151,7 @@
                             size="sm"
                             rounded
                             item-name="category"
-                            @edit="onEdit"
+                            @edit="onEdit(item.id)"
                             @delete="onDelete(item.id)"
                         />
                     </div>
@@ -145,14 +159,15 @@
                 <template #empty> No categories found. </template>
             </LayoutGrid>
             <OverlaysDialog
-                v-model="categoryModalOpen"
-                title="New Category"
+                :model-value="categoryModalOpen !== null"
+                :title="categoryModalOpen ? 'Edit Category' : 'New Category'"
                 backdrop
+                @update:model-value="categoryModalOpen = $event ? 0 : null"
             >
                 <FormsCategory
                     id="category-form"
-                    :category-id="null"
-                    @submit:create="onCreate"
+                    :category-id="categoryModalOpen"
+                    @submit:create="onSubmit"
                 />
                 <div v-if="error" class="text-red-500">
                     {{ error.message }}
@@ -168,7 +183,7 @@
                     <ButtonsBase
                         type="submit"
                         form="category-form"
-                        :loading="creating"
+                        :loading="creating || updating"
                         >Save</ButtonsBase
                     >
                 </template>

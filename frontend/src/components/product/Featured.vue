@@ -13,7 +13,7 @@
             'bg-primary-50 dark:bg-primary-900':
                 variant === 'primary' || !variant,
             'bg-secondary-50 dark:bg-secondary-900': variant === 'secondary',
-            'bg-accent-50 dark:bg-accent-900': variant === 'ai',
+            'bg-ai-50 dark:bg-ai-900': variant === 'ai',
         }"
     >
         <NuxtLink :to="`/product/${product.slug}`">
@@ -51,8 +51,7 @@
                             variant === 'primary' || !variant,
                         'text-secondary-400 dark:text-secondary-600':
                             variant === 'secondary',
-                        'text-accent-400 dark:text-accent-600':
-                            variant === 'ai',
+                        'text-ai-400 dark:text-ai-600': variant === 'ai',
                     }"
                 >
                     {{ product.description }}

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\GraphQL\Queries;
 
 use App\Entities\AIPrompt;
-use App\Services\AnthropicAIService;
 use App\Services\IAIServiceProvider;
 use Illuminate\Support\Facades\App;
 
@@ -17,31 +16,23 @@ final readonly class AIQuery
         $prompt = $args['prompt'];
         $model = $args['model'] ?? 'fast';
 
-        if (empty($prompt)) {
+        if (empty($prompt) || !trim($prompt)) {
             return [
                 'prompt'   => '',
                 'response' => '',
             ];
         }
 
-        // $result = Anthropic::messages()->create([
-        //     'model'      => env('ANTHROPIC_MODEL', 'claude-3-5-sonnet-20240620'),
-        //     'max_tokens' => intval(env('ANTHROPIC_MAX_TOKENS', 500)),
-        //     'system'     => 'You are running a whole sale website',
-        //     'messages'   => [
-        //         [
-        //             'role'    => 'user',
-        //             'content' => $prompt,
-        //         ],
-        //     ],
-        // ]);
+
         /** @var IAIServiceProvider $service */
-        $service = App::make(AnthropicAIService::class);
+        $service = App::make(IAIServiceProvider::class);
         $aiPrompt = new AIPrompt(
             content: $prompt,
             background: 'You are running a whole sale website',
+            role: 'user',
+            maxTokens: 500,
         );
-        $result = $service->getAccurateModelResults($aiPrompt);
+        $result = $model === 'accurate' ? $service->getAccurateModelResults($aiPrompt) : $service->getFastModelResults($aiPrompt);
 
         return [
             'prompt'   => $prompt,

@@ -1,0 +1,5 @@
+extend type Query {
+  adminCategory(id: Int! @whereKey): Category!
+    @find
+    @canQuery(ability: "view", model: "App\\Models\\Category")
+}

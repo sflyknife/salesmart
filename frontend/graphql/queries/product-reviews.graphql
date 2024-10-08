@@ -1,6 +1,7 @@
 query ProductReviews($slug: String!, $first: Int!, $page: Int!) {
     product(slug: $slug) {
         id
+        title
         reviews(first: $first, page: $page) {
             data {
                 id

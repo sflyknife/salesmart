@@ -1,0 +1,12 @@
+query AdminCategory($id: Int!) {
+    adminCategory(id: $id) {
+        id
+        title
+        slug
+        description
+        primaryImage {
+            id
+            path
+        }
+    }
+}

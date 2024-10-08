@@ -1,0 +1,11 @@
+mutation CategoryUpdate($id: Int!, $input: CategoryUpdateInput!) {
+    categoryUpdate(id: $id, input: $input) {
+        id
+        title
+        description
+        primaryImage {
+            id
+            path
+        }
+    }
+}

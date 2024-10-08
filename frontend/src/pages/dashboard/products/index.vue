@@ -1,14 +1,29 @@
 <script setup lang="ts">
-    import { mdiCubeOutline, mdiTagCheck, mdiTagOffOutline } from '@mdi/js'
+    import {
+        mdiClose,
+        mdiCreationOutline,
+        mdiCubeOutline,
+        mdiNoteEditOutline,
+        mdiTagCheck,
+        mdiTagOffOutline,
+    } from '@mdi/js'
+    import type { AISearchTag } from '~/types/searchTag'
     import type { ProductListFragment } from '~~/graphql/fragments/product-list-fragment.hook'
     import { useAdminProductDeleteMutation } from '~~/graphql/mutations/admin/product-delete.hook'
     import { useAdminProductsQuery } from '~~/graphql/queries/admin/products.hook'
     import type { ProductSearchInput } from '~~/graphql/types'
+
     const rows = 12
     const currentPage = useRoutePaginator()
     const baseUrl = '/dashboard/products'
     const searchString = ref('')
     const searchInput = ref<ProductSearchInput>({})
+    const aiNewProductModalOpen = ref(false)
+    const {
+        doSearch: doAISearch,
+        tags,
+        fetching: aiFetching,
+    } = useAIProductSearch()
 
     const { data, fetching, error, executeQuery } = useAdminProductsQuery({
         variables: {
@@ -31,6 +46,22 @@
         searchInput.value = {
             searchString: searchString.value,
         }
+    }
+
+    const checkAndSearch = () => {
+        if (searchString.value.length < 12) {
+            messageStore.fireToastMessage({
+                message:
+                    'To use AI search, please describe the product in at least 15 characters',
+                type: 'error',
+            })
+        } else {
+            doAISearch(searchString.value)
+        }
+    }
+
+    const onTagDelete = (tag: AISearchTag) => {
+        tags.value = tags.value.filter((t) => t !== tag)
     }
 
     const onEdit = (item: ProductListFragment) => {
@@ -77,31 +108,128 @@
             },
         })
     }
+    watch(tags, (tgs) => {
+        if (!tgs.length) {
+            searchInput.value = {}
+            return
+        }
+        const suggestedProducts: string[] = []
+        let minPriceInCents: number | null = null
+        let maxPriceInCents: number | null = null
+        let onSale: boolean | null = null
+        let inStock: boolean | null = null
+        const categories: string[] = []
+        tgs.forEach((t) => {
+            switch (t.type) {
+                case 'suggestedProducts':
+                    suggestedProducts.push(t.value)
+                    break
+                case 'minPriceInCents':
+                    minPriceInCents = parseInt(t.value)
+                    break
+                case 'maxPriceInCent':
+                    maxPriceInCents = parseInt(t.value)
+                    break
+                case 'onSale':
+                    onSale = t.value === 'true'
+                    break
+                case 'inStock':
+                    inStock = t.value === 'true'
+                    break
+                case 'categories':
+                    categories.push(t.value)
+                    break
+            }
+        })
+        searchInput.value = {
+            filters: {
+                suggestedProducts,
+                minPriceInCents,
+                maxPriceInCents,
+                onSale,
+                inStock,
+                categories,
+            },
+        }
+    })
+    const clearSearch = () => {
+        searchString.value = ''
+        searchInput.value = {}
+        tags.value = []
+    }
 </script>
 <template>
     <div>
-        <AdminDashboardTitle :icon="mdiCubeOutline"
-            >Products</AdminDashboardTitle
+        <AdminDashboardTitle
+            :icon="mdiCubeOutline"
+            class="flex justify-between items-center"
         >
-        <form class="flex" @submit.prevent>
-            <ControlsInput
-                v-model="searchString"
-                name="Search"
-                placeholder="Search"
-                class="rounded-l-lg"
-                @keydown.enter="doSearch"
-            />
-            <button
-                class="button-primary px-4 y-2 rounded-r-lg"
+            Products
+            <div class="flex-grow"></div>
+            <div class="flex ml-24">
+                <ButtonsBase
+                    :rounded="false"
+                    class="rounded-l-lg"
+                    @click="router.push(`${baseUrl}/new`)"
+                >
+                    <SvgIcon :icon="mdiNoteEditOutline" class="inline-block" />
+                    New Product
+                </ButtonsBase>
+                <ButtonsBase
+                    variant="ai"
+                    :rounded="false"
+                    class="rounded-r-lg"
+                    @click="aiNewProductModalOpen = true"
+                >
+                    <SvgIcon :icon="mdiCreationOutline" class="inline-block" />
+                    New Product
+                </ButtonsBase>
+            </div>
+        </AdminDashboardTitle>
+        <form class="flex w-full" @submit.prevent>
+            <div class="grow relative">
+                <ControlsInput
+                    v-model="searchString"
+                    name="Search"
+                    placeholder="Search"
+                    class="rounded-l-lg w-full"
+                    @keydown.enter="doSearch"
+                />
+                <div
+                    class="absolute right-2 top-2 rounded-full hover:bg-secondary-500 cursor-pointer p-1 transition"
+                    :class="{
+                        'opacity-0': !searchString,
+                        'opacity-100': searchString,
+                    }"
+                >
+                    <SvgIcon :icon="mdiClose" size="sm" @click="clearSearch" />
+                </div>
+            </div>
+            <ButtonsBase
+                class="button-primary px-4 y-2"
+                :rounded="false"
                 @click="doSearch"
             >
                 Search
-            </button>
-            <div class="flex-grow"></div>
-            <ButtonsBase @click="router.push(`${baseUrl}/new`)">
-                New Product
             </ButtonsBase>
+            <ButtonsIcon
+                :icon="mdiCreationOutline"
+                :disabled="!searchString || searchString.length < 12"
+                :rounded="false"
+                class="rounded-r-lg px-3"
+                variant="ai"
+                :loading="aiFetching"
+                @click="checkAndSearch"
+            />
         </form>
+        <WidgetsAISearchTags
+            v-if="tags?.length"
+            :tags="tags"
+            class="flex flex-wrap"
+            size="sm"
+            tag-class="rounded mr-2 mt-2"
+            @delete:tag="onTagDelete"
+        />
         <LayoutGrid
             v-model:current-page="currentPage"
             :skeleton="{ cols: 7, rows, rowClass: 'h-28' }"
@@ -189,5 +317,10 @@
             </template>
         </LayoutGrid>
         {{ error?.message }}
+        <DialogsAINewProduct
+            v-model="aiNewProductModalOpen"
+            default-prompt=""
+            @created="navigateTo(`/dashboard/products/${$event}`)"
+        />
     </div>
 </template>

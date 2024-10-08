@@ -1,7 +1,7 @@
 <script setup lang="ts">
     const props = defineProps<{
         error?: string | boolean
-        variant?: 'primary' | 'secondary'
+        variant?: 'primary' | 'secondary' | 'ai'
         value?: string
         size?: 'sm' | 'md' | 'lg'
         borderless?: boolean
@@ -23,6 +23,7 @@
             'input-error': error,
             'input-primary': (variant === 'primary' || !variant) && !error,
             'input-secondary': variant === 'secondary' && !error,
+            'input-ai': variant === 'ai',
         }"
     >
 <slot /></textarea

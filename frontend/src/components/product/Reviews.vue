@@ -124,7 +124,11 @@
                     :key="review.id"
                     class="p-4 pane-secondary rounded-lg mb-2"
                 >
-                    <ProductReview :review="review" :slug="props.slug" />
+                    <ProductReview
+                        :review="review"
+                        :slug="props.slug"
+                        :product-title="data?.product?.title ?? ''"
+                    />
                 </div>
                 <div
                     v-if="data?.product?.reviews.paginatorInfo.total"

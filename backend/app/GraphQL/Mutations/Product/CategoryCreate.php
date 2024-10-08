@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\GraphQL\Mutations\Product;
 
+use App\Exceptions\InvalidInputException;
 use App\Models\Category;
 use App\Models\Image;
 use Illuminate\Support\Facades\Auth;
@@ -19,6 +20,13 @@ final readonly class CategoryCreate
         $file = $input['image'];
         DB::beginTransaction();
         $user = Auth::user();
+
+        $existingCategories = Category::whereTitle($input['title'])->get();
+        if ($existingCategories->count() > 0) {
+            throw new InvalidInputException('Category already exists.', 'input', [
+                'title' => 'Category already exists.',
+            ]);
+        }
 
         try {
             $category = new Category($input);
