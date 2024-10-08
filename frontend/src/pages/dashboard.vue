@@ -12,12 +12,14 @@
 <template>
     <ClientOnly>
         <div v-if="userStore.user" class="h-full pane pt-12">
-            <div class="flex flex-grow container h-full mx-auto pb-32">
-                <div class="w-96 h-full mr-8">
+            <div
+                class="grid grid-cols-7 flex-grow container h-full mx-auto pb-32 gap-8"
+            >
+                <div class="h-full col-span-2">
                     <LazyCustomerDashboardMenu v-if="isCustomer" />
                     <LazyAdminDashboardMenu v-if="canAdmin" />
                 </div>
-                <div class="flex-grow h-full">
+                <div class="col-span-5 h-full">
                     <router-view />
                 </div>
             </div>
