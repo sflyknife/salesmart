@@ -2,7 +2,7 @@
     defineProps<{
         title: string
         message?: string
-        variant?: 'primary' | 'secondary'
+        variant?: 'primary' | 'secondary' | 'ai'
     }>()
 
     const open = defineModel<boolean>({ default: false })
@@ -18,6 +18,7 @@
                 pane: !variant,
                 'pane-primary': variant === 'primary',
                 'pane-secondary': variant === 'secondary',
+                'pane-ai': variant === 'ai',
             }"
             @click.stop
         >

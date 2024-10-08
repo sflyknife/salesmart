@@ -10,10 +10,12 @@
     import SvgIcon from '../SvgIcon.vue'
     const themeStore = useThemeStore()
     const userStore = useUserStore()
+    const searchString = ref('')
     const onSearchSubmit = (event: Event) => {
         const search = (event.target as HTMLFormElement).search.value
         navigateTo(`/products?search=${search}`)
     }
+    const aiModelOpen = ref(false)
 </script>
 
 <template>
@@ -49,6 +51,7 @@
                     @submit.prevent="onSearchSubmit"
                 >
                     <input
+                        v-model="searchString"
                         type="text"
                         placeholder="Search products..."
                         class="input-primary rounded-l-lg p-2"
@@ -58,7 +61,11 @@
                     <button class="button-primary px-3 py-2">
                         <SvgIcon :icon="mdiMagnify" />
                     </button>
-                    <button class="button-ai px-3 py-2 rounded-r-lg">
+                    <button
+                        class="button-ai px-3 py-2 rounded-r-lg"
+                        type="button"
+                        @click="aiModelOpen = true"
+                    >
                         <SvgIcon :icon="mdiCreation" />
                     </button>
                 </form>
@@ -104,5 +111,12 @@
                 </div>
             </div>
         </div>
+        <Teleport to="#teleports">
+            <DialogsAIPrompt
+                v-model="aiModelOpen"
+                closable
+                :default-prompt="searchString"
+            />
+        </Teleport>
     </nav>
 </template>
