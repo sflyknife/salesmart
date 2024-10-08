@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Services\AnthropicAIService;
+use App\Services\IAIServiceProvider;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
@@ -12,7 +14,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(
+            IAIServiceProvider::class,
+            AnthropicAIService::class,
+        );
     }
 
     /**

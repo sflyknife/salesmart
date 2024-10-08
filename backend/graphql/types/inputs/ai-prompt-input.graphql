@@ -1,0 +1,9 @@
+enum AIModel {
+  fast
+  accurate
+}
+
+input AIPromptInput {
+  prompt: String!
+  model: AIModel
+}

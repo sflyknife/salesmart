@@ -1,0 +1,5 @@
+extend type Mutation {
+  adminProductAICreate(input: AIPromptInput): Product!
+    @hasPermissions(keys: ["product:create"])
+    @field(resolver: "App\\GraphQL\\Mutations\\Admin\\ProductAICreate")
+}

@@ -1,0 +1,6 @@
+mutation AdminProductAICreate($input: AIPromptInput!) {
+    adminProductAICreate(input: $input) {
+        id
+        slug
+    }
+}

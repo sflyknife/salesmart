@@ -1,14 +1,22 @@
 <script setup lang="ts">
-    import { mdiCubeOutline, mdiTagCheck, mdiTagOffOutline } from '@mdi/js'
+    import {
+        mdiCreationOutline,
+        mdiCubeOutline,
+        mdiNoteEditOutline,
+        mdiTagCheck,
+        mdiTagOffOutline,
+    } from '@mdi/js'
     import type { ProductListFragment } from '~~/graphql/fragments/product-list-fragment.hook'
     import { useAdminProductDeleteMutation } from '~~/graphql/mutations/admin/product-delete.hook'
     import { useAdminProductsQuery } from '~~/graphql/queries/admin/products.hook'
     import type { ProductSearchInput } from '~~/graphql/types'
+
     const rows = 12
     const currentPage = useRoutePaginator()
     const baseUrl = '/dashboard/products'
     const searchString = ref('')
     const searchInput = ref<ProductSearchInput>({})
+    const aiNewProductModalOpen = ref(false)
 
     const { data, fetching, error, executeQuery } = useAdminProductsQuery({
         variables: {
@@ -98,9 +106,25 @@
                 Search
             </button>
             <div class="flex-grow"></div>
-            <ButtonsBase @click="router.push(`${baseUrl}/new`)">
-                New Product
-            </ButtonsBase>
+            <div class="flex">
+                <ButtonsBase
+                    :rounded="false"
+                    class="rounded-l"
+                    @click="router.push(`${baseUrl}/new`)"
+                >
+                    <SvgIcon :icon="mdiNoteEditOutline" class="inline-block" />
+                    New Product
+                </ButtonsBase>
+                <ButtonsBase
+                    variant="ai"
+                    :rounded="false"
+                    class="rounded-r"
+                    @click="aiNewProductModalOpen = true"
+                >
+                    <SvgIcon :icon="mdiCreationOutline" class="inline-block" />
+                    New Product
+                </ButtonsBase>
+            </div>
         </form>
         <LayoutGrid
             v-model:current-page="currentPage"
@@ -189,5 +213,10 @@
             </template>
         </LayoutGrid>
         {{ error?.message }}
+        <DialogsAINewProduct
+            v-model="aiNewProductModalOpen"
+            default-prompt=""
+            @created="navigateTo(`/dashboard/products/${$event}`)"
+        />
     </div>
 </template>
