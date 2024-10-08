@@ -25,11 +25,12 @@ final readonly class ProductAICreate
             ->take(20)
             ->pluck('title')->toArray();
 
-        $prompt = "Use the following information to create a new product: >>> $inputPrompt <<<.";
+        $prompt = "Use the following information to create a new product.";
         $prompt .= "Try to extra or suggest title, description, original price, catetgory, and optional sale price.";
-        $prompt .= "Try to match the category to an existing one: " . implode(', ', $existingCategories) . ", if not found, suggest a new one in plural.";
+        $prompt .= "Try to match the category to an existing one: " . implode(', ', $existingCategories) . ", if not found or less than 75% relevancy, suggest a new one in plural.";
         $prompt .= "Use New Zealand english, prices in cents. Output only a JSON with { error: string } if the information is not enough to create a product.";
         $prompt .= "Output only with a JSON with format as {originalPrice: number; salePrice?: number; title: string; description: string; category: string}";
+        $prompt .= "User input: >>> $inputPrompt <<<.";
 
         /** @var IAIServiceProvider $aiService */
         $aiService = App::make(IAIServiceProvider::class);

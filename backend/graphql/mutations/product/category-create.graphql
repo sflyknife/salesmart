@@ -1,3 +1,4 @@
 extend type Mutation {
-  categoryCreate(input: CategoryCreateInput!): Category! @field(resolver: "App\\GraphQL\\Mutations\\Product\\CategoryCreate")
+  categoryCreate(input: CategoryCreateInput!): Category!
+    @field(resolver: "App\\GraphQL\\Mutations\\Product\\CategoryCreate")
 }

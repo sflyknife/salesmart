@@ -1,0 +1,5 @@
+input CategoryUpdateInput {
+  title: String
+  description: String
+  image: Upload
+}

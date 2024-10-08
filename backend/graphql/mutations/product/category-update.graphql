@@ -1,0 +1,5 @@
+extend type Mutation {
+  categoryUpdate(id: Int! @eq, input: CategoryUpdateInput!): Category!
+    @canQuery(ability: "update", model: "App\\Models\\Category")
+    @field(resolver: "App\\GraphQL\\Mutations\\Product\\CategoryUpdate")
+}
