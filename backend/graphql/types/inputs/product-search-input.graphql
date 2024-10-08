@@ -1,6 +1,20 @@
+input ProductFilterInput {
+  suggestedProducts: [String!]
+  minPriceInCents: Int
+  maxPriceInCents: Int
+  sortBy: String
+  sortAsc: Boolean
+  onSale: Boolean
+  inStock: Boolean
+  categories: [String!]
+  startTimestamp: Int
+  endTimestamp: Int
+}
+
 input ProductSearchInput {
   searchString: String
   category: String
   excludes: [String!]
   slugs: [String!]
+  filters: ProductFilterInput
 }
