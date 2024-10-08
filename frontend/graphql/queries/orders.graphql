@@ -1,5 +1,5 @@
-query Orders($first: Int!, $page: Int!) {
-    orders(first: $first, page: $page) {
+query Orders($first: Int!, $page: Int!, $input: OrderSearchInput) {
+    orders(first: $first, page: $page, input: $input) {
         data {
             id
             itemTotal

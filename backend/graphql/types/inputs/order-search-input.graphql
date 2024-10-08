@@ -1,4 +1,13 @@
+input OrderSearchFilter {
+  startTimestamp: Timestamp
+  endTimestamp: Timestamp
+  minTotal: Int
+  maxTotal: Int
+  status: [String!]
+}
+
 input OrderSearchInput {
   search: String
   status: String
+  filter: OrderSearchFilter
 }
