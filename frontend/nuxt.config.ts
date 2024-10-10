@@ -32,6 +32,7 @@ export default defineNuxtConfig({
                 class: 'bg-gray-100 dark:bg-gray-900',
             },
         },
+        pageTransition: { name: 'page', mode: 'out-in' },
     },
     routeRules: {
         '/dashboard/**': {
