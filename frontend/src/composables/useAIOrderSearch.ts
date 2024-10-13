@@ -10,6 +10,14 @@ interface OrderSearchCriteria {
     status?: string[]
 }
 
+interface AIOutput {
+    dateStart?: string
+    dateEnd?: string
+    minTotalInCents?: number
+    maxTotalInCents?: number
+    status?: string[]
+}
+
 export const useAIOrderSearch = () => {
     const aiPrompt = shallowRef('')
     const tags = shallowRef<AISearchTag[]>([])
@@ -28,9 +36,9 @@ export const useAIOrderSearch = () => {
             'Try to figure out what orders are the user is looking for from the input >>>' +
             input +
             '<<< Only fill the fields if necessary. ' +
-            `Today is ${new Date()}.` +
+            `Now is ${new Date()}.` +
             `Supported status: ('pending', 'processing', 'dispatched', 'delivered', 'declined', 'cancelled').` +
-            'ONLY output a JSON string with a format of { startTimestamp?: number, endTimestamp?: number, minTotalInCents?: number, maxTotalInCents?: number, status?: string[] }. No explanation .'
+            'ONLY output a JSON string with a format of { dateStart?: string, dateEnd?: string, minTotalInCents?: number, maxTotalInCents?: number, status?: string[] }. No explanation .'
         aiPrompt.value = prompt
         resume()
     }
@@ -41,8 +49,21 @@ export const useAIOrderSearch = () => {
             return null
         }
         try {
-            const obj = JSON.parse(response) as OrderSearchCriteria
-            return obj
+            const obj = JSON.parse(response) as AIOutput
+            const result = {
+                status: obj.status,
+                minTotalInCents: obj.minTotalInCents,
+                maxTotalInCents: obj.maxTotalInCents,
+            } as OrderSearchCriteria
+
+            if (obj.dateStart) {
+                result.startTimestamp = dayjs(obj.dateStart).unix()
+            }
+            if (obj.dateEnd) {
+                result.endTimestamp = dayjs(obj.dateEnd).unix()
+            }
+
+            return result
         } catch (e) {
             console.error(e)
             return null
