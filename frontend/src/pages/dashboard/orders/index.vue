@@ -1,25 +1,43 @@
 <script setup lang="ts">
+    import { mdiCreationOutline } from '@mdi/js'
     import dayjs from 'dayjs'
     import type { OrderStatusType } from '~/types/order'
+    import type { AISearchTag } from '~/types/searchTag'
     import { useAdminOrdersQuery } from '~~/graphql/queries/admin/orders.hook'
+    import type { OrderSearchInput } from '~~/graphql/types'
     const currentPage = useRoutePaginator()
-    const urlSearch = useRouteSearchParams<{
-        search?: string
-        status?: string
-    }>()
+    // const urlSearch = useRouteSearchParams<{
+    //     search?: string
+    //     status?: string
+    // }>()
     const search = ref('')
     const status = ref('pending')
-    const inputRef = ref({
-        search: urlSearch.value.search || '',
-        status: urlSearch.value.status || 'pending',
-    })
+    // const inputRef = ref({
+    //     search: urlSearch.value.search || '',
+    //     status: urlSearch.value.status || 'pending',
+    // })
+
+    const messageStore = useMessageStore()
+    const searchInput = ref<OrderSearchInput>({})
+
+    const {
+        doSearch: doAISearch,
+        tags,
+        fetching: aiFetching,
+    } = useAIOrderSearch()
+
+    const doSearch = () => {
+        searchInput.value = {
+            search: search.value,
+        }
+    }
 
     const rows = 12
     const { data, fetching, executeQuery } = useAdminOrdersQuery({
         variables: {
             page: currentPage,
             first: rows,
-            input: inputRef,
+            input: searchInput,
         },
         requestPolicy: 'cache-and-network',
     })
@@ -32,18 +50,18 @@
         'cancelled',
     ]
 
-    const doSearch = () => {
-        currentPage.value = 1
-        inputRef.value = {
-            search: search.value,
-            status: status.value,
-        }
-        urlSearch.value = {
-            search: search.value,
-            status: status.value,
-        }
-        executeQuery({})
-    }
+    // const doSearch = () => {
+    //     currentPage.value = 1
+    //     inputRef.value = {
+    //         search: search.value,
+    //         status: status.value,
+    //     }
+    //     urlSearch.value = {
+    //         search: search.value,
+    //         status: status.value,
+    //     }
+    //     executeQuery({})
+    // }
 
     const onStatusChange = (e: Event) => {
         const target = e.target as HTMLSelectElement
@@ -51,22 +69,91 @@
         console.log(status.value, target.value)
         doSearch()
     }
+
+    const checkAndSearch = () => {
+        if (search.value.length < 12) {
+            messageStore.fireToastMessage({
+                message:
+                    'To use AI search, please describe the product in at least 15 characters',
+                type: 'error',
+            })
+        } else {
+            doAISearch(search.value)
+        }
+    }
+
+    const onTagDelete = (tag: AISearchTag) => {
+        tags.value = tags.value.filter((t) => t !== tag)
+    }
+
+    const clearSearch = () => {
+        search.value = ''
+    }
+
+    watch(tags, (tgs) => {
+        if (!tgs.length) {
+            searchInput.value = {}
+            return
+        }
+        //         startTimestamp: Timestamp
+        //   endTimestamp: Timestamp
+        //   minTotal: Int
+        //   maxTotal: Int
+        //   status: [String!]
+        const status: string[] | null = []
+        let minTotal: number | null = null
+        let maxTotal: number | null = null
+        let startTimestamp: number | null = null
+        let endTimestamp: number | null = null
+        tgs.forEach((t) => {
+            switch (t.type) {
+                case 'minTotalInCents':
+                    minTotal = parseInt(t.value)
+                    break
+                case 'maxTotalInCents':
+                    maxTotal = parseInt(t.value)
+                    break
+                case 'startTimestamp':
+                    startTimestamp = parseInt(t.value)
+                    break
+                case 'endTimestamp':
+                    endTimestamp = parseInt(t.value)
+                    break
+                case 'status':
+                    status.push(t.value)
+                    break
+            }
+        })
+        searchInput.value = {
+            filter: {
+                minTotal,
+                maxTotal,
+                startTimestamp,
+                endTimestamp,
+                status: status.length ? status : null,
+            },
+        }
+    })
     const rowClass =
         'grid-cols-[8rem,10rem,1fr,10rem,6rem,7rem,5rem] gap-4 items-center box-primary text-sm'
 </script>
 <template>
     <div class="pane h-full">
         <div class="container mx-auto h-full">
-            <form class="flex mb-4" @submit.prevent>
+            <form class="flex w-full mb-4" @submit.prevent>
                 <ControlsInput
                     v-model="search"
                     name="Search"
                     placeholder="Search"
-                    class="rounded-l-lg"
+                    class="rounded-l-lg grow"
                     clearable
                     @keydown.enter="doSearch"
                 />
-                <ControlsSelect v-model="status" @change="onStatusChange">
+                <ControlsSelect
+                    v-model="status"
+                    class="hidden"
+                    @change="onStatusChange"
+                >
                     <option value="">All</option>
                     <option
                         v-for="item in supportedStatus"
@@ -77,14 +164,28 @@
                         {{ item[0].toUpperCase() + item.slice(1) }}
                     </option>
                 </ControlsSelect>
-                <button
-                    class="button-primary px-4 y-2 rounded-r-lg"
-                    @click="doSearch"
-                >
+                <button class="button-primary px-4 y-2" @click="executeQuery">
                     Search
                 </button>
-                <div class="flex-grow"></div>
+                <ButtonsIcon
+                    :icon="mdiCreationOutline"
+                    :disabled="!search || search.length < 12"
+                    :rounded="false"
+                    class="rounded-r-lg px-3"
+                    variant="ai"
+                    :loading="aiFetching"
+                    @click="checkAndSearch"
+                />
+                <span @click="clearSearch"></span>
             </form>
+            <WidgetsAISearchTags
+                v-if="tags?.length"
+                :tags="tags"
+                class="flex flex-wrap"
+                size="sm"
+                tag-class="rounded mr-2 mt-2"
+                @delete:tag="onTagDelete"
+            />
             <LayoutGrid
                 v-model:current-page="currentPage"
                 :items="data?.adminOrders?.data"

@@ -7,12 +7,12 @@
     const searchParams = useRouteSearchParams<{
         search?: string
         category?: string
-        'ai-prompt'?: string
+        'ai-search'?: string
     }>()
     const currentPage = useRoutePaginator()
 
     const search = ref(
-        searchParams.value.search || searchParams.value['ai-prompt'] || '',
+        searchParams.value.search || searchParams.value['ai-search'] || '',
     )
 
     const searchInputFilters = ref<ProductSearchInput['filters'] | null>(null)
@@ -109,6 +109,9 @@
     const isAISearch = computed(() => {
         return tags.value.length > 0
     })
+    if (searchParams.value['ai-search']) {
+        doAISearch(searchParams.value['ai-search'])
+    }
 </script>
 <template>
     <div class="h-full pane">

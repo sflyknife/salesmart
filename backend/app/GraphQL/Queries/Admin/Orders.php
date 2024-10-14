@@ -42,7 +42,6 @@ final readonly class Orders
         if ($status) {
             $query->where('status', $status);
         }
-        logger('=============== order filter', $filter);
 
         if ($filter) {
             if (isset($filter['startTimestamp'])) {

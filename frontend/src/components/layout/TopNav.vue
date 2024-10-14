@@ -15,8 +15,10 @@
         const search = (event.target as HTMLFormElement).search.value
         navigateTo(`/products?search=${encodeURIComponent(search)}`)
     }
-    const onAiSearch = (event: Event) => {
-        const prompt = (event.target as HTMLFormElement).search.value
+    const onAiSearch = () => {
+        const prompt = (
+            document.getElementById('top-search-form') as HTMLFormElement
+        ).search.value
         navigateTo(`/products?ai-search=${encodeURIComponent(prompt)}`)
     }
     const aiModelOpen = ref(false)
@@ -50,6 +52,7 @@
             <div class="flex items-center grow">
                 <!-- Search Input -->
                 <form
+                    id="top-search-form"
                     class="relative flex items-center"
                     action="/products"
                     @submit.prevent="onSearchSubmit"
