@@ -8,6 +8,10 @@ use App\Models\Product;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Class ProductDelete used to delete a product.
+ * @package App\GraphQL\Mutations\Admin
+ */
 final readonly class ProductDelete
 {
     /** @param  array{}  $args */

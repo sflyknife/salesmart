@@ -8,8 +8,11 @@ use App\Models\AuditTrail;
 use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\UnauthorizedException;
 
+/**
+ * Class CategoryDelete used to delete a category.
+ * @package App\GraphQL\Mutations\Admin
+ */
 final readonly class CategoryDelete
 {
     /** @param  array{}  $args */
@@ -17,16 +20,6 @@ final readonly class CategoryDelete
     {
         $id = $args['id'];
         $user = Auth::user();
-        // if ($user->can('delete', Category::class)) {
-        //     $category = Category::find($id);
-        //     if ($category) {
-        //         $category->delete();
-        //         return true;
-        //     }
-        // }
-        if ($user->role->key !== 'admin') {
-            throw new UnauthorizedException('You are not authorized to delete categories');
-        }
 
         /** @var Category $category */
         $category = Category::find($id);

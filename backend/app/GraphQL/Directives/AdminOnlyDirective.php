@@ -12,10 +12,12 @@ use Nuwave\Lighthouse\Schema\Values\FieldValue;
 use Nuwave\Lighthouse\Support\Contracts\FieldMiddleware;
 use Nuwave\Lighthouse\Support\Contracts\GraphQLContext;
 
+/**
+ * Class AdminOnlyDirective used to allow only admin users to access the field.
+ * @package App\GraphQL\Directives
+ */
 final class AdminOnlyDirective extends BaseDirective implements FieldMiddleware
 {
-    // TODO implement the directive https://lighthouse-php.com/master/custom-directives/getting-started.html
-
     public static function definition(): string
     {
         return /** @lang GraphQL */ <<<'GRAPHQL'

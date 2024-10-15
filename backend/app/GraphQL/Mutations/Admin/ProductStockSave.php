@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace App\GraphQL\Mutations\Admin;
 
 use App\Models\ProductStock;
-use App\Models\User;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\UnauthorizedException;
 
+/**
+ * Class ProductStockSave used to create/update a product stock.
+ * @package App\GraphQL\Mutations\Admin
+ */
 final readonly class ProductStockSave
 {
     /** @param  array{}  $args */

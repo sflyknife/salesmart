@@ -12,6 +12,10 @@ use App\Services\IAIServiceProvider;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Class ProductAICreate used to create a product using AI.
+ * @package App\GraphQL\Mutations\Admin
+ */
 final readonly class ProductAICreate
 {
     /** @param  array{}  $args */
@@ -24,6 +28,8 @@ final readonly class ProductAICreate
         $existingCategories = Category::all()->sortBy('sort_order')
             ->take(20)
             ->pluck('title')->toArray();
+
+        // Structure the prompt to get a JSON response from AI
 
         $prompt = "Use the following information to create a new product.";
         $prompt .= "Try to extra or suggest title, description, original price, catetgory, and optional sale price.";
@@ -41,7 +47,9 @@ final readonly class ProductAICreate
         );
 
 
+        // Call the AI service to get the results
         $output = $model === 'accurate' ? $aiService->getAccurateModelResults($aiPrompt) : $aiService->getFastModelResults($aiPrompt);
+
         logger('Prompt', ['prompt' => $prompt, 'output' => $output]);
 
         if (empty($output->content)) {
@@ -59,6 +67,8 @@ final readonly class ProductAICreate
         }
 
         DB::beginTransaction();
+
+        // Create the product
 
         /** @var Product|null $product */
         $product = null;
@@ -79,6 +89,7 @@ final readonly class ProductAICreate
                 'sale_price'  => $obj->salePrice ?? null,
                 'on_sale'     => ($obj->salePrice ?? false) ? true : false,
             ]);
+
             $product->categories()->attach($category->id);
             $product->save();
             DB::commit();

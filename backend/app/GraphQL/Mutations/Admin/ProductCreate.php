@@ -9,6 +9,10 @@ use App\Models\Product;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Class ProductCreate used to create a product.
+ * @package App\GraphQL\Mutations\Admin
+ */
 final readonly class ProductCreate
 {
     /** @param  array{}  $args */
