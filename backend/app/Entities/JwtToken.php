@@ -2,21 +2,53 @@
 
 namespace App\Entities;
 
+use DomainException;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 use InvalidArgumentException;
 
+/**
+ * Class JwtToken The entity class for the JWT token.
+ * @package App\Entities
+ */
 class JwtToken
 {
+    /**
+     * @var string $alg The algorithm used to sign the token.
+     */
     protected string $alg;
+
+    /**
+     * @var string $typ The type of the token.
+     */
     protected string $typ;
+
+    /**
+     * @var array $payload The payload of the token.
+     */
     protected array $payload;
 
+    /**
+     * @var int $accessTokenTtl The access token time to live.
+     */
     protected $accessTokenTtl;
+
+    /**
+     * @var int $refreshTokenTtl The refresh token time to live.
+     */
     protected $refreshTokenTtl;
 
+    /**
+     * Create a new class instance.
+     * @param string $sub  The subject of the token.
+     * @param array $scopes The scopes of the token.
+     * @throws InvalidArgumentException If the JWT_ALG environment variable is not set.
+     */
     public function __construct(
         string $sub,
+        /**
+         * @var array $scopes The scopes of the token.
+         */
         protected array $scopes = [],
     ) {
         $this->alg = env('JWT_ALG', 'HS256');
@@ -77,6 +109,11 @@ class JwtToken
         return json_encode($this->getHeader()) . '.' . json_encode($this->getPayload());
     }
 
+
+    /**
+     * Refresh the token
+     * @return static  The refreshed token
+     */
     public function refresh(): static
     {
         $time = time();
@@ -85,6 +122,10 @@ class JwtToken
         return $this;
     }
 
+    /**
+     * Generate an access token
+     * @return string The access token
+     */
     public function generateAccessToken(): string
     {
         $payload = $this->getPayload();
@@ -92,6 +133,10 @@ class JwtToken
         return JWT::encode($payload, env('JWT_SECRET'), $this->alg);
     }
 
+    /**
+     * Generate a refresh token based on the current token
+     * @return string The refresh token
+     */
     public function generateRefreshToken(): string
     {
         $payload = $this->getPayload();
