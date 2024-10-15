@@ -4,6 +4,7 @@ export default {
     content: ['src/**/*.vue', 'src/*.ts', 'src/*.vue', 'src/**/*.ts'],
     theme: {
         extend: {
+            // Customise the theme colours
             colors: {
                 primary: {
                     50: '#F1F8E9',
@@ -45,6 +46,7 @@ export default {
                 'high-tech': '#E6E8EB',
                 'off-white': '#F1F8E9',
             },
+            // animations
             keyframes: {
                 'dash-x': {
                     '0%': {
@@ -72,6 +74,12 @@ export default {
             animation: {
                 'dash-x': 'dash-x 3s ease-in-out infinite',
                 wiggle: 'wiggle 1s ease-in-out infinite',
+            },
+        },
+        container: {
+            padding: {
+                DEFAULT: '0rem',
+                lg: '1rem',
             },
         },
     },
