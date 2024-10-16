@@ -2,7 +2,11 @@
     import { mdiCreationOutline, mdiMagnify } from '@mdi/js'
     import SvgIcon from '../SvgIcon.vue'
 
-    defineProps<{
+    const props = defineProps<{
+        initialSearchString?: string
+        initialCategory?: string
+        initialType?: 'fast' | 'ai'
+        fetching?: boolean
         fastSearchPlaceholder?: string
         aiSearchPlaceholder?: string
         submitting?: boolean
@@ -16,13 +20,14 @@
                 type: 'fast' | 'ai'
             },
         ]
+        tabChange: ['fast' | 'ai']
     }>()
 
-    const activeTab = shallowRef<'fast' | 'ai'>('fast')
+    const activeTab = shallowRef<'fast' | 'ai'>(props.initialType ?? 'fast')
 
     const params = shallowReactive({
-        searchString: '',
-        category: '',
+        searchString: props.initialSearchString ?? '',
+        category: props.initialCategory ?? '',
     })
 
     const messageStore = useMessageStore()
@@ -64,6 +69,9 @@
             type: activeTab.value,
         })
     }
+    watch(activeTab, () => {
+        emit('tabChange', activeTab.value)
+    })
 </script>
 <template>
     <LayoutTabs

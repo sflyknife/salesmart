@@ -97,7 +97,7 @@
     @apply text-secondary-500 dark:text-secondary-400;
 }
 .label-ai {
-    @apply text-ai-800 dark:text-ai-400;
+    @apply text-ai-500 dark:text-ai-400;
 }
 .label-warning {
     @apply text-yellow-500 dark:text-yellow-400;

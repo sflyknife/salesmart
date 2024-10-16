@@ -29,7 +29,7 @@
 </script>
 <template>
     <ClientOnly>
-        <NuxtLink to="/dashboard" class="link-primary block relative">
+        <NuxtLink to="/dashboard" class="link-primary block relative group">
             <SvgIcon class="inline-block" :icon="mdiBell" />
             <span
                 v-if="data?.me.unreadNotificationCount"
@@ -37,6 +37,14 @@
             >
                 {{ data?.me.unreadNotificationCount }}
             </span>
+            <WidgetsTooltip position="bottom">
+                Notifications
+                {{
+                    data?.me.unreadNotificationCount
+                        ? `(${data?.me.unreadNotificationCount})`
+                        : ''
+                }}</WidgetsTooltip
+            >
         </NuxtLink>
     </ClientOnly>
 </template>

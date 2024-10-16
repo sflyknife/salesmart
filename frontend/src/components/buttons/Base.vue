@@ -7,12 +7,16 @@
             variant?: 'primary' | 'secondary' | 'ai' | 'danger' | 'warning'
             size?: 'sm' | 'md' | 'lg'
             rounded?: boolean
+            tooltip?: string
+            tooltipPosition?: 'top' | 'right' | 'bottom' | 'left'
         }>(),
         {
             loading: false,
             variant: 'primary',
             size: 'md',
             rounded: true,
+            tooltip: undefined,
+            tooltipPosition: 'bottom',
         },
     )
 </script>
@@ -27,7 +31,7 @@
             'px-4 py-2 text-base': size === 'md' || !size,
             'px-2 py-1 text-sm': size === 'sm',
             'px-6 py-3 text-lg': size === 'lg',
-            relative: loading,
+            relative: loading || 'tooltip',
             rounded,
         }"
         :disabled="loading"
@@ -39,5 +43,12 @@
         >
             <SvgIcon :icon="mdiLoading" :size="size" class="animate-spin" />
         </div>
+        <WidgetsTooltip
+            v-if="tooltip"
+            :position="tooltipPosition"
+            :variant="variant"
+        >
+            {{ tooltip }}
+        </WidgetsTooltip>
     </button>
 </template>

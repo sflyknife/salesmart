@@ -42,7 +42,7 @@
 </script>
 <template>
     <div class="w-dvw h-dvh flex flex-col overflow-x-hidden overflow-y-auto">
-        <LayoutTopNav />
+        <LayoutTopNav class="sticky top-0 z-10" />
         <div class="grow">
             <NuxtPage />
         </div>
