@@ -11,7 +11,7 @@ class GraphQLEndpointTest extends TestCase
     /**
      * A basic feature test example.
      */
-    public function test_example(): void
+    public function test_endpoint(): void
     {
         $response = $this->get('/graphql');
 
