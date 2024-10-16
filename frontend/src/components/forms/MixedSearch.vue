@@ -1,15 +1,77 @@
 <script setup lang="ts">
     import { mdiCreationOutline, mdiMagnify } from '@mdi/js'
+    import SvgIcon from '../SvgIcon.vue'
 
     defineProps<{
         fastSearchPlaceholder?: string
         aiSearchPlaceholder?: string
+        submitting?: boolean
     }>()
-    const searchString = shallowRef('')
+
+    const emit = defineEmits<{
+        search: [
+            data: {
+                searchString: string
+                category?: string
+                type: 'fast' | 'ai'
+            },
+        ]
+    }>()
+
+    const activeTab = shallowRef<'fast' | 'ai'>('fast')
+
+    const params = shallowReactive({
+        searchString: '',
+        category: '',
+    })
+
+    const messageStore = useMessageStore()
+
+    const onSubmit = () => {
+        if (!params.searchString) {
+            emit('search', {
+                searchString: '',
+                type: activeTab.value,
+            })
+            return
+        }
+
+        if (activeTab.value === 'ai') {
+            if (params.searchString.length <= 12) {
+                messageStore.fireToastMessage({
+                    message: 'Please describe your search in more detail',
+                    type: 'error',
+                })
+                return
+            }
+            emit('search', {
+                searchString: params.searchString,
+                type: activeTab.value,
+            })
+        } else {
+            emit('search', {
+                searchString: params.searchString,
+                category: '',
+                type: activeTab.value,
+            })
+        }
+    }
+
+    const onClear = () => {
+        params.searchString = ''
+        emit('search', {
+            searchString: '',
+            type: activeTab.value,
+        })
+    }
 </script>
 <template>
-    <LayoutTabs :tabs="[]" default-tab="fast">
-        <template #tabs="{ activeTab, setActiveTab }">
+    <LayoutTabs
+        v-model:active-tab="activeTab"
+        :tabs="[]"
+        :disabled="submitting"
+    >
+        <template #tabs="{ setActiveTab }">
             <div
                 class="px-3 py-1.5 mr-1"
                 :class="{
@@ -35,37 +97,78 @@
                 AI Search
             </div>
         </template>
-        <template #default="{ activeTab }">
-            <div
+        <template #default>
+            <form
                 class="p-4 rounded-b-lg rounded-tr-lg transition-colors"
                 :class="{
                     'pane-primary': activeTab === 'fast',
                     'pane-ai': activeTab === 'ai',
                 }"
+                name="product-search-form"
+                @submit.prevent="onSubmit"
             >
                 <div v-if="activeTab === 'fast'" class="flex">
-                    <ControlsInput
-                        v-model="searchString"
-                        class="rounded-l grow"
-                        :placeholder="
-                            fastSearchPlaceholder ??
-                            'Fast search, try typing a product name'
-                        "
-                    />
-                    <ControlsCategorySelect />
-                    <ButtonsBase class="rounded-r" :rounded="false">
+                    <div class="grow relative">
+                        <ControlsInput
+                            v-model="params.searchString"
+                            name="search-string"
+                            class="rounded-l w-full"
+                            :placeholder="
+                                fastSearchPlaceholder ??
+                                'Fast search, try typing a product name'
+                            "
+                        />
+                        <ButtonsInputClear
+                            v-if="params.searchString"
+                            class="absolute top-1/2 -translate-y-1/2 right-1"
+                            @click="onClear"
+                        />
+                    </div>
+                    <ClientOnly>
+                        <ControlsCategorySelect
+                            v-model="params.category"
+                            show-empty
+                        />
+                    </ClientOnly>
+                    <ButtonsBase
+                        class="rounded-r"
+                        :rounded="false"
+                        type="submit"
+                        :loading="submitting"
+                    >
                         Search
                     </ButtonsBase>
                 </div>
-                <div v-else-if="activeTab === 'ai'">
-                    <ControlsInput
-                        v-model="searchString"
+                <div v-else-if="activeTab === 'ai'" class="flex">
+                    <div class="grow relative">
+                        <ControlsInput
+                            v-model="params.searchString"
+                            variant="ai"
+                            name="search-string"
+                            class="rounded-l w-full"
+                            :placeholder="aiSearchPlaceholder ?? 'AI search'"
+                        />
+                        <ButtonsInputClear
+                            v-if="params.searchString"
+                            class="absolute top-1/2 -translate-y-1/2 right-1"
+                            @click="onClear"
+                        />
+                    </div>
+                    <ButtonsBase
+                        class="rounded-r leading-tight"
+                        :rounded="false"
                         variant="ai"
-                        class="rounded"
-                        :placeholder="aiSearchPlaceholder ?? 'AI search'"
-                    />
+                        type="submit"
+                        :loading="submitting"
+                    >
+                        <SvgIcon
+                            :icon="mdiCreationOutline"
+                            class="inline-block"
+                        />
+                        Search
+                    </ButtonsBase>
                 </div>
-            </div>
+            </form>
         </template>
     </LayoutTabs>
 </template>

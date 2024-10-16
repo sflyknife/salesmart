@@ -17,7 +17,7 @@
     <div
         class="border"
         :class="{
-            'px-1 text-sm': size === 'sm',
+            'px-1 py-1 text-sm': size === 'sm',
             'px-2 py-1.5': size === 'md' || !size,
             'px-3 py-2 text-lg': size === 'lg',
             'label-primary pane-primary box-primary':
@@ -31,14 +31,10 @@
     >
         {{ label }}
         <span
-            class="p-1 inline-block leading-0"
+            class="px-1 inline cursor-pointer align-baseline"
             @click="$emit('delete', props.value)"
         >
-            <SvgIcon
-                :icon="mdiClose"
-                class="inline-block leading-0"
-                :size="size"
-            />
+            <SvgIcon :icon="mdiClose" class="inline p-0" :size="size" />
         </span>
     </div>
 </template>

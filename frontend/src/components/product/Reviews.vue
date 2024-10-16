@@ -81,7 +81,7 @@
                             <span
                                 :style="{
                                     width: overallRating
-                                        ? `${((breakdown.count / overallRating) * 100).toFixed(4)}%`
+                                        ? `${((breakdown.count / (data?.product?.reviewSummary.count || 1)) * 100).toFixed(4)}%`
                                         : '0%',
                                 }"
                                 class="block bg-yellow-500 rounded h-full"

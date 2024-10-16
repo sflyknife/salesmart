@@ -5,12 +5,13 @@
         variant?: 'primary' | 'secondary'
         error?: string | boolean
         borderless?: boolean
+        showEmpty?: boolean
     }>()
 
     const { data, fetching } = useCategoriesQuery({
         requestPolicy: 'cache-and-network',
     })
-    const value = defineModel<number>()
+    const value = defineModel<number | string>()
     const onChange = (e: Event) => {
         const target = e.target as HTMLSelectElement
         if (target.value) {
@@ -33,12 +34,16 @@
     >
         <option v-if="fetching" disabled>Loading...</option>
         <template v-else>
-            <option v-if="!value" value="">Select Category</option>
+            <option v-if="!value || showEmpty" value="">Select Category</option>
             <option
                 v-for="category in data?.categories.data"
                 :key="category.id"
                 :value="category.id"
-                :selected="category.id === value"
+                :selected="
+                    typeof value === 'string'
+                        ? category.slug === value
+                        : category.id === value
+                "
             >
                 {{ category.title }}
             </option>

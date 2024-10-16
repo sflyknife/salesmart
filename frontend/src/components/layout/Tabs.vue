@@ -2,6 +2,7 @@
     const props = defineProps<{
         tabs: T[]
         defaultTab?: string
+        disabled?: boolean
     }>()
     const activeTab = defineModel<string | null>('activeTab', { default: null })
 
@@ -10,6 +11,9 @@
     }
 
     const setActiveTab = (tab: string) => {
+        if (props.disabled) {
+            return
+        }
         activeTab.value = tab
     }
 </script>

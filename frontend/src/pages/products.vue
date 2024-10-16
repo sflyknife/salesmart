@@ -117,7 +117,7 @@
     <div class="h-full pane">
         <div class="container mx-auto flex flex-col h-full">
             <h1 class="text-2xl font-medium py-8">Browse all Products</h1>
-            <FormsMixedSearch />
+            <FormsMixedSearchWithTags />
             <form class="flex" @submit.prevent="doSearch">
                 <div class="grow relative">
                     <ControlsInput
