@@ -19,20 +19,20 @@
     }
     const options = computed(() => {
         return data.value?.adminRoles?.data.filter((role) =>
-            props.staffOnly ? !['admin', 'customer'].includes(role.key) : true,
+            props.staffOnly ? !['customer'].includes(role.key) : true,
         )
     })
     value.value = options.value?.[0]?.id ?? 0
 </script>
 <template>
-    <ControlsSelect @change="onChange">
+    <ControlsSelect :model-value="String(value)" @change="onChange">
         <option v-if="fetching" disabled>Loading...</option>
         <template v-else>
             <option
                 v-for="role in options"
                 :key="role.id"
                 :value="role.id"
-                :selected="role.id === value"
+                :selected="String(role.id) === String(value)"
             >
                 {{ role.title }}
             </option>

@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Auth;
  * @property int $price
  * @property int|null $sale_price
  * @property bool $on_sale
+ * @property string|null $meta_description
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Category> $categories
  * @property-read int|null $categories_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Image> $images
@@ -68,6 +69,7 @@ class Product extends Model
         'on_sale',
         'primary_image_id',
         'sort_order',
+        'meta_description',
     ];
 
     public static function boot()
@@ -134,5 +136,10 @@ class Product extends Model
     public function reviews()
     {
         return $this->hasMany(ProductReview::class);
+    }
+
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class);
     }
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { mdiMinus, mdiPlus, mdiSaleOutline } from '@mdi/js'
+    import { mdiChatQuestion, mdiMinus, mdiPlus, mdiSaleOutline } from '@mdi/js'
     import { useProductQuery } from '~~/graphql/queries/product.hook'
     const route = useRoute()
     const slug = route.params.slug as string
@@ -13,6 +13,9 @@
         },
         requestPolicy: 'cache-and-network',
     })
+    const enquiryModalOpen = ref(false)
+
+    const getAssetUrl = useGetAssetUrl()
 
     if (!data.value?.product) {
         throw createError({
@@ -22,6 +25,35 @@
     }
     useHead({
         title: data.value.product.title,
+        meta: [
+            {
+                hid: 'description',
+                name: 'description',
+                content: data.value.product.metaDescription,
+            },
+            {
+                hid: 'keywords',
+                name: 'keywords',
+                content: data.value.product.tags.map((t) => t.title).join(', '),
+            },
+            {
+                hid: 'og:title',
+                property: 'og:title',
+                content: data.value.product.title,
+            },
+            {
+                hid: 'og:description',
+                property: 'og:description',
+                content: data.value.product.metaDescription,
+            },
+            {
+                hid: 'og:image',
+                property: 'og:image',
+                content: data.value.product.primaryImage?.path
+                    ? getAssetUrl.value(data.value.product.primaryImage.path)
+                    : '',
+            },
+        ],
     })
 
     const primaryCategory = computed(() => {
@@ -143,11 +175,18 @@
                                 />
                                 <ButtonsBase
                                     :rounded="false"
-                                    class="rounded-r"
                                     @click="addToCart"
                                 >
                                     Add to Cart
                                 </ButtonsBase>
+                                <ButtonsIcon
+                                    variant="ai"
+                                    :rounded="false"
+                                    class="rounded-r"
+                                    :icon="mdiChatQuestion"
+                                    tooltip="Your virtual assistant is here to help you with any questions you have about this product."
+                                    @click="enquiryModalOpen = true"
+                                />
                             </div>
                         </div>
                     </div>
@@ -164,6 +203,10 @@
             </div>
             <ClientOnly>
                 <ProductReviews :slug="data.product.slug" />
+                <DialogsAIProductEnquiry
+                    v-model="enquiryModalOpen"
+                    :product="data.product"
+                />
             </ClientOnly>
         </div>
     </div>

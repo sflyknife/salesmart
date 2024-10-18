@@ -8,6 +8,7 @@
             | 'warning'
             | 'danger'
         position?: 'top' | 'right' | 'bottom' | 'left'
+        alignment?: 'start' | 'center' | 'end'
     }>()
 </script>
 <template>
@@ -23,10 +24,17 @@
                 position === 'right' || !position,
             'right-full top-1/2 -translate-x-2 -translate-y-1/2':
                 position === 'left',
-            'top-full left-1/2 -translate-x-1/2 translate-y-2':
-                position === 'bottom',
-            'bottom-full left-1/2 -translate-x-1/2 -translate-y-2':
-                position === 'top',
+            'top-full translate-y-2': position === 'bottom',
+            'bottom-full -translate-y-2': position === 'top',
+            '-translate-x-1/2':
+                (alignment === 'center' || !alignment) &&
+                (position === 'top' || position === 'bottom'),
+            'left-0':
+                alignment === 'start' &&
+                (position === 'top' || position === 'bottom'),
+            'right-0':
+                alignment === 'end' &&
+                (position === 'top' || position === 'bottom'),
         }"
     >
         <slot />

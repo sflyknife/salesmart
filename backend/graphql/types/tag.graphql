@@ -1,0 +1,6 @@
+## Auto generated at 2024-10-18 08:21:13
+type Tag {
+    id: Int!
+    title: String!
+    slug: String!
+}

@@ -1,0 +1,14 @@
+type ProductEnquiryResponse {
+  enquiry: String!
+  error: String
+  response: String
+}
+
+input ProductEnquiryInput {
+  slug: String!
+  enquiry: String!
+}
+
+extend type Query {
+  productEnquiry(input: ProductEnquiryInput!): ProductEnquiryResponse!
+}
