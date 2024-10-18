@@ -37,6 +37,7 @@ jobs:
         run: |
           pnpm install
           pnpm codegen
+          touch index.html
       - name: Build
         working-directory: frontend
         run: |
