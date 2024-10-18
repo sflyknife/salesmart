@@ -33,7 +33,8 @@
         const seriesName = data.value?.adminReportAI.seriesName || 'Value'
 
         const isCurrencyValue =
-            data.value?.adminReportAI.reportType.includes('amount')
+            data.value?.adminReportAI.reportType.includes('amount') ||
+            data.value?.adminReportAI.reportType.includes('revenue')
 
         const plugins = isCurrencyValue
             ? {
@@ -66,11 +67,7 @@
                     ticks: {
                         color,
                         callback: (value: number) => {
-                            if (
-                                data.value?.adminReportAI.reportType.includes(
-                                    'amount',
-                                )
-                            ) {
+                            if (isCurrencyValue) {
                                 return formatCurrency(value as number)
                             }
                             return value
@@ -240,6 +237,7 @@
                     <ul class="list-disc pl-8">
                         <li>Best sellers of this year</li>
                         <li>Top customers by order amount</li>
+                        <li>Weekly revenue trent</li>
                         <li>
                             Most popular products by customers' reviews for the
                             last 3 months
@@ -252,6 +250,10 @@
                     </ul>
                 </div>
             </TransitionsFadeInOut>
+            <div v-if="data?.adminReportAI?.entries.length === 0">
+                Oops, it looks like there are no data to display for this. Try
+                to describe the report in a different way.
+            </div>
             <canvas
                 v-if="chartData"
                 ref="chartRef"

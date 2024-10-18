@@ -20,15 +20,26 @@ class RevenueReportService implements IReportService
         $sql = $this->getAggregateSQL($reportType, $startTimestamp, $endTimestamp);
 
         $sql .= match($sort) {
-            'asc'   => ' ORDER BY "value" ASC',
-            'desc'  => ' ORDER BY "value" DESC',
+            'asc'   => ' ORDER BY "label" ASC',
+            'desc'  => ' ORDER BY "label" DESC',
             default => throw new \InvalidArgumentException('Invalid sort order'),
         };
 
-        $sql .= ' LIMIT 12';
+        $sql .= ' LIMIT 100';
         logger()->debug('SQL: ', ['sql' => $sql]);
 
         $results = DB::select($sql);
+        // Format labels
+        $results = array_map(function ($result) use ($reportType) {
+            $result->label = match($reportType) {
+                'revenue.monthly'   => Carbon::parse($result->label)->format('F Y'),
+                'revenue.yearly'    => Carbon::parse($result->label)->format('Y'),
+                'revenue.quarterly' => Carbon::parse($result->label)->format('F Y'),
+                'revenue.weekly'    => Carbon::parse($result->label)->format('d M Y'),
+                default             => throw new \InvalidArgumentException('Invalid report type'),
+            };
+            return $result;
+        }, $results);
         return $results;
     }
 

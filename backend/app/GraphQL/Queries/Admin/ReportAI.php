@@ -6,10 +6,13 @@ namespace App\GraphQL\Queries\Admin;
 
 use App\Entities\AIPrompt;
 use App\Models\User;
+use App\Services\CategoryReportService;
 use App\Services\CustomerReportService;
 use App\Services\IAIServiceProvider;
 use App\Services\IReportService;
+use App\Services\OrderReportService;
 use App\Services\ProductReportService;
+use App\Services\RevenueReportService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
@@ -23,15 +26,15 @@ final readonly class ReportAI
 
         /** @var User $user */
         $user = Auth::user();
-        $promptInput = $args['prompt'];
+        $promptInput = trim($args['prompt']);
 
         // Supported reports
         $supportedReports = [
-            'product.sales-quantity', 'product.sale-amount', 'product.reviews',
-            'category.sales-quantity', 'category.sale-amount',
             'revenue.monthly', 'revenue.yearly', 'revenue.quarterly', 'revenue.weekly',
             'customer.sales-quantity', 'customer.sale-amount',
-            'orders.quantity', 'orders.amount',
+            'sales.quantity-[monthly,yearly,weekly]', 'sales.amount-[monthly,yearly,weekly]',
+            'product.sales-quantity', 'product.sale-amount', 'product.reviews',
+            'category.sales-quantity', 'category.sale-amount',
         ];
 
         // Supported chart types
@@ -68,6 +71,7 @@ final readonly class ReportAI
         $dateStart = Carbon::now()->subYear(1)->format('Y-m-d H:i:s');
         $dateEnd = Carbon::now()->format('Y-m-d H:i:s');
         $seriesName = 'Value';
+        $reportType = null;
 
         logger('AI Report Response: ', ['response' => $response]);
         try {
@@ -93,8 +97,15 @@ final readonly class ReportAI
             $service = match($reportType) {
                 'product.sales-quantity', 'product.sale-amount', 'product.reviews' => App::make(ProductReportService::class),
                 'customer.sales-quantity', 'customer.sale-amount' => App::make(CustomerReportService::class),
-                default => throw new \Exception('Invalid report type'),
+                'revenue.monthly', 'revenue.yearly', 'revenue.quarterly', 'revenue.weekly' => App::make(RevenueReportService::class),
+                'category.sales-quantity', 'category.sale-amount' => App::make(CategoryReportService::class),
+                default => str_starts_with($reportType, 'sales.') ? App::make(OrderReportService::class) : null,
             };
+
+            if (!$service) {
+                $error = 'The report type is not supported.';
+                throw new \Exception($error);
+            }
 
             $entries = $service->generateReport($reportType, $dateStart, $dateEnd, $sortOrder);
             $seriesName = $service->getSeriesName($reportType);
