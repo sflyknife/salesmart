@@ -40,7 +40,7 @@ jobs:
       - name: Build
         run: |
           pnpm run build
-          cp -R frontend/.output ./output
+          cp -R frontend/.output .output
         
 
       - name: Build And Deploy
