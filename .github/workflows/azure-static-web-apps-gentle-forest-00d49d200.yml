@@ -37,11 +37,11 @@ jobs:
         run: |
           pnpm install
           pnpm codegen
-          touch index.html
       - name: Build
         working-directory: frontend
         run: |
-          npx nuxi build --preset=azure_functions
+          touch index.html
+          npx nuxi build --preset=azure
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
