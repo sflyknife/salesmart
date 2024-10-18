@@ -169,11 +169,12 @@
                 </button>
                 <ButtonsIcon
                     :icon="mdiCreationOutline"
-                    :disabled="!search || search.length < 12"
                     :rounded="false"
                     class="rounded-r-lg px-3"
                     variant="ai"
                     :loading="aiFetching"
+                    tooltip="AI Search. Try to describe the order you want to search for, eg: Orders from greater than $100"
+                    tooltip-alignment="end"
                     @click="checkAndSearch"
                 />
                 <span @click="clearSearch"></span>

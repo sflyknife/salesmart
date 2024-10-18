@@ -10,6 +10,7 @@
             rounded?: boolean
             tooltip?: string
             tooltipPosition?: 'top' | 'right' | 'bottom' | 'left'
+            tooltipAlignment?: 'start' | 'center' | 'end'
         }>(),
         {
             loading: false,
@@ -18,6 +19,7 @@
             rounded: true,
             tooltip: undefined,
             tooltipPosition: 'bottom',
+            tooltipAlignment: 'center',
         },
     )
 </script>
@@ -49,6 +51,7 @@
             v-if="tooltip"
             :position="tooltipPosition"
             :variant="variant"
+            :alignment="tooltipAlignment"
         >
             {{ tooltip }}
         </WidgetsTooltip>
