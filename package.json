@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "pnpm --filter sale-smart dev",
+    "build": "pnpm --filter sale-smart build",
     "postinstall": "husky",
     "codegen": "pnpm --filter sale-smart codegen"
   },
