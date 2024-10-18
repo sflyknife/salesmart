@@ -1,15 +1,14 @@
 #!/bin/bash
 
-touch success.txt
-cp /home/site/ext/composer.phar /usr/local/bin/composer
 cp /home/site/wwwroot/nginx_config /etc/nginx/sites-available/default
 
 cd "$(dirname "$0")"
 
 
-compose install
 rm -rf .env
 cp env.example .env
+
+# composer install
 php artisan migrate
 
 # Clear caches
