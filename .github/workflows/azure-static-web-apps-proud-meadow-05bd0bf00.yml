@@ -41,6 +41,7 @@ jobs:
         run: |
           pnpm run build
           cp -R frontend/.output .output
+          cp frontend/staticwebapp.config.json staticwebapp.config.json
         
 
       - name: Build And Deploy
