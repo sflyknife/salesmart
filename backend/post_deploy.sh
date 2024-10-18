@@ -3,7 +3,7 @@ cd "$(dirname "$0")"
 
 compose install
 rm -rf .env
-cp .env.example .env
+cp env.example .env
 php artisan migrate
 
 # Clear caches

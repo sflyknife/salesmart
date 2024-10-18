@@ -34,7 +34,7 @@
 3. Setup environment variables
     1. Backend
     ```bash
-        cp .env.example .env    # Modify the environment variables in .env
+        cp env.example .env    # Modify the environment variables in .env
         php artisan key:generate
         php artisan migrate
     ```
