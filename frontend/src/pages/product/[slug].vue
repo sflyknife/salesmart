@@ -14,6 +14,8 @@
         requestPolicy: 'cache-and-network',
     })
 
+    const getAssetUrl = useGetAssetUrl()
+
     if (!data.value?.product) {
         throw createError({
             statusCode: 404,
@@ -22,6 +24,35 @@
     }
     useHead({
         title: data.value.product.title,
+        meta: [
+            {
+                hid: 'description',
+                name: 'description',
+                content: data.value.product.metaDescription,
+            },
+            {
+                hid: 'keywords',
+                name: 'keywords',
+                content: data.value.product.tags.map((t) => t.title).join(', '),
+            },
+            {
+                hid: 'og:title',
+                property: 'og:title',
+                content: data.value.product.title,
+            },
+            {
+                hid: 'og:description',
+                property: 'og:description',
+                content: data.value.product.metaDescription,
+            },
+            {
+                hid: 'og:image',
+                property: 'og:image',
+                content: data.value.product.primaryImage?.path
+                    ? getAssetUrl.value(data.value.product.primaryImage.path)
+                    : '',
+            },
+        ],
     })
 
     const primaryCategory = computed(() => {

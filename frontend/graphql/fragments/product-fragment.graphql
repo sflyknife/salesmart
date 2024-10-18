@@ -6,6 +6,11 @@ fragment ProductFragment on Product {
     onSale
     salePrice
     slug
+    metaDescription
+    tags {
+        id
+        title
+    }
     primaryImage {
         id
         path

@@ -4,6 +4,7 @@ type Product {
   title: String!
   slug: String!
   description: String!
+  metaDescription: String @rename(attribute: "meta_description")
   price: Int!
   salePrice: Int @rename(attribute: "sale_price")
   onSale: Boolean! @rename(attribute: "on_sale")
@@ -18,6 +19,8 @@ type Product {
   reviews: [ProductReview!]!
     @hasMany(type: "PAGINATOR")
     @orderBy(column: "created_at", direction: DESC)
+
+  tags: [Tag!]!
 
   reviewSummary: ProductReviewSummary!
     @field(resolver: "App\\GraphQL\\Types\\Product\\ReviewSummaryField")
