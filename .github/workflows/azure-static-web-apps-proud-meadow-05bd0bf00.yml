@@ -38,10 +38,11 @@ jobs:
           pnpm install
           pnpm codegen
       - name: Build
+        working-directory: frontend
         run: |
-          pnpm run build
-          cp -R frontend/.output .output
-          cp frontend/staticwebapp.config.json staticwebapp.config.json
+          npx nuxi build --preset=azure
+          cp -R .output ../.output
+          cp staticwebapp.config.json ../staticwebapp.config.json
         
 
       - name: Build And Deploy
