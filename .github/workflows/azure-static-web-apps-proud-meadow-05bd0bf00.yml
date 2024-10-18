@@ -17,6 +17,11 @@ jobs:
     name: Build and Deploy Job
     env:
       PNPM_VERSION: 9.3.0
+      VITE_GRAPHQL_ENDPOINT: ${{ vars.VITE_GRAPHQL_ENDPOINT }}
+      VITE_ASSET_URL: ${{ vars.VITE_ASSET_URL }}
+      VITE_STRIPE_PUBLIC_KEY: ${{ vars.VITE_STRIPE_PUBLIC_KEY }}
+      CODEGEN_INTROSPECTION_ENDPOINT: ${{ vars.CODEGEN_INTROSPECTION_ENDPOINT }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     strategy:
       matrix:
         node_version: ["20"]
