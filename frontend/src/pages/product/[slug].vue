@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { mdiMinus, mdiPlus, mdiSaleOutline } from '@mdi/js'
+    import { mdiChatQuestion, mdiMinus, mdiPlus, mdiSaleOutline } from '@mdi/js'
     import { useProductQuery } from '~~/graphql/queries/product.hook'
     const route = useRoute()
     const slug = route.params.slug as string
@@ -13,6 +13,7 @@
         },
         requestPolicy: 'cache-and-network',
     })
+    const enquiryModalOpen = ref(false)
 
     const getAssetUrl = useGetAssetUrl()
 
@@ -174,11 +175,18 @@
                                 />
                                 <ButtonsBase
                                     :rounded="false"
-                                    class="rounded-r"
                                     @click="addToCart"
                                 >
                                     Add to Cart
                                 </ButtonsBase>
+                                <ButtonsIcon
+                                    variant="ai"
+                                    :rounded="false"
+                                    class="rounded-r"
+                                    :icon="mdiChatQuestion"
+                                    tooltip="Your virtual assistant is here to help you with any questions you have about this product."
+                                    @click="enquiryModalOpen = true"
+                                />
                             </div>
                         </div>
                     </div>
@@ -195,6 +203,10 @@
             </div>
             <ClientOnly>
                 <ProductReviews :slug="data.product.slug" />
+                <DialogsAIProductEnquiry
+                    v-model="enquiryModalOpen"
+                    :product="data.product"
+                />
             </ClientOnly>
         </div>
     </div>

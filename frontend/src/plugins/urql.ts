@@ -48,12 +48,12 @@ export default defineNuxtPlugin((nuxt) => {
             Profile: (data) => data.userId!.toString(),
             AIResponse: () => null,
             AIReportEntry: () => null,
+            ProductEnquiryResponse: () => null,
         },
         resolvers: {},
         storage: defaultStorage,
     }
     const cache = graphCacheExchange(cacheConfig)
-    console.log('config.app.GRAPHQL_ENDPOINT', config.app.GRAPHQL_ENDPOINT)
 
     const client = createClient({
         url: config.app.GRAPHQL_ENDPOINT,
