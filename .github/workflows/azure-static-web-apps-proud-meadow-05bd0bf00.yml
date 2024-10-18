@@ -45,8 +45,11 @@ jobs:
           pnpm codegen
           touch index.html
       - name: Build
+        working-directory: frontend
         run: |
-          npx nuxi build --preset=azure
+          npx nuxi build --preset=azure_functions
+          cp -r -a .output ../
+          cp staticwebapp.config.json ../
         
 
       - name: Build And Deploy

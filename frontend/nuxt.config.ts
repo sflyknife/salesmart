@@ -51,4 +51,7 @@ export default defineNuxtConfig({
             ssr: false,
         },
     },
+    nitro: {
+        preset: 'azure_functions',
+    },
 })
