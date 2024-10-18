@@ -4,10 +4,16 @@ on:
   push:
     branches:
       - main
+    paths:
+      - frontend/**
+      - .github/workflows/azure-static-web-apps-proud-meadow-05bd0bf00.yml
   pull_request:
     types: [opened, synchronize, reopened, closed]
     branches:
       - main
+    paths:
+      - frontend/**
+      - .github/workflows/azure-static-web-apps-proud-meadow-05bd0bf00.yml
 
 jobs:
   build_and_deploy_job:
@@ -39,11 +45,8 @@ jobs:
           pnpm codegen
           touch index.html
       - name: Build
-        working-directory: frontend
         run: |
           npx nuxi build --preset=azure
-          cp -R .output ../.output
-          cp staticwebapp.config.json ../staticwebapp.config.json
         
 
       - name: Build And Deploy
