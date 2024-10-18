@@ -50,6 +50,6 @@ jobs:
       - name: Run PHP unit tests
         run: |
           cd backend
-          cp .env.example .env
+          cp env.example .env
           php artisan key:generate
           php artisan test
