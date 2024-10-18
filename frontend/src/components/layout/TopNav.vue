@@ -1,9 +1,12 @@
 <script setup lang="ts">
     import {
         mdiAccount,
+        mdiAccountBadge,
         mdiCreation,
+        mdiLogout,
         mdiMagnify,
         mdiThemeLightDark,
+        mdiViewDashboard,
         mdiWeatherNight,
         mdiWeatherSunny,
     } from '@mdi/js'
@@ -11,13 +14,17 @@
     const themeStore = useThemeStore()
     const userStore = useUserStore()
     const searchString = ref('')
+    const route = useRoute()
+
     const onSearchSubmit = (event: Event) => {
         const search = (event.target as HTMLFormElement).search.value
         navigateTo(`/products?search=${encodeURIComponent(search)}`)
     }
-    const onAiSearch = (event: Event) => {
-        const prompt = (event.target as HTMLFormElement).search.value
-        navigateTo(`/products?ai-search=${encodeURIComponent(prompt)}`)
+    const onAiSearch = () => {
+        const prompt = (
+            document.getElementById('top-search-form') as HTMLFormElement
+        ).search.value
+        navigateTo(`/products?search=${encodeURIComponent(prompt)}&type=ai`)
     }
     const aiModelOpen = ref(false)
 </script>
@@ -33,7 +40,7 @@
             >
             <!-- theme toggle -->
             <div
-                class="px-4 cursor-pointer hover:text-secondary-300 transition-colors"
+                class="px-4 cursor-pointer hover:text-secondary-300 transition-colors relative group"
                 @click="themeStore.toggleTheme()"
             >
                 <SvgIcon
@@ -46,10 +53,13 @@
                     "
                     class="inline-block"
                 />
+                <WidgetsTooltip position="bottom">Toggle Theme</WidgetsTooltip>
             </div>
             <div class="flex items-center grow">
                 <!-- Search Input -->
                 <form
+                    v-if="route.name !== 'products'"
+                    id="top-search-form"
                     class="relative flex items-center"
                     action="/products"
                     @submit.prevent="onSearchSubmit"
@@ -62,16 +72,20 @@
                         name="search"
                     />
                     <!-- Normal Search Button -->
-                    <button class="button-primary px-3 py-2">
-                        <SvgIcon :icon="mdiMagnify" />
-                    </button>
-                    <button
-                        class="button-ai px-3 py-2 rounded-r-lg"
+                    <ButtonsIcon
+                        :icon="mdiMagnify"
+                        :rounded="false"
+                        tooltip="Fast search"
+                    />
+                    <ButtonsIcon
+                        :icon="mdiCreation"
                         type="button"
+                        variant="ai"
+                        class="rounded-r-lg"
+                        :rounded="false"
+                        tooltip="AI Search"
                         @click="onAiSearch"
-                    >
-                        <SvgIcon :icon="mdiCreation" />
-                    </button>
+                    />
                 </form>
                 <div class="grow"></div>
                 <div class="flex gap-6">
@@ -104,12 +118,59 @@
                         <div class="flex gap-2">
                             <ButtonsShoppingCart />
                             <ButtonsNotifications />
-                            <NuxtLink to="/dashboard" class="link-primary">
-                                <SvgIcon
-                                    class="inline-block"
-                                    :icon="mdiAccount"
-                                />
-                            </NuxtLink>
+                            <ClientOnly>
+                                <NuxtLink
+                                    class="block relative group label-primary"
+                                >
+                                    <SvgIcon
+                                        class="inline-block"
+                                        :icon="mdiAccount"
+                                    />
+                                    <ul
+                                        class="absolute box-primary border rounded pane-primary right-0 top-full hidden group-hover:block text-sm shadow-md"
+                                    >
+                                        <li class="box-primary border-b">
+                                            <NuxtLink
+                                                to="/dashboard/profile"
+                                                class="link-primary flex items-center w-full justify-end px-2 py-1.5"
+                                            >
+                                                Profile
+                                                <SvgIcon
+                                                    :icon="mdiAccountBadge"
+                                                    size="sm"
+                                                    class="ml-1.5"
+                                                />
+                                            </NuxtLink>
+                                        </li>
+                                        <li class="box-primary border-b">
+                                            <NuxtLink
+                                                to="/dashboard"
+                                                class="link-primary flex items-center w-full justify-end px-2 py-1.5"
+                                            >
+                                                Dashboard
+                                                <SvgIcon
+                                                    :icon="mdiViewDashboard"
+                                                    size="sm"
+                                                    class="ml-1.5"
+                                                />
+                                            </NuxtLink>
+                                        </li>
+                                        <li>
+                                            <div
+                                                class="link-primary flex items-center w-full justify-end px-2 py-1.5 cursor-pointer"
+                                                @click="userStore.logout()"
+                                            >
+                                                Logout
+                                                <SvgIcon
+                                                    :icon="mdiLogout"
+                                                    size="sm"
+                                                    class="ml-1.5"
+                                                />
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </NuxtLink>
+                            </ClientOnly>
                         </div>
                     </template>
                 </div>

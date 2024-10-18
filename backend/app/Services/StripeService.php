@@ -9,7 +9,7 @@ use Stripe\Stripe;
 use Stripe\StripeClient;
 use Stripe\StripeObject;
 
-class StripeService
+class StripeService implements IPaymentService
 {
     protected string $currency = 'nzd';
     protected StripeClient $client;
@@ -18,8 +18,10 @@ class StripeService
      */
     public function __construct()
     {
-        Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
-        $this->client = new StripeClient(env('STRIPE_SECRET_KEY'));
+
+        $apiKey = env('STRIPE_SECRET_KEY', 'foo');
+        Stripe::setApiKey($apiKey);
+        $this->client = new StripeClient($apiKey);
     }
 
     public function createPaymentIntent(int $amount): StripeObject

@@ -38,8 +38,7 @@
                             variant === 'primary' || !variant,
                         'text-secondary-500 dark:text-secondary-300':
                             variant === 'secondary',
-                        'text-accent-500 dark:text-accent-300':
-                            variant === 'ai',
+                        'text-ai-500 dark:text-ai-300': variant === 'ai',
                     }"
                 >
                     {{ product.title }}
@@ -61,17 +60,23 @@
                         <span class="label-primary"> Now </span>
                         <LabelsMoney
                             v-if="product.salePrice && product.onSale"
-                            class="font-semibold text-2xl label-primary"
+                            :variant="variant || 'primary'"
+                            class="font-semibold text-2xl"
                             :value="product.salePrice"
                         />
                         &nbsp; was
                     </template>
                     <LabelsMoney
                         :value="product.price"
+                        :variant="
+                            Boolean(!product.salePrice || !product.onSale)
+                                ? variant ?? 'primary'
+                                : undefined
+                        "
                         :class="{
                             'line-through font-medium':
                                 product.salePrice && product.onSale,
-                            'label-primary text-2xl font-bold':
+                            'text-2xl font-bold':
                                 !product.salePrice || !product.onSale,
                         }"
                     />

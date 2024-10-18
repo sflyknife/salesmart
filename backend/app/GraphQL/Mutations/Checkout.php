@@ -10,6 +10,7 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\ShippingMethod;
 use App\Models\Transaction;
+use App\Services\IPaymentService;
 use App\Services\NotificationService;
 use App\Services\StripeService;
 use Illuminate\Support\Facades\App;
@@ -137,8 +138,8 @@ final readonly class Checkout
                     ]),
                 ]);
             }
-            /** @var StripeService $service */
-            $service = App::make(StripeService::class);
+            /** @var IPaymentService $service */
+            $service = App::make(IPaymentService::class);
 
             $charge = $service->charge($orderTotal, $token, [
                 'order_number' => $orderNumber,
@@ -171,7 +172,7 @@ final readonly class Checkout
 
             DB::commit();
             return $order;
-        } catch(\Exception $e) {
+        } catch (\Exception $e) {
             DB::rollBack();
             if ($charge) {
                 $service->cancelCharge($charge->id);

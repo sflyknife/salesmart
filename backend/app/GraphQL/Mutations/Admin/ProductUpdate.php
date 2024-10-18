@@ -10,6 +10,10 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Class ProductUpdate used to update a product.
+ * @package App\GraphQL\Mutations\Admin
+ */
 final readonly class ProductUpdate
 {
     /** @param  array{}  $args */
@@ -27,17 +31,21 @@ final readonly class ProductUpdate
         try {
             $product->update($input);
 
+            // Replace the primary image
             if ($imageFile) {
                 $image = Image::createWithUploadedFile($imageFile, $user->id, $product);
                 if ($image) {
                     $product->primaryImage()->associate($image);
                 }
             }
+
+            // Update the categories
             $categories = $input['categories'] ?? null;
             if ($categories) {
                 $product->categories()->sync($categories);
             }
 
+            // Check if the product should be live
             $shouldLive = $input['live'] ?? null;
             if ($shouldLive) {
                 $product->live_at = now();

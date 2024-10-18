@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
 
-return new class () extends Migration {
+return new class extends Migration {
     protected array $permissions = [
         'user' => [
             'create',
@@ -36,17 +36,19 @@ return new class () extends Migration {
         });
 
         DB::table('roles')->insert([
-            'name'   => 'Administrator',
-            'key'    => 'admin',
-            'system' => true,
-        ], [
-            'name'   => 'Customer',
-            'key'    => 'customer',
-            'system' => true,
-        ], [
-            'name'   => 'Staff',
-            'key'    => 'staff',
-            'system' => false,
+            [
+                'name'   => 'Administrator',
+                'key'    => 'admin',
+                'system' => true,
+            ], [
+                'name'   => 'Customer',
+                'key'    => 'customer',
+                'system' => true,
+            ], [
+                'name'   => 'Staff',
+                'key'    => 'staff',
+                'system' => false,
+            ],
         ]);
 
         $admin = DB::table('roles')->where('key', 'admin')->first();
@@ -61,7 +63,10 @@ return new class () extends Migration {
                 ]);
 
                 if ($resource === 'product') {
-                    $staff->permissions()->attach([$permissionId]);
+                    DB::table('permission_role')->insert([
+                        'role_id'       => $staff->id,
+                        'permission_id' => $permissionId,
+                    ]);
                 }
             }
         }
@@ -78,7 +83,7 @@ return new class () extends Migration {
             'email_verified_at' => now(),
             'role_id'           => $admin->id,
         ]);
-        DB::table('user_profiles')->insertGetId([
+        DB::table('user_profiles')->insert([
             'user_id' => $userId,
         ]);
     }

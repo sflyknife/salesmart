@@ -38,7 +38,7 @@ final readonly class WarehouseCreate
         $warehouse->save();
 
         $imageFile = $input['image'];
-        if($imageFile) {
+        if ($imageFile) {
             $image = Image::createWithUploadedFile($imageFile, $user->id, $warehouse);
             $warehouse->image()->associate($image);
             $warehouse->save();

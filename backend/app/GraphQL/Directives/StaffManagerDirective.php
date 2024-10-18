@@ -12,10 +12,12 @@ use Nuwave\Lighthouse\Schema\Values\FieldValue;
 use Nuwave\Lighthouse\Support\Contracts\FieldMiddleware;
 use Nuwave\Lighthouse\Support\Contracts\GraphQLContext;
 
+/**
+ * Class StaffManagerDirective used to allow only staff managers to access the field.
+ * @package App\GraphQL\Directives
+ */
 final class StaffManagerDirective extends BaseDirective implements FieldMiddleware
 {
-    // TODO implement the directive https://lighthouse-php.com/master/custom-directives/getting-started.html
-
     public static function definition(): string
     {
         return /** @lang GraphQL */ <<<'GRAPHQL'

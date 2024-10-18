@@ -21,6 +21,7 @@ final readonly class Products
         $slugs = $input['slugs'] ?? [];
         $filters = $input['filters'] ?? null;
 
+        /** @var Builder */
         $query = Product::whereNotNull('live_at');
         if ($searchString) {
             $query = $query->where('title', 'ilike', "%$searchString%");
@@ -50,17 +51,6 @@ final readonly class Products
                             ->orWhere('title', 'ilike', "%$plural%");
                     }
                 })->take(10)->get();
-            }
-            if (isset($filters['suggestedProducts'])) {
-                $suggestedProducts = $filters['suggestedProducts'];
-                $query = $query->where(function (Builder $sub) use ($suggestedProducts) {
-                    foreach ($suggestedProducts as $suggestedProduct) {
-                        $singular = Str::singular($suggestedProduct);
-                        $plural = Str::plural($singular);
-                        $sub->orWhereLike('title', "%$singular%")
-                            ->orWhereLike('title', "%$plural%");
-                    }
-                });
             }
             if (isset($filters['minPriceInCents'])) {
                 $minPriceInCents = $filters['minPriceInCents'];
@@ -95,10 +85,28 @@ final readonly class Products
             if (isset($filters['onSale'])) {
                 $query = $query->where('on_sale', $filters['onSale']);
             }
+            $baseQuery = $query->clone();
 
-            if ($categories && $categories->count() > 0) {
+            if (isset($filters['suggestedProducts'])) {
+                $suggestedProducts = array_reduce($filters['suggestedProducts'], function ($carry, $item) {
+                    return array_merge($carry, explode(' ', $item));
+                }, []);
+
+                $suggestedProducts = array_unique($suggestedProducts);
+
+                $query = $query->where(function (Builder $sub) use ($suggestedProducts) {
+                    foreach ($suggestedProducts as $suggestedProduct) {
+                        $singular = Str::singular($suggestedProduct);
+                        $plural = Str::plural($singular);
+                        $sub->orWhereLike('title', "%$singular%")
+                            ->orWhereLike('title', "%$plural%");
+                    }
+                });
+            }
+
+            if ($categories && $categories->count() > 0 && !$baseQuery->exists()) {
                 logger('Enter categories scope??');
-                $query = $query->whereHas('categories', function ($query) use ($categories) {
+                $query = $baseQuery->whereHas('categories', function ($query) use ($categories) {
                     $query->whereIn('categories.id', $categories->pluck('id'));
                 });
             }

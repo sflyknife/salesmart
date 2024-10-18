@@ -1,6 +1,7 @@
 import dayjs from 'dayjs'
 import type { AISearchTag } from '~/types/searchTag'
 import { useAiQuery } from '~~/graphql/queries/ai-query.hook'
+import type { ProductSearchInput } from '~~/graphql/types'
 interface ProductSearchCriteria {
     suggestedProducts?: string[]
     minPriceInCents?: number
@@ -17,6 +18,7 @@ interface ProductSearchCriteria {
 export const useAIProductSearch = () => {
     const aiPrompt = shallowRef('')
     const tags = shallowRef<AISearchTag[]>([])
+    const productSearchInput = shallowRef<ProductSearchInput | null>(null)
 
     const { data, resume, fetching } = useAiQuery({
         variables: {
@@ -28,6 +30,10 @@ export const useAIProductSearch = () => {
     })
 
     const doSearch = (input: string) => {
+        if (!input?.trim()) {
+            tags.value = []
+            return
+        }
         const prompt =
             'Try to figure out what products the customer wants from the input >>>' +
             input +
@@ -51,10 +57,12 @@ export const useAIProductSearch = () => {
     watch(results, (criteria) => {
         if (!criteria) {
             tags.value = []
+            productSearchInput.value = null
             return
         }
 
         const newTags: AISearchTag[] = []
+        const productSearchFilter: ProductSearchInput['filters'] = {}
         if (criteria.suggestedProducts) {
             criteria.suggestedProducts.forEach((keyword) => {
                 newTags.push({
@@ -63,6 +71,7 @@ export const useAIProductSearch = () => {
                     label: keyword,
                 })
             })
+            productSearchFilter.suggestedProducts = criteria.suggestedProducts
         }
         if (criteria.minPriceInCents) {
             newTags.push({
@@ -70,6 +79,7 @@ export const useAIProductSearch = () => {
                 value: criteria.minPriceInCents.toString(),
                 label: 'Min Price ' + formatCurrency(criteria.minPriceInCents),
             })
+            productSearchFilter.minPriceInCents = criteria.minPriceInCents
         }
         if (criteria.maxPriceInCent) {
             newTags.push({
@@ -77,6 +87,7 @@ export const useAIProductSearch = () => {
                 value: criteria.maxPriceInCent.toString(),
                 label: 'Max Price ' + formatCurrency(criteria.maxPriceInCent),
             })
+            productSearchFilter.maxPriceInCents = criteria.maxPriceInCent
         }
         if (criteria.sortField) {
             newTags.push({
@@ -84,6 +95,7 @@ export const useAIProductSearch = () => {
                 value: criteria.sortField,
                 label: 'Sort By ' + criteria.sortField,
             })
+            productSearchFilter.sortBy = criteria.sortField
         }
 
         if (criteria.onSale) {
@@ -92,6 +104,7 @@ export const useAIProductSearch = () => {
                 value: 'true',
                 label: 'On Sale',
             })
+            productSearchFilter.onSale = criteria.onSale
         }
 
         if (criteria.inStock) {
@@ -110,6 +123,8 @@ export const useAIProductSearch = () => {
                     label: category,
                 })
             })
+
+            // productSearchFilter.categories = criteria.categories
         }
 
         if (criteria.startTimestamp) {
@@ -140,6 +155,9 @@ export const useAIProductSearch = () => {
             })
         }
         tags.value = newTags
+        productSearchInput.value = {
+            filters: productSearchFilter,
+        }
     })
 
     return {
@@ -147,5 +165,6 @@ export const useAIProductSearch = () => {
         doSearch,
         tags,
         fetching,
+        productSearchInput,
     }
 }

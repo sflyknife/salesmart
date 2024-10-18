@@ -11,6 +11,10 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Class OrderDeliver used to deliver an order.
+ * @package App\GraphQL\Mutations\Admin
+ */
 final readonly class OrderDeliver
 {
     /** @param  array{}  $args */
@@ -27,8 +31,10 @@ final readonly class OrderDeliver
         ]);
 
         DB::beginTransaction();
+        // Update the order status
         $order->status = 'delivered';
 
+        // Create an audit trail
         AuditTrail::create([
             'user_id'        => Auth::user()->id,
             'event'          => 'order:deliver',
@@ -40,8 +46,10 @@ final readonly class OrderDeliver
         ]);
 
         $order->save();
+        // Create a dispatch record
         $order->dispatches()->update(['status' => 'delivered', 'delivered_at' => now()]);
 
+        // Notify the user
         $notificationService->notifyOrderDelivered($order, $order->dispatches->first());
         DB::commit();
         return $order;

@@ -19,7 +19,7 @@
 </script>
 <template>
     <div
-        class="inline-block align-middle ring-1 transition-colors p-[1px]"
+        class="inline-block align-middle ring-1 transition-colors p-[1px] group"
         :class="{
             'w-12 h-6': size === 'sm',
             'w-16 h-8': size === 'md' || !size,
@@ -75,5 +75,8 @@
                 }"
             />
         </div>
+        <WidgetsTooltip position="bottom" :variant="variant">
+            {{ enabled ? 'Enabled' : 'Disabled' }}
+        </WidgetsTooltip>
     </div>
 </template>

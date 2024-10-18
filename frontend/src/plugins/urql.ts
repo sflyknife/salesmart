@@ -47,6 +47,7 @@ export default defineNuxtPlugin((nuxt) => {
         keys: {
             Profile: (data) => data.userId!.toString(),
             AIResponse: () => null,
+            AIReportEntry: () => null,
         },
         resolvers: {},
         storage: defaultStorage,

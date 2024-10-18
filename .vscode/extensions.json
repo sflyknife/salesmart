@@ -7,6 +7,7 @@
         "vue.volar",
         "graphql.vscode-graphql-syntax",
         "graphql.vscode-graphql",
-        "bmewburn.vscode-intelephense-client"
+        "bmewburn.vscode-intelephense-client",
+        "bradlc.vscode-tailwindcss"
     ]
 }

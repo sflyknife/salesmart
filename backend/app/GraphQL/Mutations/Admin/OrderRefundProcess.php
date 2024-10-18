@@ -14,6 +14,10 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Class OrderRefundProcess used to process an order refund.
+ * @package App\GraphQL\Mutations\Admin
+ */
 final readonly class OrderRefundProcess
 {
     /** @param  array{}  $args */
@@ -38,6 +42,7 @@ final readonly class OrderRefundProcess
             'withEmail' => true,
         ]);
 
+        // If the refund is declined, update the refund status and return the refunded items
         if (!$approved) {
             $orderRefund->status = 'declined';
             $orderRefund->notes = $input['notes'];
@@ -53,12 +58,14 @@ final readonly class OrderRefundProcess
             return $order;
         }
 
+        // If the refund is approved, create a refund transaction and refund the charge
         $transaction = $order->transactions()->where('type', 'charge')->firstOrFail();
         $orderRefund->status = 'approved';
         $orderRefund->notes = $input['notes'];
         $orderRefund->save();
         $user = Auth::user();
 
+        // Create a refund transaction
         $refundTransaction = new Transaction([
             'type'            => 'refund',
             'amount'          => $orderRefund->amount,
@@ -73,20 +80,24 @@ final readonly class OrderRefundProcess
 
         $refundTransaction->transactable()->associate($order);
         $refundTransaction->save();
+
         /** @var StripeService $stripeService */
         $stripeService = App::make(StripeService::class);
 
+        // Process the refund with Stripe
         $results = $stripeService->refundCharge($transaction->payment_id, $orderRefund->amount);
 
         logger('Refund created', ['refund' => $results]);
         DB::commit();
 
+        // Update the refund transaction with the results
         $refundTransaction->status = 'completed';
         $refundTransaction->payment_status = $results->status;
         $refundTransaction->data = json_encode($results);
         $refundTransaction->payment_id = $results->id;
         $refundTransaction->save();
 
+        // Update the order status
         $notificationService->notifyOrderRefundApproved($order, $orderRefund);
 
         DB::commit();

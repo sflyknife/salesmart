@@ -49,6 +49,7 @@
                 type="number"
                 name="stock"
                 min="0"
+                @blur="onSave"
             />
             <ButtonsIcon
                 :icon="mdiContentSaveEditOutline"

@@ -79,7 +79,7 @@ class Role extends Model
 
     public function getPermissionGroup(): string
     {
-        switch($this->key) {
+        switch ($this->key) {
             case 'admin':
                 return 'admin';
             case 'customer':

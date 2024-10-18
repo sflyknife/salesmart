@@ -12,6 +12,10 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Class OrderAccept used to accept an order.
+ * @package App\GraphQL\Mutations\Admin
+ */
 final readonly class OrderAccept
 {
     /** @param  array{}  $args */
@@ -31,8 +35,10 @@ final readonly class OrderAccept
         ]);
 
         DB::beginTransaction();
+        // Update the order status
         $order->status = 'processing';
 
+        // Create an audit trail
         AuditTrail::create([
             'user_id'        => Auth::user()->id,
             'event'          => 'order:confirm',
@@ -44,6 +50,7 @@ final readonly class OrderAccept
         ]);
 
         $order->save();
+        // Notify the user
         $notificationService->notifyOrderConfirmed($order);
         DB::commit();
         return $order;

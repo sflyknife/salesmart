@@ -2,6 +2,11 @@
 
 namespace App\Exceptions;
 
+/**
+ * Class InvalidInputException used to throw an exception when the input is invalid.
+ * @package App\Exceptions
+ */
+
 class InvalidInputException extends FieldException
 {
     /** @var @string */

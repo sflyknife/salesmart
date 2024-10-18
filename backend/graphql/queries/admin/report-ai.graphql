@@ -1,0 +1,22 @@
+type AIReportEntry {
+  label: String!
+  value: Int!
+}
+
+type AIReportData {
+  id: String!
+  entries: [AIReportEntry!]!
+  title: String!
+  error: String
+  chartType: String!
+  reportType: String!
+  startTimestamp: Timestamp!
+  endTimestamp: Timestamp!
+  seriesName: String!
+}
+
+extend type Query {
+  adminReportAI(prompt: String!): AIReportData!
+    @adminOnly
+    @field(resolver: "App\\GraphQL\\Queries\\Admin\\ReportAI")
+}

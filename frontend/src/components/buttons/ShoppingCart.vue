@@ -4,7 +4,7 @@
     const shoppingCartStore = useShoppingCartStore()
 </script>
 <template>
-    <NuxtLink to="/shopping-cart" class="link-primary block relative">
+    <NuxtLink to="/shopping-cart" class="link-primary block relative group">
         <SvgIcon class="inline-block" :icon="mdiCart" />
         <ClientOnly>
             <span
@@ -14,5 +14,6 @@
                 {{ shoppingCartStore.itemCount }}
             </span>
         </ClientOnly>
+        <WidgetsTooltip position="bottom"> Shopping cart </WidgetsTooltip>
     </NuxtLink>
 </template>

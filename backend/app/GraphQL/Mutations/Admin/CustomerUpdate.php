@@ -9,8 +9,11 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\UnauthorizedException;
 
+/**
+ * Class CustomerUpdate used to update a customer.
+ * @package App\GraphQL\Mutations\Admin
+ */
 final readonly class CustomerUpdate
 {
     /** @param  array{}  $args */
@@ -27,6 +30,7 @@ final readonly class CustomerUpdate
         $profile = $customer->profile;
         $imageFile = $input['image'] ?? null;
 
+        // Replace the image if it exists
         $oldImagePath = null;
         if ($imageFile) {
             if ($profile->image_id) {

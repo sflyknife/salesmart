@@ -13,6 +13,9 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Class OrderDispatch used to dispatch an order.
+ */
 final readonly class OrderDispatch
 {
     /** @param  array{}  $args */
@@ -26,7 +29,8 @@ final readonly class OrderDispatch
         $trackingNumber = $input['trackingNumber'];
         $trackingUrl = $input['trackingUrl'] ?? null;
 
-        switch($courier) {
+        // Convert the courier name to a tracking URL
+        switch ($courier) {
             case 'dhl':
                 $trackingUrl = 'https://www.dhl.com/en/express/tracking.html?AWB=' . $trackingNumber;
                 $courier = 'DHL';
@@ -58,6 +62,7 @@ final readonly class OrderDispatch
 
         DB::beginTransaction();
 
+        // Create a dispatch record
         $dispatch = new Dispatch([
             'courier'         => $courier,
             'tracking_number' => $trackingNumber,
@@ -70,6 +75,7 @@ final readonly class OrderDispatch
         $order->status = 'dispatched';
         $order->save();
 
+        // Create an audit trail
         AuditTrail::create([
             'user_id'        => Auth::user()->id,
             'event'          => 'order:dispatch',
@@ -80,6 +86,7 @@ final readonly class OrderDispatch
             'ip_address'     => request()->ip(),
         ]);
 
+        // Notify the user
         $notificationService->notifyOrderDispatched($order, $dispatch);
 
         DB::commit();

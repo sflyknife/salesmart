@@ -31,7 +31,7 @@ final class DateTime extends DateTimeTz
             return Carbon::createFromTimestampMs($value);
         }
 
-        foreach($this->formats as $format) {
+        foreach ($this->formats as $format) {
             try {
                 $result = Carbon::createFromFormat($format, $value);
             } catch (\Throwable $e) {

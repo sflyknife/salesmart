@@ -41,7 +41,7 @@ final readonly class WarehouseUpdate
 
         $imageFile = $input['image'] ?? null;
         $currentImageFile = null;
-        if($imageFile) {
+        if ($imageFile) {
             $currentImageFile = $warehouse->image->replaceImageFile($imageFile);
         }
         $warehouse->save();

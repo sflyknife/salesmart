@@ -13,6 +13,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\UnauthorizedException;
 
+/**
+ * Class CustomerCreate used to create a customer.
+ * @package App\GraphQL\Mutations\Admin
+ */
 final readonly class CustomerCreate
 {
     /** @param  array{}  $args */
@@ -31,6 +35,8 @@ final readonly class CustomerCreate
         DB::beginTransaction();
 
         try {
+            // Create the customer
+
             /** @var User $customer */
             $customer = new User($input);
             $customerRole = Role::where('key', 'customer')->first();
@@ -39,6 +45,7 @@ final readonly class CustomerCreate
 
             $profile = $customer->profile;
 
+            // Update the profile image if it exists
             $imageFile = $input['image'] ?? null;
             if ($imageFile) {
                 $image = Image::createWithUploadedFile($imageFile, $admin->id, $profile);

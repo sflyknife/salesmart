@@ -6,7 +6,6 @@ use GraphQL\Error\Error;
 use GraphQL\Language\AST\IntValueNode;
 use GraphQL\Type\Definition\ScalarType;
 use DateTime;
-
 use Illuminate\Support\Carbon;
 
 class Timestamp extends ScalarType
