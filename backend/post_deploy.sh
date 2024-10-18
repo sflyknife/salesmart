@@ -1,6 +1,7 @@
 #!/bin/bash
 cd "$(dirname "$0")"
 
+mv .env.example .env
 php artisan migrate
 
 # Clear caches
