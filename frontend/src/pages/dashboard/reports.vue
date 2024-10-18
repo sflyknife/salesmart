@@ -1,65 +1,56 @@
 <script setup lang="ts">
-    import dayjs from 'dayjs'
+    import { mdiCalendarClockOutline, mdiCreation } from '@mdi/js'
+    const route = useRoute()
+    const tabs = [
+        { title: 'Common Reports', value: 'common' },
+        { title: 'AI Reports', value: 'ai' },
+    ]
 
-    const startTimeStamp = ref(dayjs().startOf('year').valueOf())
-    const endTimeStamp = ref(Date.now())
+    const activeTab = ref<'common' | 'ai'>(
+        route.name?.toString().includes('ai') ? 'ai' : 'common',
+    )
 
-    const startDate = computed<string>({
-        get: () => dayjs(startTimeStamp.value).format('YYYY-MM-DD'),
-        set: (value) => {
-            startTimeStamp.value = dayjs(value).valueOf()
-        },
-    })
-
-    const endDate = computed<string>({
-        get: () => dayjs(endTimeStamp.value).format('YYYY-MM-DD'),
-        set: (value) => {
-            endTimeStamp.value = dayjs(value).valueOf()
-        },
+    watch(activeTab, (tab) => {
+        navigateTo(
+            tab === 'ai' ? '/dashboard/reports/ai' : '/dashboard/reports',
+        )
     })
 </script>
 <template>
     <div>
         <AdminDashboardTitle> Reports </AdminDashboardTitle>
-        <div>
-            <div
-                class="flex items-center space-x-4 pane-primary w-fit pl-2 rounded"
-            >
-                <label>Start Date</label>
-                <ControlsInput v-model="startDate" type="date" />
-                <label>End Date</label>
-                <ControlsInput
-                    v-model="endDate"
-                    type="date"
-                    class="rounded-r"
-                />
-            </div>
-        </div>
-        <div class="grid grid-cols-2 gap-8">
-            <h3 class="col-span-2 font-semibold label-primary py-4 text-xl">
-                Customer Reports
-            </h3>
-            <CustomerReportsByOrders
-                :start="startTimeStamp"
-                :end="endTimeStamp"
-            />
-            <CustomerReportsByOrderAmount
-                :start="startTimeStamp"
-                :end="endTimeStamp"
-            />
-            <h3 class="col-span-2 font-semibold label-primary py-4 text-xl">
-                Sales Reports
-            </h3>
-            <AdminReportProducts
-                :start="startTimeStamp"
-                :end="endTimeStamp"
-                flag="by-qty"
-            />
-            <AdminReportProducts
-                :start="startTimeStamp"
-                :end="endTimeStamp"
-                flag="by-amount"
-            />
-        </div>
+        <LayoutTabs v-model:active-tab="activeTab" :tabs="tabs">
+            <template #tabs>
+                <div
+                    class="px-3 py-1.5 mr-1"
+                    :class="{
+                        'pane-primary rounded-tl rounded-tr':
+                            activeTab === 'common',
+                        'label-primary hover:bg-primary-50 dark:hover:bg-primary-800 transition-colors cursor-pointer rounded-t':
+                            activeTab !== 'common',
+                    }"
+                    @click="activeTab = 'common'"
+                >
+                    <SvgIcon
+                        :icon="mdiCalendarClockOutline"
+                        class="inline-block"
+                    />
+                    Common Reports
+                </div>
+                <div
+                    class="px-3 py-1.5 mr-1"
+                    :class="{
+                        'pane-ai rounded-tl rounded-tr': activeTab === 'ai',
+                        'label-ai hover:bg-ai-50 dark:hover:bg-ai-800 transition-colors cursor-pointer rounded-t':
+                            activeTab !== 'ai',
+                    }"
+                    @click="activeTab = 'ai'"
+                >
+                    <SvgIcon :icon="mdiCreation" class="inline-block" />
+                    AI Reports
+                </div>
+            </template>
+        </LayoutTabs>
+        <RouterView />
     </div>
 </template>

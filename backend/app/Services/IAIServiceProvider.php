@@ -11,12 +11,17 @@ interface IAIServiceProvider
     /**
      * Get the results from the fast model
      *
-     * @param mixed $model
-     * @param mixed $input
-     * @return mixed
+     * @param AIPrompt $prompt
+     * @return AIResponse
      */
     public function getFastModelResults(AIPrompt $prompt): AIResponse;
 
+    /**
+     * Get the results from the accurate model
+     *
+     * @param AIPrompt $prompt
+     * @return AIResponse
+     */
     public function getAccurateModelResults(AIPrompt $prompt): AIResponse;
 
     public function getFastModelStreamResults(AIPrompt $prompt): AIStreamResponse;

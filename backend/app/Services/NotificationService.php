@@ -12,13 +12,23 @@ use App\Models\Notification;
 use App\Models\Order;
 use App\Models\OrderRefund;
 use App\Models\User;
+use Carbon\Exceptions\InvalidFormatException;
+use Error;
+use Illuminate\Database\Eloquent\InvalidCastException;
+use Illuminate\Database\Eloquent\JsonEncodingException;
+use Illuminate\Contracts\Encryption\EncryptException;
+use Illuminate\Database\ClassMorphViolationException;
 use Illuminate\Support\Facades\Mail;
+use ValueError;
+use RuntimeException;
+use InvalidArgumentException;
 
+/**
+ * Class NotificationService for sending notifications to users
+ * @package App\Services
+ */
 class NotificationService
 {
-    /**
-     * Create a new class instance.
-     */
     public function __construct(
         private User $receiver,
         private User|null $sender = null,
@@ -27,6 +37,10 @@ class NotificationService
         //
     }
 
+    /**
+     * Notify user that their order has been confirmed
+     * @param Order $order The order that has been confirmed
+     */
     public function notifyOrderConfirmed(Order $order)
     {
         $orderLink = $this->getOrderLink($order);
@@ -52,6 +66,13 @@ class NotificationService
         return $notificaiton;
     }
 
+    /**
+     * Notify user that their order has been dispatched
+     * @param Order $order The order that has been dispatched
+     * @param Dispatch $dispatch The dispatch record for the order
+     *
+     * @return Notification The notification record
+     */
     public function notifyOrderDispatched(Order $order, Dispatch $dispatch)
     {
         $orderLink = $this->getOrderLink($order);
@@ -79,6 +100,13 @@ class NotificationService
         return $notificaiton;
     }
 
+    /**
+     * Notify user that their order has been cancelled
+     * @param Order $order The order that has been cancelled
+     * @param OrderRefund $refund The refund record for the order
+     *
+     * @return Notification The notification record
+     */
     public function notifyOrderCancelled(Order $order, OrderRefund $refund)
     {
         $orderLink = $this->getOrderLink($order);
@@ -103,6 +131,12 @@ class NotificationService
         return $notificaiton;
     }
 
+    /**
+     * Notify user that their order has been delivered
+     * @param Order $order The order that has been delivered
+     * @param Dispatch $dispatch The dispatch record for the order
+     * @return Notification The notification record
+     */
     public function notifyOrderDelivered(Order $order, Dispatch $dispatch)
     {
         $orderLink = $this->getOrderLink($order);
@@ -124,6 +158,12 @@ class NotificationService
         return $notificaiton;
     }
 
+    /**
+     * Notify user that their refund request has been approved
+     * @param Order $order The order that the refund request was made for
+     * @param OrderRefund $refund The refund request that was approved
+     * @return Notification The notification record
+     */
     public function notifyOrderRefundApproved(Order $order, OrderRefund $refund)
     {
         $orderLink = $this->getOrderLink($order);
@@ -149,15 +189,22 @@ class NotificationService
         return $notificaiton;
     }
 
+    /**
+     * Notify user that their refund request has been declined
+     * @param Order $order The order that the refund request was made for
+     * @param OrderRefund $refund The refund request that was declined
+     */
     public function notifyOrderRefundDeclined(Order $order, OrderRefund $refund)
     {
         $orderLink = $this->getOrderLink($order);
+
         $message = <<<EOT
             Your refund request for order $orderLink has been rejected. Please contact our support team for more information.<br />
             Reason: {$refund->reason}<br />
             Notes from our team: {$refund->notes}<br />
         EOT;
 
+        // On site notification
         $notificaiton = new Notification([
             'title'       => 'Refund Rejected',
             'content'     => $message,
@@ -168,12 +215,16 @@ class NotificationService
         $notificaiton->notifiable()->associate($order);
 
         $notificaiton->save();
+
         if ($this->shouldSendEmail()) {
             Mail::to($this->receiver->email)->send(new OrderRefundDeclined($refund));
         }
         return $notificaiton;
     }
 
+    /**
+     * Notify user that their order has been placed
+    */
     public function notifyOrderPlaced(Order $order)
     {
         if ($this->shouldSendEmail()) {
@@ -181,13 +232,22 @@ class NotificationService
         }
     }
 
+    /**
+     * Check if the notification should be sent via email
+    */
     private function shouldSendEmail(): bool
     {
+        // Check if the user's email is verified
         return $this->withEmail && $this->receiver->email_verified_at;
     }
 
+    /**
+     * Get the order link based on the order number
+     * @param Order $order
+     * @return string The order link in HTML format
+     */
     private function getOrderLink(Order $order): string
     {
-        return "<a href='/dashboard/my-orders/{$order->order_number}'>{$order->order_number}</a>";
+        return "<a href='/dashboard/my-orders/{$order->order_number}' target='_blank'>{$order->order_number}</a>";
     }
 }
