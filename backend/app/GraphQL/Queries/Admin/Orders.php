@@ -24,7 +24,7 @@ final readonly class Orders
                     ->orWhereHas('user', function ($query) use ($search) {
                         if (str_contains($search, '@')) {
                             $query->where('email', 'ilike', "%{$search}%");
-                        } elseif(str_contains($search, ' ')) {
+                        } elseif (str_contains($search, ' ')) {
                             [$firstName, $lastName] = explode(' ', $search);
                             $query->where('first_name', 'ilike', "%{$firstName}%")
                                 ->where('last_name', 'ilike', "%{$lastName}%");

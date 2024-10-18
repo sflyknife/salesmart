@@ -94,7 +94,7 @@ final readonly class ReportAI
             $title = $obj['reportName'] ?? 'Report';
 
             /** @var IReportService */
-            $service = match($reportType) {
+            $service = match ($reportType) {
                 'product.sales-quantity', 'product.sale-amount', 'product.reviews' => App::make(ProductReportService::class),
                 'customer.sales-quantity', 'customer.sale-amount' => App::make(CustomerReportService::class),
                 'revenue.monthly', 'revenue.yearly', 'revenue.quarterly', 'revenue.weekly' => App::make(RevenueReportService::class),

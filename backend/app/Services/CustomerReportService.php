@@ -22,7 +22,7 @@ class CustomerReportService implements IReportService
 
         $sql = $this->getAggregateSQL($reportType, $startTimestamp, $endTimestamp);
 
-        $sql .= match($sort) {
+        $sql .= match ($sort) {
             'asc'   => ' ORDER BY "value" ASC',
             'desc'  => ' ORDER BY "value" DESC',
             default => throw new \InvalidArgumentException('Invalid sort order'),
@@ -49,7 +49,7 @@ class CustomerReportService implements IReportService
         $endDateTime = $endTimestamp ? date('Y-m-d H:i:s', $endTimestamp) : '';
 
         // Supported types: 'customer.sales-quantity', 'customer.sale-amount'
-        return match($type) {
+        return match ($type) {
             'customer.sales-quantity' => $this->getSaleQuantitySQL($startDateTime, $endDateTime),
             'customer.sale-amount'    => $this->getSaleAmountSQL($startDateTime, $endDateTime),
             default                   => throw new \InvalidArgumentException('Invalid report type'),
@@ -117,7 +117,7 @@ class CustomerReportService implements IReportService
      */
     public function getSeriesName(string $reportType): string
     {
-        return match($reportType) {
+        return match ($reportType) {
             'customer.sales-quantity' => 'Purchases',
             'customer.sale-amount'    => 'Spent',
             default                   => throw new \InvalidArgumentException('Invalid report type'),

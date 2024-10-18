@@ -21,7 +21,7 @@ class OrderReportService implements IReportService
 
         $sql = $this->getAggregateSQL($reportType, $startTimestamp, $endTimestamp);
 
-        $sql .= match($sort) {
+        $sql .= match ($sort) {
             'asc'   => ' ORDER BY "label" ASC',
             'desc'  => ' ORDER BY "label" DESC',
             default => throw new \InvalidArgumentException('Invalid sort order'),
@@ -33,7 +33,7 @@ class OrderReportService implements IReportService
         $results = DB::select($sql);
         // Format labels
         $results = array_map(function ($result) use ($reportType) {
-            $result->label = match($reportType) {
+            $result->label = match ($reportType) {
                 'sales.quantity-monthly' => Carbon::parse($result->label)->format('F Y'),
                 'sales.quantity-yearly'  => Carbon::parse($result->label)->format('Y'),
                 'sales.quantity-weekly'  => Carbon::parse($result->label)->format('d M Y'),
@@ -52,14 +52,14 @@ class OrderReportService implements IReportService
         $startDateTime = $startTimestamp ? date('Y-m-d H:i:s', $startTimestamp) : '';
         $endDateTime = $endTimestamp ? date('Y-m-d H:i:s', $endTimestamp) : '';
 
-        $dateColumn = match($type) {
+        $dateColumn = match ($type) {
             'sales.quantity-monthly', 'sales.amount-monthly' => 'DATE_TRUNC(\'month\', o.created_at)',
             'sales.quantity-yearly', 'sales.amount-yearly' => 'DATE_TRUNC(\'year\', o.created_at)',
             'sales.quantity-weekly', 'sales.amount-weekly' => 'DATE_TRUNC(\'week\', o.created_at)',
             default => throw new \InvalidArgumentException('Invalid report type'),
         };
 
-        $valueColumn = match($type) {
+        $valueColumn = match ($type) {
             'sales.quantity-monthly', 'sales.quantity-yearly', 'sales.quantity-weekly' => 'COUNT(o.id)',
             'sales.amount-monthly', 'sales.amount-yearly', 'sales.amount-weekly' => 'SUM(o.item_total)',
             default => throw new \InvalidArgumentException('Invalid report type'),
@@ -86,7 +86,7 @@ class OrderReportService implements IReportService
      */
     public function getSeriesName(string $type): string
     {
-        return match($type) {
+        return match ($type) {
             'sales.quantity-monthly', 'sales.quantity-yearly', 'sales.quantity-weekly' => 'Quantity',
             'sales.amount-monthly', 'sales.amount-yearly', 'sales.amount-weekly' => 'Amount',
             default => throw new \InvalidArgumentException('Invalid report type'),

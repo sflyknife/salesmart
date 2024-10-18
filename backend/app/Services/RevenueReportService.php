@@ -19,7 +19,7 @@ class RevenueReportService implements IReportService
 
         $sql = $this->getAggregateSQL($reportType, $startTimestamp, $endTimestamp);
 
-        $sql .= match($sort) {
+        $sql .= match ($sort) {
             'asc'   => ' ORDER BY "label" ASC',
             'desc'  => ' ORDER BY "label" DESC',
             default => throw new \InvalidArgumentException('Invalid sort order'),
@@ -31,7 +31,7 @@ class RevenueReportService implements IReportService
         $results = DB::select($sql);
         // Format labels
         $results = array_map(function ($result) use ($reportType) {
-            $result->label = match($reportType) {
+            $result->label = match ($reportType) {
                 'revenue.monthly'   => Carbon::parse($result->label)->format('F Y'),
                 'revenue.yearly'    => Carbon::parse($result->label)->format('Y'),
                 'revenue.quarterly' => Carbon::parse($result->label)->format('F Y'),
@@ -48,7 +48,7 @@ class RevenueReportService implements IReportService
         $startDateTime = $startTimestamp ? date('Y-m-d H:i:s', $startTimestamp) : '';
         $endDateTime = $endTimestamp ? date('Y-m-d H:i:s', $endTimestamp) : '';
 
-        return match($type) {
+        return match ($type) {
             'revenue.monthly'   => $this->getMonthlyRevenueSQL($startDateTime, $endDateTime),
             'revenue.yearly'    => $this->getYearlyRevenueSQL($startDateTime, $endDateTime),
             'revenue.quarterly' => $this->getQuarterlyRevenueSQL($startDateTime, $endDateTime),
@@ -129,7 +129,7 @@ class RevenueReportService implements IReportService
 
     public function getSeriesName(string $reportType): string
     {
-        return match($reportType) {
+        return match ($reportType) {
             'revenue.monthly'   => 'Monthly Revenue',
             'revenue.yearly'    => 'Yearly Revenue',
             'revenue.quarterly' => 'Quarterly Revenue',

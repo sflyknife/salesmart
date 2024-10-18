@@ -172,7 +172,7 @@ final readonly class Checkout
 
             DB::commit();
             return $order;
-        } catch(\Exception $e) {
+        } catch (\Exception $e) {
             DB::rollBack();
             if ($charge) {
                 $service->cancelCharge($charge->id);

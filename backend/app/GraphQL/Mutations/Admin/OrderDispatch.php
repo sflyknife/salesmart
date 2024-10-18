@@ -30,7 +30,7 @@ final readonly class OrderDispatch
         $trackingUrl = $input['trackingUrl'] ?? null;
 
         // Convert the courier name to a tracking URL
-        switch($courier) {
+        switch ($courier) {
             case 'dhl':
                 $trackingUrl = 'https://www.dhl.com/en/express/tracking.html?AWB=' . $trackingNumber;
                 $courier = 'DHL';

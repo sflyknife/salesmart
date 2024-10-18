@@ -22,7 +22,7 @@ class ProductReportService implements IReportService
 
         $sql = $this->getAggregateSQL($reportType, $startTimestamp, $endTimestamp);
 
-        $sql .= match($sort) {
+        $sql .= match ($sort) {
             'asc'   => ' ORDER BY "value" ASC',
             'desc'  => ' ORDER BY "value" DESC',
             default => throw new \InvalidArgumentException('Invalid sort order'),
@@ -43,7 +43,7 @@ class ProductReportService implements IReportService
         $startDateTime = $startTimestamp ? date('Y-m-d H:i:s', $startTimestamp) : '';
         $endDateTime = $endTimestamp ? date('Y-m-d H:i:s', $endTimestamp) : '';
 
-        return match($type) {
+        return match ($type) {
             'product.sales-quantity' => $this->getSaleQuantitySQL($startDateTime, $endDateTime),
             'product.sale-amount'    => $this->getSaleAmountSQL($startDateTime, $endDateTime),
             'product.reviews'        => $this->getReviewsSQL($startDateTime, $endDateTime),
@@ -135,7 +135,7 @@ class ProductReportService implements IReportService
      */
     public function getSeriesName(string $reportType): string
     {
-        return match($reportType) {
+        return match ($reportType) {
             'product.sales-quantity' => 'Sales Quantity',
             'product.sale-amount'    => 'Sale Amount',
             'product.reviews'        => 'Average Rating',
