@@ -1,10 +1,14 @@
 <script setup lang="ts">
     import type { ProductListFragment } from '~~/graphql/fragments/product-list-fragment.hook'
 
-    defineProps<{
+    const props = defineProps<{
         product: ProductListFragment
         variant?: 'primary' | 'secondary' | 'ai'
     }>()
+
+    const priceVariant = computed(() => {
+        return props.variant === 'secondary' ? 'warning' : props.variant
+    })
 </script>
 <template>
     <div
@@ -57,10 +61,19 @@
                 </p>
                 <p class="text-right label-secondary">
                     <template v-if="product.salePrice && product.onSale">
-                        <span class="label-primary"> Now </span>
+                        <span
+                            :class="{
+                                'label-primary':
+                                    priceVariant === 'primary' || !priceVariant,
+                                'text-orange-500': priceVariant === 'warning',
+                                'label-ai': priceVariant === 'ai',
+                            }"
+                        >
+                            Now
+                        </span>
                         <LabelsMoney
                             v-if="product.salePrice && product.onSale"
-                            :variant="variant || 'primary'"
+                            :variant="priceVariant || 'primary'"
                             class="font-semibold text-2xl"
                             :value="product.salePrice"
                         />
@@ -70,7 +83,7 @@
                         :value="product.price"
                         :variant="
                             Boolean(!product.salePrice || !product.onSale)
-                                ? variant ?? 'primary'
+                                ? priceVariant ?? 'primary'
                                 : undefined
                         "
                         :class="{

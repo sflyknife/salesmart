@@ -22,7 +22,7 @@
 <template>
     <div class="empty:hidden">
         <template v-if="data?.category?.products.data.length">
-            <h2 class="text-2xl font-medium py-8">
+            <h2 class="text-xl font-medium my-6 p-2 pane-secondary">
                 More from
                 {{ data.category.title }}
                 <NuxtLink

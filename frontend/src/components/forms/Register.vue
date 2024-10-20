@@ -11,6 +11,8 @@
         [key: string]: string
     }>({})
 
+    const messageStore = useMessageStore()
+
     const onSubmit = async (event: Event) => {
         const form = event.target as HTMLFormElement
         errors.value = {}
@@ -42,7 +44,12 @@
             },
         })
         if (result.data?.register) {
+            messageStore.fireToastMessage({
+                message: 'Registration successful',
+                type: 'success',
+            })
             emit('success')
+            navigateTo('/login')
         } else if ('error' in result) {
             const { message, fields } = getErrorMessage(result)
             errors.value = fields
@@ -55,6 +62,10 @@
                       message,
                   }
             emit('failure', errors.value)
+            messageStore.fireToastMessage({
+                message: message || 'Registration failed',
+                type: 'error',
+            })
         }
     }
     const onKeyup = (event: KeyboardEvent) => {

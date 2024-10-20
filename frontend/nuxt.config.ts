@@ -54,4 +54,9 @@ export default defineNuxtConfig({
     nitro: {
         preset: 'azure',
     },
+    vite: {
+        esbuild: {
+            drop: ['console', 'debugger'],
+        },
+    },
 })

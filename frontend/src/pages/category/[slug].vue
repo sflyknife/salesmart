@@ -56,9 +56,16 @@
                     variant="primary"
                 />
             </div>
+            <div
+                v-if="!data.category.products.data?.length"
+                class="text-center"
+            >
+                Opps, no products found in this category. We are working hard to
+                add more products.
+            </div>
             <LayoutPagination
                 v-model="currentPage"
-                class="w-fit mx-auto"
+                class="w-fit mx-auto my-10"
                 :total-pages="data.category.products.paginatorInfo.lastPage"
             />
         </div>

@@ -24,11 +24,16 @@
                     <div
                         v-for="category in data.categories.data"
                         :key="category.id"
-                        class="pane-primary rounded"
+                        class="pane-primary rounded shadow-lg hover:-translate-y-1 transition-transform"
                     >
-                        <NuxtLink :to="`/category/${category.slug}`">
-                            <div>
+                        <NuxtLink
+                            class="block"
+                            :to="`/category/${category.slug}`"
+                        >
+                            <div class="aspect-[16/10] w-full">
                                 <UploadedImage
+                                    object-fit="cover"
+                                    class="rounded-t block overflow-hidden aspect-[16/10]"
                                     :src="category.primaryImage?.path"
                                 />
                             </div>
@@ -42,7 +47,7 @@
                 </div>
             </div>
             <div class="grow"></div>
-            <div class="pb-32">
+            <div class="pb-12 mt-12">
                 <LayoutPagination
                     v-model:current-page="page"
                     class="mx-auto w-fit"
