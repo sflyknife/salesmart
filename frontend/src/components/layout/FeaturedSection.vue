@@ -9,7 +9,7 @@
     <section class="pane-secondary-dark py-20">
         <div class="mx-auto container">
             <h2
-                class="text-3xl font-bold text-center mb-10 text-ai-600 dark:text-ai-400"
+                class="text-3xl font-bold text-center mb-10 text-primary-600 dark:text-primary-400"
             >
                 Featured Products
             </h2>

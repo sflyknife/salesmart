@@ -1,3 +1,6 @@
+<script lang="ts" setup>
+    const dialogOpen = ref(false)
+</script>
 <template>
     <!-- Promotion Blocks -->
     <section class="pane-ai py-20">
@@ -12,10 +15,12 @@
                     Get access to exclusive AI-powered deals tailored just for
                     you.
                 </p>
-                <a
-                    href="#"
-                    class="mt-6 inline-block bg-ai-500 text-secondary-50 dark:bg-ai-400 py-2 px-6 rounded-full hover:bg-ai-600 dark:hover:bg-ai-500"
-                    >Learn More</a
+                <ButtonsBase
+                    variant="secondary"
+                    class="mt-4 rounded-full"
+                    @click="dialogOpen = true"
+                >
+                    Learn More</ButtonsBase
                 >
             </div>
             <div
@@ -25,10 +30,10 @@
                 <p class="mt-4">
                     Experience shopping with personalized AI recommendations.
                 </p>
-                <a
-                    href="#"
+                <NuxtLink
+                    to="/products"
                     class="mt-6 inline-block bg-primary-500 text-secondary-50 dark:bg-primary-400 py-2 px-6 rounded-full hover:bg-primary-600 dark:hover:bg-primary-500"
-                    >Discover Now</a
+                    >Discover Now</NuxtLink
                 >
             </div>
             <div
@@ -38,12 +43,24 @@
                 <p class="mt-4">
                     Our AI assistant is here to help you anytime, anywhere.
                 </p>
-                <a
-                    href="#"
-                    class="mt-6 inline-block bg-ai-500 text-secondary-50 dark:bg-ai-400 py-2 px-6 rounded-full hover:bg-ai-600 dark:hover:bg-ai-500"
-                    >Get Help</a
+                <ButtonsBase
+                    variant="ai"
+                    class="mt-4 rounded-full"
+                    :rounded="false"
+                    @click="dialogOpen = true"
                 >
+                    Get Help
+                </ButtonsBase>
             </div>
         </div>
+        <OverlaysDialog
+            v-model="dialogOpen"
+            title="Coming soon"
+            variant="secondary"
+        >
+            <p class="text-center mb-8">
+                This feature is coming soon. Stay tuned for updates!
+            </p>
+        </OverlaysDialog>
     </section>
 </template>
