@@ -15,6 +15,7 @@
         variables: {
             page: currentPage,
             input: searchInput,
+            first: 16,
         },
         requestPolicy: 'cache-and-network',
     })
