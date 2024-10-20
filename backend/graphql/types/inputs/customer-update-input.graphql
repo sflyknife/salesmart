@@ -5,4 +5,5 @@ input CustomerUpdateInput {
   phone: String
   disabled: Boolean
   image: Upload
+  emailVerified: Boolean
 }

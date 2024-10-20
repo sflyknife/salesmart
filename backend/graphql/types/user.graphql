@@ -11,4 +11,5 @@ type User {
   pendingOrderCount: Int! @count(relation: "orders", scopes: ["pending"])
   unreadNotificationCount: Int!
     @count(relation: "notifications", scopes: ["unread"])
+  emailVerifiedAt: Timestamp @rename(attribute: "email_verified_at")
 }

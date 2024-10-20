@@ -13,6 +13,7 @@ export interface CustomerProfileDataType extends BaseProfileDataType {
     password: string
     shippingAddress?: Address | null
     billingAddress?: Address | null
+    emailVerified?: boolean
 }
 
 export interface StaffProfileDataType extends BaseProfileDataType {

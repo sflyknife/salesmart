@@ -43,6 +43,15 @@ final readonly class CustomerUpdate
         }
         $customer->update($input);
         $profile->update($input);
+        $emailVerified = $input['emailVerified'] ?? null;
+        if ($emailVerified === true && !$customer->email_verified_at) {
+            $customer->email_verified_at = now();
+            $customer->save();
+        } elseif ($emailVerified === false && $customer->email_verified_at) {
+            $customer->email_verified_at = null;
+            $customer->save();
+        }
+
         DB::commit();
 
         if ($oldImagePath) {

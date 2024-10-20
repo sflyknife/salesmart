@@ -24,4 +24,5 @@ fragment UserFragment on User {
             ...AddressFragment
         }
     }
+    emailVerifiedAt
 }

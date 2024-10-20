@@ -83,6 +83,7 @@
                 email: formData.email,
                 phone: formData.phone,
                 disabled: !formData.enabled,
+                emailVerified: formData.emailVerified,
             }
             updateProfile(input)
         } else {

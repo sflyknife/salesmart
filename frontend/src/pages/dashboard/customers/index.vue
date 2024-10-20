@@ -2,9 +2,11 @@
     import { useAdminCustomersQuery } from '~~/graphql/queries/admin/customers.hook'
     import dayjs from 'dayjs'
     import {
+        mdiClose,
         mdiEmoticonExcitedOutline,
         mdiLockAlert,
         mdiLockOpenCheckOutline,
+        mdiShieldCheck,
     } from '@mdi/js'
     import type { CustomerSearchInput } from '~~/graphql/types'
     import { useAdminCustomerUpdateMutation } from '~~/graphql/mutations/admin/customer-update.hook'
@@ -31,7 +33,7 @@
     const { onLockClick } = useUserLock(updateCustomer)
 
     const rowClass =
-        'grid-cols-[8rem,1fr,3fr,7rem,auto,7rem] gap-4 border-b-primary-500/50 py-2 items-center'
+        'grid-cols-[8rem,1fr,3fr,7rem,7rem,2fr,7rem] gap-4 border-b-primary-500/50 py-2 items-center'
 </script>
 <template>
     <div class="h-full flex flex-col">
@@ -55,7 +57,7 @@
             <div class="flex flex-col flex-grow pt-4 text-sm">
                 <LayoutGrid
                     v-model:current-page="currentPage"
-                    :skeleton="{ cols: 6, rows, rowClass: 'h-28' }"
+                    :skeleton="{ cols: 7, rows, rowClass: 'h-28' }"
                     :row-class="rowClass"
                     :total-pages="data?.customers.paginatorInfo.lastPage"
                     :fetching="fetching"
@@ -67,6 +69,7 @@
                         <div>Name</div>
                         <div>Email</div>
                         <div>Phone</div>
+                        <div>Email verified</div>
                         <div>Reg Date</div>
                         <div>&nbsp;</div>
                     </template>
@@ -89,6 +92,20 @@
                         <div>{{ item.firstName }} {{ item.lastName }}</div>
                         <div>{{ item.email }}</div>
                         <div>{{ item.profile.phone }}</div>
+                        <div>
+                            <SvgIcon
+                                :icon="
+                                    item.emailVerifiedAt
+                                        ? mdiShieldCheck
+                                        : mdiClose
+                                "
+                                :class="
+                                    item.emailVerifiedAt
+                                        ? 'label-primary'
+                                        : 'label-error'
+                                "
+                            />
+                        </div>
                         <div>
                             {{
                                 dayjs(item.createdAt)

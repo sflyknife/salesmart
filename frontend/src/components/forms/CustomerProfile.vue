@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { mdiLock } from '@mdi/js'
+    import { mdiLock, mdiShieldCheck } from '@mdi/js'
     import type { CustomerProfileDataType } from '~/types/profile'
     import type { UserFragment } from '~~/graphql/fragments/user-fragment.hook'
 
@@ -15,6 +15,7 @@
         enabled: true,
         password: '',
         confirmPassword: '',
+        emailVerified: false,
     }
 
     const data = ref<
@@ -52,6 +53,7 @@
                     enabled: !user.disabled,
                     password: '',
                     confirmPassword: '',
+                    emailVerified: !!user.emailVerifiedAt,
                 }
             } else {
                 data.value = { ...initialData }
@@ -162,6 +164,24 @@
                 "
                 :required="!data.id"
             />
+            <label class="label-primary">Email verified</label>
+            <div class="flex items-center">
+                <ButtonsToggle
+                    v-model="data.emailVerified"
+                    :variant="data.emailVerified ? 'primary' : 'error'"
+                    :icon-on="mdiShieldCheck"
+                    rounded
+                />
+                <span
+                    class="ml-2"
+                    :class="{
+                        'label-primary': data.emailVerified,
+                        'label-error': !data.emailVerified,
+                    }"
+                >
+                    {{ data.emailVerified ? 'Verified' : 'Not Verified' }}
+                </span>
+            </div>
             <label class="label-primary">Status</label>
             <div class="flex items-center">
                 <ButtonsToggle
