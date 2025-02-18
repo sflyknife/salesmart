@@ -1,0 +1,43 @@
+stages:
+  - install
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_REF_NAME == 'main'
+
+backend:
+  stage: install
+  image: webdevops/php-dev:8.2
+  cache:
+    key: $CI_COMMIT_REF_SLUG-php
+    policy: pull-push
+    paths:
+      - backend/vendor/
+      - backend/composer.lock
+  script:
+    - cd backend
+    - composer install
+    - cp env.example .env
+    - php artisan key:generate
+    - php artisan jwt:keygen
+    # - php artisan migrate
+    - php artisan test
+
+frontend:
+  stage: install
+  image: node:20-alpine
+  cache:
+    key:
+      files:
+        - .pnpm-lock.yaml
+    paths:
+      - .pnpm-store
+  script:
+    - npm install -g corepack@latest
+    - corepack enable pnpm
+    - pnpm config set store-dir .pnpm-store
+    # Install dependencies using a local pnpm store so it can be cached
+    - pnpm install
+    # - pnpm codegen
+    # - pnpm build
