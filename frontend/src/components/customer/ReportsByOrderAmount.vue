@@ -27,7 +27,7 @@
     })
 
     watch(
-        () => [data, chartRef.value, themeStore.isDarkModeOn],
+        () => [data.value, chartRef.value, themeStore.isDarkModeOn],
         (_, __, cleanup) => {
             const chartData = data.value?.adminReportCustomers
             if (!chartData || chartData.length === 0 || !chartRef.value) {
