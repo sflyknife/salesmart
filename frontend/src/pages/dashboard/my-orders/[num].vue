@@ -170,7 +170,6 @@
                         data.order.items.data.filter((i) => selectedItems[i.id])
                     "
                 />
-                />
             </template>
             <template v-else>
                 <div v-if="error" class="text-error-500">
