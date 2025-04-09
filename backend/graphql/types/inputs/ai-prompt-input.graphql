@@ -1,9 +1,29 @@
+"""
+AI Prompt Input, used to send a prompt to the AI
+"""
 enum AIModel {
+  """
+  The model runs fast but is less accurate. It is a good choice for frequent requests.
+  """
   fast
+
+  """
+  The model runs slower but is more accurate. It is a good choice for complex requests.
+  """
   accurate
 }
 
+"""
+Input for the AI Prompt
+"""
 input AIPromptInput {
+  """
+  The prompt to send to the AI
+  """
   prompt: String!
+
+  """
+  The model to use for the AI
+  """
   model: AIModel
 }

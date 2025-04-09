@@ -41,7 +41,7 @@
             title: formData.title,
             description: formData.description,
             permissions: Object.keys(formData.permissions)
-                .filter((k) => formData.permissions[k])
+                .filter((k) => formData.permissions[Number(k)])
                 .map((key) => Number(key)),
         }
         const resp = await saveRole(

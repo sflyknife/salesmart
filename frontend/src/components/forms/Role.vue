@@ -114,7 +114,7 @@
                                 ...data,
                                 permissions: {
                                     ...data.permissions,
-                                    [permission.id]: $event,
+                                    [permission.id]: $event ?? false,
                                 },
                             }
                         "

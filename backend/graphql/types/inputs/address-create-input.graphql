@@ -1,3 +1,6 @@
+"""
+AddressCreateInput is the input type for creating an address.
+"""
 input AddressCreateInput {
   title: String
   address1: String!

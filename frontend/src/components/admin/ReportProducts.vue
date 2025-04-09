@@ -100,7 +100,9 @@
 </script>
 <template>
     <div>
-        <h3>Products by {{ flag === 'by-qty' ? 'quantity' : 'amount' }}</h3>
+        <h3 class="label-primary">
+            Products by {{ flag === 'by-qty' ? 'quantity' : 'amount' }}
+        </h3>
         <canvas
             v-if="data?.adminReportProducts.length"
             ref="chartRef"

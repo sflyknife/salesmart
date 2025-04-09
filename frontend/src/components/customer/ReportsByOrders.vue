@@ -92,9 +92,9 @@
 </script>
 <template>
     <div>
-        <h3>Customers by numbers of orders</h3>
+        <h3 class="label-primary">Customers by numbers of orders</h3>
         <canvas
-            v-if="data?.adminReportCustomers"
+            v-if="data?.adminReportCustomers?.length"
             ref="chartRef"
             class="w-full h-96"
         />

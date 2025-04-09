@@ -8,7 +8,7 @@
             page: 1,
         },
     })
-    const onSelect = (id: number | null) => {
+    const onSelect = (id: number | null | undefined) => {
         shoppingCartStore.shippingMethod =
             data.value?.shippingMethods?.data.find(
                 (method) => method.id === id,

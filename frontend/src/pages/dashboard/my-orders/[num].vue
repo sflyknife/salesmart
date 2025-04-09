@@ -136,7 +136,9 @@
                             class="pane-secondary rounded-lg mb-4"
                             :item="item"
                             :selected="Boolean(selectedItems[item.id])"
-                            @update:selected="selectedItems[item.id] = $event"
+                            @update:selected="
+                                selectedItems[item.id] = $event ?? false
+                            "
                         />
                     </div>
                     <p class="text-right my-4">
