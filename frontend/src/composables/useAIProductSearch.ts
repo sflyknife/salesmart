@@ -20,7 +20,7 @@ export const useAIProductSearch = () => {
     const tags = shallowRef<AISearchTag[]>([])
     const productSearchInput = shallowRef<ProductSearchInput | null>(null)
 
-    const { data, resume, fetching } = useAiQuery({
+    const { data, resume, fetching, error } = useAiQuery({
         variables: {
             prompt: aiPrompt,
             model: 'accurate',
@@ -166,5 +166,6 @@ export const useAIProductSearch = () => {
         tags,
         fetching,
         productSearchInput,
+        error,
     }
 }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import { mdiCreationOutline } from '@mdi/js'
     import type { AISearchTag } from '~/types/searchTag'
     import type { ProductSearchInput } from '~~/graphql/types'
 
@@ -16,6 +17,7 @@
     const {
         tags,
         doSearch,
+        error,
         fetching: aiFetching,
         productSearchInput,
     } = useAIProductSearch()
@@ -78,6 +80,17 @@
             @search="onSubmit"
             @tab-change="activeTab = $event"
         />
+        <GraphQLError
+            v-if="error"
+            :errors="error"
+            class="mt-4 text-center font-medium pane-ai rounded py-3"
+        >
+            <template #feature>
+                our
+                <SvgIcon :icon="mdiCreationOutline" class="inline-block" />
+                AI smart search
+            </template>
+        </GraphQLError>
         <TransitionsFadeInOut>
             <WidgetsAISearchTags
                 v-if="activeTab === 'ai'"

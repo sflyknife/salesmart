@@ -10,6 +10,7 @@
         fastSearchPlaceholder?: string
         aiSearchPlaceholder?: string
         submitting?: boolean
+        error?: string | null
     }>()
 
     const emit = defineEmits<{
