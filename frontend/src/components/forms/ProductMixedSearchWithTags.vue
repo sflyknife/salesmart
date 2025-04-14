@@ -79,18 +79,24 @@
             :initial-type="initialType"
             @search="onSubmit"
             @tab-change="activeTab = $event"
-        />
-        <GraphQLError
-            v-if="error"
-            :errors="error"
-            class="mt-4 text-center font-medium pane-ai rounded py-3"
         >
-            <template #feature>
-                our
-                <SvgIcon :icon="mdiCreationOutline" class="inline-block" />
-                AI smart search
+            <template #after>
+                <GraphQLError
+                    v-if="error && activeTab === 'ai'"
+                    :errors="error"
+                    class="mt-4 text-center font-medium"
+                >
+                    <template #feature>
+                        our
+                        <SvgIcon
+                            :icon="mdiCreationOutline"
+                            class="inline-block"
+                        />
+                        AI smart search
+                    </template>
+                </GraphQLError>
             </template>
-        </GraphQLError>
+        </FormsProductMixedSearch>
         <TransitionsFadeInOut>
             <WidgetsAISearchTags
                 v-if="activeTab === 'ai'"

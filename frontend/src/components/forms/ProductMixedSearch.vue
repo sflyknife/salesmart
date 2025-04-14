@@ -177,6 +177,7 @@
                         Search
                     </ButtonsBase>
                 </div>
+                <slot name="after" />
             </form>
         </template>
     </LayoutTabs>
