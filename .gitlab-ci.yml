@@ -1,5 +1,7 @@
 stages:
   - install
+  - build
+  - deploy
 
 workflow:
   rules:
@@ -38,6 +40,90 @@ frontend:
     - corepack enable pnpm
     - pnpm config set store-dir .pnpm-store
     # Install dependencies using a local pnpm store so it can be cached
-    - pnpm install
-    # - pnpm codegen
-    # - pnpm build
+    - pnpm install --ignore-scripts
+    - pnpm codegen
+    - pnpm build
+
+staging_frontend_deploy:
+  stage: deploy
+  image: node:20-alpine
+  only:
+    - main
+    - /^release-\/.*$/
+  environment: staging
+  when: manual
+  cache:
+    key:
+      files:
+        - .pnpm-lock.yaml
+    paths:
+      - .pnpm-store
+  script:
+    - sh devops/deploys/dev-fe.sh
+
+dev_build_frontend:
+  stage: build
+  image: node:22-bookworm
+  only:
+    - main
+    - /^release-\/.*$/
+  environment: development
+  cache:
+    key:
+      files:
+        - .pnpm-lock.yaml
+    paths:
+      - .pnpm-store
+  before_script:
+    - apt update
+    - apt install -y zip
+  script:
+    - sh devops/builds/dev-fe.sh
+    - cd frontend/.output/server
+    - zip -r function.zip .
+  artifacts:
+    paths:
+      - frontend/.output
+
+deploy_to_lambda:
+  stage: deploy
+  image: 
+    name: bitnami/aws-cli
+    # name: amazonlinux:2
+    # name: amazon/aws-cli
+    entrypoint: [""]
+  dependencies:
+    - dev_build_frontend
+  variables:
+    AWS_ACCESS_KEY_ID: $AWS_LAMBDA_ACCESS_KEY_ID
+    AWS_SECRET_ACCESS_KEY: $AWS_LAMBDA_SECRET_ACCESS_KEY
+    AWS_REGION: $AWS_LAMBDA_REGION
+  # before_script:
+  #   - apt install -y zip
+  #   - aws configure set aws_access_key_id "$AWS_LAMBDA_ACCESS_KEY_ID"
+  #   - aws configure set aws_secret_access_key "$AWS_LAMBDA_SECRET_ACCESS_KEY"
+    # - aws configure set region "$AWS_LAMBDA_REGION"
+  script:
+    # - aws s3 rm s3://$AWS_LAMBDA_BUCKET_NAME --recursive
+    # - zip -r index.zip .
+    # - aws s3 cp ./ s3://$AWS_LAMBDA_BUCKET_NAME --recursive
+    # - aws lambda update-function-code --function-name "$AWS_LAMBDA_FUNCTION_NAME" --s3-bucket "$AWS_LAMBDA_BUCKET_NAME" --s3-key server/index.mjs
+    - aws lambda update-function-code --function-name "$AWS_LAMBDA_FUNCTION_NAME" --zip-file fileb://frontend/.output/server/function.zip
+  only:
+    - develop  # or your target branch
+
+deploy_to_static:
+  stage: deploy
+  image: instrumentisto/rsync-ssh:alpine
+  variables:
+    DEPLOY_PATH: "/opt/data/www/shawn-huang.net/static/dev-salesmart"
+    DEPLOY_HOST: "shawn-huang.net"
+    DEPLOY_USER: "cicd"
+  script:
+    - mkdir -p ~/.ssh
+    - echo 'Setup ssh'
+    - eval "$(ssh-agent -s)"
+    - ssh-keyscan ${DEPLOY_HOST} >> ~/.ssh/known_hosts
+    - echo "${SHNET_PRIVATE_KEY}"  | ssh-add -
+    - echo 'Syncing to server'
+    - rsync -avz --delete ./frontend/.output/public/ ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}
