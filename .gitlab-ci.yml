@@ -13,7 +13,6 @@ cache:
   - key: 
       files:
         - backend/composer.lock
-    paths:
     policy: pull-push
     paths:
       - backend/vendor/
@@ -54,8 +53,10 @@ staging_frontend_deploy:
 dev_build_frontend:
   stage: build
   image: sflyknife/node-zip
-  only:
-    - develop
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
+      changes:
+        - frontend
   environment: develop
   script:
     - sh devops/builds/dev-fe.sh
@@ -83,7 +84,7 @@ dev_deploy_to_lambda:
   script:
     - aws lambda update-function-code --function-name "$AWS_LAMBDA_FUNCTION_NAME" --zip-file fileb://function.zip
   rules:
-    - if: $CI_COMMIT_REF_NAME == 'develop'
+    - if: $CI_COMMIT_BRANCH == "develop"
       changes:
         - frontend
 
@@ -106,6 +107,6 @@ dev_deploy_to_static:
     - echo 'Syncing to server'
     - rsync -avz --delete ./frontend/.output/public/ ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}
   rules:
-    - if: $CI_COMMIT_REF_NAME == 'develop'
+    - if: $CI_COMMIT_BRANCH == "develop"
       changes:
         - frontend
