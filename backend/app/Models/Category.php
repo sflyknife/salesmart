@@ -73,8 +73,8 @@ class Category extends Model
         return $this->belongsTo(Image::class, 'primary_image_id');
     }
 
-    public function categorys()
+    public function products()
     {
-        return $this->belongsToMany(category::class);
+        return $this->belongsToMany(Product::class)->withTimestamps();
     }
 }
