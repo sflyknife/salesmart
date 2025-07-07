@@ -30,6 +30,7 @@ backend:
   rules:
     - changes:
       - backend
+      - .gitlab-ci.yml
   script:
     - cd backend
     - composer install
@@ -46,7 +47,8 @@ frontend:
     - pnpm install --ignore-scripts
   rules:
     - changes:
-        - frontend
+      - frontend
+      - .gitlab-ci.yml
 
 staging_frontend_deploy:
   stage: deploy
@@ -65,6 +67,7 @@ dev_build_frontend:
     - if: $CI_COMMIT_BRANCH == "develop"
       changes:
         - frontend
+        - .gitlab-ci.yml
   environment: develop
   script:
     - sh devops/builds/dev-fe.sh
@@ -95,6 +98,7 @@ dev_deploy_to_lambda:
     - if: $CI_COMMIT_BRANCH == "develop"
       changes:
         - frontend
+        - .gitlab-ci.yml
 
 dev_deploy_to_static:
   stage: deploy
@@ -118,3 +122,4 @@ dev_deploy_to_static:
     - if: $CI_COMMIT_BRANCH == "develop"
       changes:
         - frontend
+        - .gitlab-ci.yml
