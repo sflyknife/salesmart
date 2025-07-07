@@ -82,10 +82,10 @@ return [
         'pgsql' => [
             'driver'         => 'pgsql',
             'url'            => env('DB_URL'),
-            'host'           => env('DB_HOST', '127.0.0.1'),
-            'port'           => env('DB_PORT', '5432'),
+            'host'           => env('DB_HOST'),
+            'port'           => env('DB_PORT'),
             'database'       => env('DB_DATABASE', 'laravel'),
-            'username'       => env('DB_USERNAME', 'root'),
+            'username'       => env('DB_USERNAME'),
             'password'       => env('DB_PASSWORD', ''),
             'charset'        => env('DB_CHARSET', 'utf8'),
             'prefix'         => '',
