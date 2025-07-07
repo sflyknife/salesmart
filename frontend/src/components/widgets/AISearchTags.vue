@@ -10,7 +10,7 @@
     }>()
 </script>
 <template>
-    <div class="flex">
+    <div class="flex flex-wrap gap-2">
         <TransitionsFadeInOutGroup>
             <WidgetsTag
                 v-for="tag in tags"
@@ -20,7 +20,7 @@
                 deletable
                 variant="ai"
                 :size="size"
-                :class="tagClass"
+                :class="[tagClass, 'flex-nowrap']"
                 @delete="() => $emit('delete:tag', tag)"
             />
         </TransitionsFadeInOutGroup>
