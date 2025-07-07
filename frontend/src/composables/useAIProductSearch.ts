@@ -39,7 +39,7 @@ export const useAIProductSearch = () => {
             input +
             '<<< Only fill the fields if necessary. Use singular for suggestedProducts' +
             'Sortable fields are title, price, sells, stock.' +
-            'Only ouput a JSON string with a format of { suggestedProducts?: string[], minPriceInCents?: number, maxPriceInCent?: number, sortBy?: string, sortAsc?: boolean, onSale?: boolean, inStock?: boolean, categories?: string[], startTimestamp?: number, endTimestamp?: number  }.'
+            'Only ouput a unformated JSON string with a schema of { suggestedProducts?: string[], minPriceInCents?: number, maxPriceInCent?: number, sortBy?: string, sortAsc?: boolean, onSale?: boolean, inStock?: boolean, categories?: string[], startTimestamp?: number, endTimestamp?: number  }.'
 
         aiPrompt.value = prompt
         resume()

@@ -15,7 +15,7 @@ cache:
         - backend/composer.lock
     policy: pull-push
     paths:
-      - backend/vendor/
+      - backend/vendor
 
 workflow:
   rules:
@@ -67,7 +67,7 @@ dev_build_frontend:
   rules:
     - if: $CI_COMMIT_BRANCH == "develop"
       changes:
-        - frontend
+        - frontend/**/*
         - .gitlab-ci.yml
   environment: develop
   script:
@@ -98,7 +98,7 @@ dev_deploy_to_lambda:
   rules:
     - if: $CI_COMMIT_BRANCH == "develop"
       changes:
-        - frontend
+        - frontend/**/*
         - .gitlab-ci.yml
 
 dev_deploy_to_static:
@@ -122,7 +122,7 @@ dev_deploy_to_static:
   rules:
     - if: $CI_COMMIT_BRANCH == "develop"
       changes:
-        - frontend
+        - frontend/**/*
         - .gitlab-ci.yml
 
 dev_deploy_api:
@@ -161,6 +161,6 @@ dev_deploy_api:
   rules:
     - if: $CI_COMMIT_BRANCH == "develop"
       changes:
-        - backend
+        - backend/**/*
         - .gitlab-ci.yml
 
