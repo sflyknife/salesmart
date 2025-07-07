@@ -50,6 +50,9 @@ frontend:
     - changes:
       - .gitlab-ci.yml
       - pnpm-lock.yaml
+  artifacts:
+    paths:
+      - backend/vendor
 
 staging_frontend_deploy:
   stage: deploy
@@ -140,6 +143,9 @@ dev_deploy_api:
     - ssh-keyscan ${DEPLOY_HOST} >> ~/.ssh/known_hosts
     - echo "${SHNET_PRIVATE_KEY}"  | ssh-add -
     - echo 'Syncing to server'
+    - cd backend
+    - composer install --no-dev --optimize-autoloader
+    - cd ..
     - >
       rsync -avz --delete
       --exclude=.env
