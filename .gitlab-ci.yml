@@ -28,8 +28,8 @@ backend:
   stage: install
   image: webdevops/php-dev:8.2
   rules:
-      changes:
-        - backend
+    - changes:
+      - backend
   script:
     - cd backend
     - composer install
