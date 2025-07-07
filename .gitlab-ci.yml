@@ -88,9 +88,6 @@ dev_deploy_to_lambda:
     - if: $CI_COMMIT_REF_NAME == 'develop'
       changes:
         - frontend
-  only:
-    - develop
-
 
 dev_deploy_to_static:
   stage: deploy
@@ -114,6 +111,3 @@ dev_deploy_to_static:
     - if: $CI_COMMIT_REF_NAME == 'develop'
       changes:
         - frontend
-  only:
-    - develop
-
