@@ -3,6 +3,21 @@ stages:
   - build
   - deploy
 
+cache:
+  - key:
+      files:
+        - .pnpm-lock.yaml
+    paths:
+      - .pnpm-store
+    policy: pull-push
+  - key: 
+      files:
+        - backend/composer.lock
+    paths:
+    policy: pull-push
+    paths:
+      - backend/vendor/
+
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
@@ -11,12 +26,6 @@ workflow:
 backend:
   stage: install
   image: webdevops/php-dev:8.2
-  cache:
-    key: $CI_COMMIT_REF_SLUG-php
-    policy: pull-push
-    paths:
-      - backend/vendor/
-      - backend/composer.lock
   script:
     - cd backend
     - composer install
@@ -28,97 +37,71 @@ backend:
 
 frontend:
   stage: install
-  image: node:20-alpine
-  cache:
-    key:
-      files:
-        - .pnpm-lock.yaml
-    paths:
-      - .pnpm-store
+  image: sflyknife/node-zip
   script:
-    - npm install -g corepack@latest
-    - corepack enable pnpm
-    - pnpm config set store-dir .pnpm-store
-    # Install dependencies using a local pnpm store so it can be cached
     - pnpm install --ignore-scripts
     - pnpm codegen
     - pnpm build
 
 staging_frontend_deploy:
   stage: deploy
-  image: node:20-alpine
+  image: sflyknife/node-zip
   only:
     - main
-    - /^release-\/.*$/
   environment: staging
   when: manual
-  cache:
-    key:
-      files:
-        - .pnpm-lock.yaml
-    paths:
-      - .pnpm-store
   script:
     - sh devops/deploys/dev-fe.sh
 
 dev_build_frontend:
   stage: build
-  image: node:22-bookworm
+  image: sflyknife/node-zip
   only:
-    - main
-    - /^release-\/.*$/
-  environment: development
-  cache:
-    key:
-      files:
-        - .pnpm-lock.yaml
-    paths:
-      - .pnpm-store
-  before_script:
-    - apt update
-    - apt install -y zip
+    - develop
+  environment: develop
   script:
     - sh devops/builds/dev-fe.sh
     - cd frontend/.output/server
     - zip -r function.zip .
+    - mv function.zip ../../../function.zip
   artifacts:
     paths:
-      - frontend/.output
+      - frontend/.output/public
+      - function.zip
 
-deploy_to_lambda:
+
+dev_deploy_to_lambda:
   stage: deploy
   image: 
-    name: bitnami/aws-cli
-    # name: amazonlinux:2
-    # name: amazon/aws-cli
+    name: amazon/aws-cli
     entrypoint: [""]
   dependencies:
     - dev_build_frontend
+  environment: develop
   variables:
     AWS_ACCESS_KEY_ID: $AWS_LAMBDA_ACCESS_KEY_ID
     AWS_SECRET_ACCESS_KEY: $AWS_LAMBDA_SECRET_ACCESS_KEY
     AWS_REGION: $AWS_LAMBDA_REGION
-  # before_script:
-  #   - apt install -y zip
-  #   - aws configure set aws_access_key_id "$AWS_LAMBDA_ACCESS_KEY_ID"
-  #   - aws configure set aws_secret_access_key "$AWS_LAMBDA_SECRET_ACCESS_KEY"
-    # - aws configure set region "$AWS_LAMBDA_REGION"
   script:
-    # - aws s3 rm s3://$AWS_LAMBDA_BUCKET_NAME --recursive
-    # - zip -r index.zip .
-    # - aws s3 cp ./ s3://$AWS_LAMBDA_BUCKET_NAME --recursive
-    # - aws lambda update-function-code --function-name "$AWS_LAMBDA_FUNCTION_NAME" --s3-bucket "$AWS_LAMBDA_BUCKET_NAME" --s3-key server/index.mjs
-    - aws lambda update-function-code --function-name "$AWS_LAMBDA_FUNCTION_NAME" --zip-file fileb://frontend/.output/server/function.zip
+    - aws lambda update-function-code --function-name "$AWS_LAMBDA_FUNCTION_NAME" --zip-file fileb://function.zip
+  rules:
+    - if: $CI_COMMIT_REF_NAME == 'develop'
+      changes:
+        - frontend
   only:
-    - develop  # or your target branch
+    - develop
 
-deploy_to_static:
+
+dev_deploy_to_static:
   stage: deploy
   image: instrumentisto/rsync-ssh:alpine
+  environment: develop
   variables:
     DEPLOY_PATH: "/opt/data/www/shawn-huang.net/static/dev-salesmart"
     DEPLOY_HOST: "shawn-huang.net"
     DEPLOY_USER: "cicd"
+  dependencies:
+    - dev_build_frontend
   script:
     - mkdir -p ~/.ssh
     - echo 'Setup ssh'
@@ -127,3 +110,10 @@ deploy_to_static:
     - echo "${SHNET_PRIVATE_KEY}"  | ssh-add -
     - echo 'Syncing to server'
     - rsync -avz --delete ./frontend/.output/public/ ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}
+  rules:
+    - if: $CI_COMMIT_REF_NAME == 'develop'
+      changes:
+        - frontend
+  only:
+    - develop
+
