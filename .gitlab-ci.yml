@@ -40,8 +40,6 @@ frontend:
   image: sflyknife/node-zip
   script:
     - pnpm install --ignore-scripts
-    - pnpm codegen
-    - pnpm build
 
 staging_frontend_deploy:
   stage: deploy
