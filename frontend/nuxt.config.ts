@@ -1,35 +1,23 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-const modules: string[] = [
-    '@nuxt/eslint',
-    '@nuxtjs/tailwindcss',
-    '@pinia/nuxt',
-    '@vueuse/nuxt',
-]
-
 const cdnURL: string | undefined = process.env.NUXT_CDN_URL || undefined
-if (process.env.NUXTHUB_ENABLED === '1') {
-    modules.push('@nuxthub/core')
-}
 
+// console.log('env', process.env)
 export default defineNuxtConfig({
     devtools: { enabled: true },
-    modules,
-    // postcss: {
-    //     plugins: {
-    //         tailwindcss: {},
-    //         autoprefixer: {},
-    //     },
-    // },
+    modules: [
+        '@nuxt/eslint',
+        '@nuxtjs/tailwindcss',
+        '@pinia/nuxt',
+        '@vueuse/nuxt',
+    ],
     tailwindcss: {},
     build: {
         transpile: ['@urql/vue'],
     },
     srcDir: 'src/',
     runtimeConfig: {
-        app: {
-            GRAPHQL_ENDPOINT: process.env.VITE_GRAPHQL_ENDPOINT,
-        },
         public: {
+            GRAPHQL_ENDPOINT: process.env.VITE_GRAPHQL_ENDPOINT,
             ASSET_URL_PREFIX: process.env.VITE_ASSET_URL,
             STRIPE_PUBLIC_KEY: process.env.VITE_STRIPE_PUBLIC_KEY,
         },
