@@ -1,5 +1,6 @@
 stages:
   - install
+  - test
   - build
   - deploy
 
@@ -40,6 +41,28 @@ backend:
     # - php artisan jwt:keygen
     # # - php artisan migrate
     # - php artisan test
+
+test_backend:
+  stage: test
+  image: webdevops/php-dev:8.2
+  rules:
+    - changes:
+      - backend/**/*
+      - .gitlab-ci.yml
+  script:
+    - echo 'Running backend tests...'
+    - echo 'No implemented tests yet'
+
+test_frontend:
+  stage: test
+  image: sflyknife/node-zip
+  rules:
+    - changes:
+      - frontend/**/*
+      - .gitlab-ci.yml
+  script:
+    - echo 'Running frontend tests...'
+    - echo 'No implemented tests yet'
 
 frontend:
   stage: install
