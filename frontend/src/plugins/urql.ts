@@ -19,6 +19,9 @@ export default defineNuxtPlugin((nuxt) => {
 
     const ssr = ssrExchange({
         isClient: import.meta.client,
+        initialState: import.meta.server
+            ? (nuxt.payload[ssrKey] as SSRData)
+            : undefined,
     })
     // when app is created in browser, restore SSR state from nuxt payload
     if (import.meta.client) {
