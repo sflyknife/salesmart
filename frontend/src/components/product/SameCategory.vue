@@ -33,7 +33,7 @@
                 </NuxtLink>
             </h2>
             <div
-                class="relative overflow-x-auto overflow-y-hidden md:static md:overflow-hidden"
+                class="relative overflow-x-auto overflow-y-hidden md:static md:overflow-visible"
             >
                 <div
                     class="grid gap-8 w-fit"
