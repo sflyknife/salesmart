@@ -83,7 +83,7 @@
                         :value="product.price"
                         :variant="
                             Boolean(!product.salePrice || !product.onSale)
-                                ? priceVariant ?? 'primary'
+                                ? (priceVariant ?? 'primary')
                                 : undefined
                         "
                         :class="{

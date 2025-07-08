@@ -1,10 +1,10 @@
 #import ../fragments/user.graphql
 mutation Login($input: LoginInput!) {
-  login(input: $input) {
-    accessToken
-    refreshToken
-    user {
-      ...UserFragment
+    login(input: $input) {
+        accessToken
+        refreshToken
+        user {
+            ...UserFragment
+        }
     }
-  }
 }

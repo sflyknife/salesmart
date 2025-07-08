@@ -39,13 +39,16 @@
                     :skeleton="{
                         cols: 4,
                         rows: 3,
-                        rowClass: 'grid-cols-4 gap-8 w-full h-32',
+                        rowClass:
+                            'grid-cols-2 md:grid-cols-4 sm:grid-cols-3 gap-8 w-full h-32',
                     }"
                     :loading="true"
                 />
             </template>
             <template v-else-if="data">
-                <div class="grid grid-cols-4 gap-8 my-12">
+                <div
+                    class="grid grid-cols-2 md:grid-cols-4 sm:grid-cols-3 gap-8 my-12"
+                >
                     <ProductFeatured
                         v-for="product in data.products.data"
                         :key="product.slug"

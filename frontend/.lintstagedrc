@@ -1,11 +1,5 @@
 {
-  "*.ts": [
-    "prettier --write",
-    "eslint"
-  ],
-  "*.vue": [
-    "eslint",
-    "prettier --write"
-  ],
-  "*.scss": "prettier --write"
+    "*.ts": ["prettier --write", "eslint"],
+    "*.vue": ["eslint", "prettier --write"],
+    "*.scss": "prettier --write"
 }

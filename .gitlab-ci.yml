@@ -30,8 +30,7 @@ backend:
   image: webdevops/php-dev:8.2
   rules:
     - changes:
-      - backend/composer.json
-      - backend/composer.lock
+      - backend/**/*
       - .gitlab-ci.yml
   script:
     - cd backend
