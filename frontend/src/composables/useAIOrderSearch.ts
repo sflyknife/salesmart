@@ -38,7 +38,7 @@ export const useAIOrderSearch = () => {
             '<<< Only fill the fields if necessary. ' +
             `Now is ${new Date()}.` +
             `Supported status: ('pending', 'processing', 'dispatched', 'delivered', 'declined', 'cancelled').` +
-            'ONLY output a JSON string with a format of { dateStart?: string, dateEnd?: string, minTotalInCents?: number, maxTotalInCents?: number, status?: string[] }. No explanation .'
+            'ONLY output a unformated JSON string with a schema of { dateStart?: string, dateEnd?: string, minTotalInCents?: number, maxTotalInCents?: number, status?: string[] }. No explanation .'
         aiPrompt.value = prompt
         resume()
     }

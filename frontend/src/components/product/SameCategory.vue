@@ -33,17 +33,22 @@
                 </NuxtLink>
             </h2>
             <div
-                class="grid gap-8"
-                :style="{
-                    gridTemplateColumns: `repeat(${count}, 1fr)`,
-                }"
+                class="relative overflow-x-auto overflow-y-hidden md:static md:overflow-hidden"
             >
-                <ProductFeatured
-                    v-for="product in data?.category?.products.data"
-                    :key="product.slug"
-                    :product="product"
-                    variant="secondary"
-                />
+                <div
+                    class="grid gap-8 w-fit"
+                    :style="{
+                        gridTemplateColumns: `repeat(${count}, 1fr)`,
+                    }"
+                >
+                    <ProductFeatured
+                        v-for="product in data?.category?.products.data"
+                        :key="product.slug"
+                        :product="product"
+                        variant="secondary"
+                        class="min-w-[50vw] md:min-w-[unset]"
+                    />
+                </div>
             </div>
         </template>
     </div>

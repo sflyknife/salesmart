@@ -27,27 +27,22 @@
         title: data.value.product.title,
         meta: [
             {
-                hid: 'description',
                 name: 'description',
                 content: data.value.product.metaDescription,
             },
             {
-                hid: 'keywords',
                 name: 'keywords',
                 content: data.value.product.tags.map((t) => t.title).join(', '),
             },
             {
-                hid: 'og:title',
                 property: 'og:title',
                 content: data.value.product.title,
             },
             {
-                hid: 'og:description',
                 property: 'og:description',
                 content: data.value.product.metaDescription,
             },
             {
-                hid: 'og:image',
                 property: 'og:image',
                 content: data.value.product.primaryImage?.path
                     ? getAssetUrl.value(data.value.product.primaryImage.path)
@@ -94,10 +89,10 @@
                 /
                 <span class="text-primary">{{ data.product.title }}</span>
             </div>
-            <div class="grid grid-cols-2 gap-x-16">
+            <div class="grid md:grid-cols-2 gap-x-16">
                 <UploadedImage
                     :src="data.product.primaryImage?.path"
-                    class="w-full aspect-square rounded-lg"
+                    class="w-full md:aspect-square rounded-lg"
                 />
                 <div>
                     <h1
@@ -118,15 +113,15 @@
                     <p>
                         {{ data.product.description }}
                     </p>
-                    <div>
-                        <p class="my-8">
+                    <div class="flex flex-col md:block items-end">
+                        <p class="my-4 md:my-8">
                             <LabelsMoney
                                 :value="
                                     onSale
                                         ? data.product.salePrice
                                         : data.product.price
                                 "
-                                class="font-semibold text-6xl"
+                                class="font-semibold text-2xl md:text-6xl"
                                 :class="{
                                     'text-orange-500 hover:scale-150 block w-fit transition-transform hover:drop-shadow-lg':
                                         onSale,
@@ -134,7 +129,7 @@
                                 }"
                             />
                         </p>
-                        <p v-if="onSale" class="mb-8 text font-medium">
+                        <p v-if="onSale" class="my-4 md:my-8text font-medium">
                             Was:
                             <LabelsMoney
                                 class="label-primary"
@@ -145,10 +140,12 @@
                             />
                             / Kg
                         </p>
-                        <p class="text-primary font-medium text-lg mb-4">
+                        <p
+                            class="text-primary font-medium text-lg mb-2 md:mb-4"
+                        >
                             In Stock
                         </p>
-                        <p class="mb-4">
+                        <p class="mb-2 md:mb-4">
                             Ship to <u>Auckland</u> $4.99 By NZ Post (3 - 5
                             days)
                         </p>

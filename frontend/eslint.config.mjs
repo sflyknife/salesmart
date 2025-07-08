@@ -7,9 +7,7 @@ import unusedImports from 'eslint-plugin-unused-imports'
 export default withNuxt(
     // Your custom configs here
     {
-        ignores: [
-            'graphql/**/*.ts',
-        ],
+        ignores: ['graphql/**/*.ts'],
     },
     [
         prettierPlugin,
@@ -48,20 +46,22 @@ export default withNuxt(
                 //     },
                 // ],
                 // '@typescript-eslint/no-unused-vars': 'off',
-                'vue/attributes-order': ['error', {
-                    "order": [
-                        "DEFINITION",
-                        "LIST_RENDERING",
-                        "CONDITIONALS",
-                        "RENDER_MODIFIERS",
-                        "GLOBAL",
-                        ["UNIQUE", "SLOT"],
-                        "TWO_WAY_BINDING",
-                        "OTHER_DIRECTIVES",
-                        "OTHER_ATTR",
-                        "EVENTS",
-                        "CONTENT"
-                      ],
+                'vue/attributes-order': [
+                    'error',
+                    {
+                        order: [
+                            'DEFINITION',
+                            'LIST_RENDERING',
+                            'CONDITIONALS',
+                            'RENDER_MODIFIERS',
+                            'GLOBAL',
+                            ['UNIQUE', 'SLOT'],
+                            'TWO_WAY_BINDING',
+                            'OTHER_DIRECTIVES',
+                            'OTHER_ATTR',
+                            'EVENTS',
+                            'CONTENT',
+                        ],
                     },
                 ],
             },

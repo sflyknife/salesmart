@@ -48,7 +48,9 @@
             <p>
                 {{ data.category.description }}
             </p>
-            <div class="grid grid-cols-4 gap-8 my-12">
+            <div
+                class="grid sm:grid-cols-3 grid-cols-2 md:grid-cols-4 gap-8 my-12"
+            >
                 <ProductFeatured
                     v-for="product in data.category.products.data"
                     :key="product.slug"

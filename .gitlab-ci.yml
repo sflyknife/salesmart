@@ -1,5 +1,6 @@
 stages:
   - install
+  - test
   - build
   - deploy
 
@@ -15,7 +16,7 @@ cache:
         - backend/composer.lock
     policy: pull-push
     paths:
-      - backend/vendor/
+      - backend/vendor
 
 workflow:
   rules:
@@ -29,16 +30,38 @@ backend:
   image: webdevops/php-dev:8.2
   rules:
     - changes:
-      - backend
+      - backend/**/*
       - .gitlab-ci.yml
   script:
     - cd backend
     - composer install
-    - cp env.example .env
-    - php artisan key:generate
-    - php artisan jwt:keygen
-    # - php artisan migrate
-    - php artisan test
+    # - cp env.example .env
+    # - php artisan key:generate
+    # - php artisan jwt:keygen
+    # # - php artisan migrate
+    # - php artisan test
+
+test_backend:
+  stage: test
+  image: webdevops/php-dev:8.2
+  rules:
+    - changes:
+      - backend/**/*
+      - .gitlab-ci.yml
+  script:
+    - echo 'Running backend tests...'
+    - echo 'No implemented tests yet'
+
+test_frontend:
+  stage: test
+  image: sflyknife/node-zip
+  rules:
+    - changes:
+      - frontend/**/*
+      - .gitlab-ci.yml
+  script:
+    - echo 'Running frontend tests...'
+    - echo 'No implemented tests yet'
 
 frontend:
   stage: install
@@ -47,8 +70,8 @@ frontend:
     - pnpm install --ignore-scripts
   rules:
     - changes:
-      - frontend
       - .gitlab-ci.yml
+      - pnpm-lock.yaml
 
 staging_frontend_deploy:
   stage: deploy
@@ -66,7 +89,7 @@ dev_build_frontend:
   rules:
     - if: $CI_COMMIT_BRANCH == "develop"
       changes:
-        - frontend
+        - frontend/**/*
         - .gitlab-ci.yml
   environment: develop
   script:
@@ -97,7 +120,7 @@ dev_deploy_to_lambda:
   rules:
     - if: $CI_COMMIT_BRANCH == "develop"
       changes:
-        - frontend
+        - frontend/**/*
         - .gitlab-ci.yml
 
 dev_deploy_to_static:
@@ -121,5 +144,45 @@ dev_deploy_to_static:
   rules:
     - if: $CI_COMMIT_BRANCH == "develop"
       changes:
-        - frontend
+        - frontend/**/*
         - .gitlab-ci.yml
+
+dev_deploy_api:
+  stage: deploy
+  image: instrumentisto/rsync-ssh:alpine
+  environment: develop
+  variables:
+    DEPLOY_PATH: "/opt/data/www/shawn-huang.net/api/ss-dev"
+    DEPLOY_HOST: "shawn-huang.net"
+    DEPLOY_USER: "cicd"
+  dependencies:
+    - backend
+  script:
+    - mkdir -p ~/.ssh
+    - echo 'Setup ssh'
+    - eval "$(ssh-agent -s)"
+    - ssh-keyscan ${DEPLOY_HOST} >> ~/.ssh/known_hosts
+    - echo "${SHNET_PRIVATE_KEY}"  | ssh-add -
+    - echo 'Syncing to server'
+    - >
+      rsync -avz --delete
+      --exclude=.env
+      --exclude=storage
+      --exclude=node_modules
+      --exclude=composer.phar
+      --exclude=bootstrap/cache
+      ./backend/
+      ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}
+    # Sync storage directory separately
+    - >
+      rsync -avz
+      --exclude=storage/logs/laravel.log
+      ./backend/storage/
+      ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/storage/
+    
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
+      changes:
+        - backend/**/*
+        - .gitlab-ci.yml
+

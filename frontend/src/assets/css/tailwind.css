@@ -107,7 +107,7 @@
 
 /* boxes */
 .box-primary {
-    @apply border-primary-300 dark:border-primary-600 focus:outline-none focus:border-primary-500 dark:focus:border-primary-400 focus:ring ring-primary-200 dark:ring-primary-700 ring-opacity-50; 
+    @apply border-primary-300 dark:border-primary-600 focus:outline-none focus:border-primary-500 dark:focus:border-primary-400 focus:ring ring-primary-200 dark:ring-primary-700 ring-opacity-50;
 }
 
 .box-secondary {
@@ -125,7 +125,6 @@
 .box-warning {
     @apply border-yellow-400 dark:border-yellow-600 focus:outline-none focus:border-yellow-500 dark:focus:border-yellow-400 focus:ring ring-yellow-200 dark:ring-yellow-700 ring-opacity-50;
 }
-
 
 .form-field {
     @apply grid grid-cols-[1fr,3fr] gap-x-4 mb-4 items-center;
@@ -150,7 +149,8 @@
     @apply blur opacity-0;
 }
 
-html, body {
+html,
+body {
     @apply dark:bg-black;
 }
 
@@ -168,14 +168,13 @@ html, body {
     }
 }
 
-
 @layer base {
-    input[type=number].appearance-none::-webkit-inner-spin-button,
-    input[type=number].appearance-none::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
+    input[type='number'].appearance-none::-webkit-inner-spin-button,
+    input[type='number'].appearance-none::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
     }
-    input[type=number].appearance-none {
-      -moz-appearance:textfield;
+    input[type='number'].appearance-none {
+        -moz-appearance: textfield;
     }
-  }
+}

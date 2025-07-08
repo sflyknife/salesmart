@@ -1,4 +1,4 @@
-query AdminCategories ($first: Int, $page: Int) {
+query AdminCategories($first: Int, $page: Int) {
     categories(first: $first, page: $page) {
         data {
             id
