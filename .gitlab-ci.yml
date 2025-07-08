@@ -41,27 +41,6 @@ backend:
     # # - php artisan migrate
     # - php artisan test
 
-test_backend:
-  stage: test
-  image: webdevops/php-dev:8.2
-  rules:
-    - changes:
-      - backend/**/*
-      - .gitlab-ci.yml
-  script:
-    - echo 'Running backend tests...'
-    - echo 'No implemented tests yet'
-
-test_frontend:
-  stage: test
-  image: sflyknife/node-zip
-  rules:
-    - changes:
-      - frontend/**/*
-      - .gitlab-ci.yml
-  script:
-    - echo 'Running frontend tests...'
-    - echo 'No implemented tests yet'
 
 frontend:
   stage: install
@@ -73,15 +52,27 @@ frontend:
       - .gitlab-ci.yml
       - pnpm-lock.yaml
 
-staging_frontend_deploy:
-  stage: deploy
-  image: sflyknife/node-zip
-  only:
-    - main
-  environment: staging
-  when: manual
+test_backend:
+  stage: test
+  cache: []
+  rules:
+    - changes:
+      - backend/**/*
+      - .gitlab-ci.yml
   script:
-    - sh devops/deploys/dev-fe.sh
+    - echo 'Running backend tests...'
+    - echo 'No implemented tests yet'
+
+test_frontend:
+  stage: test
+  cache: []
+  rules:
+    - changes:
+      - frontend/**/*
+      - .gitlab-ci.yml
+  script:
+    - echo 'Running frontend tests...'
+    - echo 'No implemented tests yet'
 
 dev_build_frontend:
   stage: build
@@ -186,3 +177,13 @@ dev_deploy_api:
         - backend/**/*
         - .gitlab-ci.yml
 
+
+staging_frontend_deploy:
+  stage: deploy
+  image: sflyknife/node-zip
+  only:
+    - main
+  environment: staging
+  when: manual
+  script:
+    - sh devops/deploys/staging-fe.sh
