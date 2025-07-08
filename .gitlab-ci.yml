@@ -54,6 +54,7 @@ frontend:
 
 test_backend:
   stage: test
+  image: webdevops/php-dev:8.2
   cache: []
   rules:
     - changes:
@@ -65,6 +66,7 @@ test_backend:
 
 test_frontend:
   stage: test
+  image: sflyknife/node-zip
   cache: []
   rules:
     - changes:
