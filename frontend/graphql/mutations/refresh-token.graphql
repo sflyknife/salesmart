@@ -1,10 +1,10 @@
 #import ../fragments/user-fragment.graphql
 mutation RefreshToken($token: String!) {
-  refreshToken(token: $token) {
-    accessToken
-    refreshToken
-    user {
-      ...UserFragment
+    refreshToken(token: $token) {
+        accessToken
+        refreshToken
+        user {
+            ...UserFragment
+        }
     }
-  }
 }

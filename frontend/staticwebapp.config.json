@@ -1,18 +1,18 @@
 {
-  "routes": [
-    {
-      "route": "/index.html",
-      "redirect": "/"
+    "routes": [
+        {
+            "route": "/index.html",
+            "redirect": "/"
+        },
+        {
+            "route": "/",
+            "rewrite": "/api/server"
+        }
+    ],
+    "platform": {
+        "apiRuntime": "node:20"
     },
-    {
-      "route": "/",
-      "rewrite": "/api/server"
+    "navigationFallback": {
+        "rewrite": "/api/server"
     }
-  ],
-  "platform": {
-    "apiRuntime": "node:20"
-  },
-  "navigationFallback": {
-    "rewrite": "/api/server"
-  }
 }

@@ -42,8 +42,8 @@
             </ButtonsBase>
             <span v-else></span>
         </h3>
-        <div class="grid grid-cols-4">
-            <div class="pr-4">
+        <div class="md:grid md:grid-cols-4">
+            <div class="md:pr-4 flex md:block justify-between w-full">
                 <div class="pb-2">Overall Reviews</div>
                 <div>
                     <div class="flex w-fit pb-4 items-center">
@@ -92,12 +92,12 @@
                     </div>
                 </div>
             </div>
-            <div class="col-span-3">
+            <div class="md:col-span-3">
                 <div
                     v-if="data?.product?.reviews.data.length === 0"
-                    class="ml-32"
+                    class="md:ml-32"
                 >
-                    <div class="mb-4">
+                    <div class="mb-4 mt-4 md:mt-0">
                         No reviews yet, be the first to write one!
                     </div>
                     <div class="pane-primary p-4 rounded-lg">

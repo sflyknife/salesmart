@@ -74,7 +74,6 @@ bun run preview
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
 
-
 ### Work journal
 
 This week was a productive week. The biggest achievement was the Stripe intergration and payment processing. When this project is released, customers can use real cards to purchase products and services.
