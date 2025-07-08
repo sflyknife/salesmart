@@ -59,7 +59,7 @@ export default defineNuxtPlugin((nuxt) => {
     const cache = graphCacheExchange(cacheConfig)
 
     const client = createClient({
-        url: config.app.GRAPHQL_ENDPOINT,
+        url: config.public.GRAPHQL_ENDPOINT,
         exchanges: [
             cache,
             createAuthExchange(nuxt.ssrContext),

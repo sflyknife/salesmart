@@ -186,6 +186,8 @@ staging_frontend_deploy:
   only:
     - main
   environment: staging
+  variables:
+    VITE_NUXTHUB_ENABLED: "1"
   when: manual
   script:
     - sh devops/deploys/staging-fe.sh
