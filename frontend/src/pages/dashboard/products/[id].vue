@@ -128,7 +128,7 @@
                     size="sm"
                     :image-src="data?.adminProduct?.primaryImage?.path"
                     :with-button="!!id"
-                    :updating="updatingImage"
+                    :uploading="updatingImage"
                     @submit.prevent="onImageSubmit"
                     @update:image="primaryImage = $event"
                 />
