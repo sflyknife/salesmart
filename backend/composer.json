@@ -10,6 +10,7 @@
         "firebase/php-jwt": "^6.10",
         "laravel/framework": "^11.9",
         "laravel/tinker": "^2.9",
+        "league/flysystem-aws-s3-v3": "^3.0",
         "mll-lab/laravel-graphiql": "^3.2",
         "mozex/anthropic-laravel": "^1.0",
         "nuwave/lighthouse": "^6.38",
