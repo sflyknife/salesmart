@@ -163,12 +163,19 @@ dev_deploy_api:
     - backend
   script:
     - sh devops/deploys/dev-be.sh
-    
   rules:
     - if: $CI_COMMIT_BRANCH == "develop"
       changes:
         - backend/**/*
         - .gitlab-ci.yml
+        - devops/deploys/dev-be.sh
+  cache:
+    - key: 
+        files:
+          - backend/composer.lock
+      policy: pull
+      paths:
+        - backend/vendor
 
 
 staging_frontend_deploy:

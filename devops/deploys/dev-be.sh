@@ -5,13 +5,13 @@ eval "$(ssh-agent -s)"
 ssh-keyscan ${DEPLOY_HOST} >> ~/.ssh/known_hosts
 echo "${SHNET_PRIVATE_KEY}"  | ssh-add -
 cd backend
-echo 'Syncing to server'
 
-if [ -z "vendor" ]; then
-  echo 'Vendor directory not found'
-  exit 1
+if [ ! -d "vendor" ]; then
+    # Check if vendor is cached
+    composer install --no-dev --optimize-autoloader
 fi
 
+echo 'Syncing to server'
 rsync -avz \
     --delete \
     --exclude=.env \
