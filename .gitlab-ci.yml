@@ -35,11 +35,13 @@ backend:
   script:
     - cd backend
     - composer install
-    # - cp env.example .env
-    # - php artisan key:generate
-    # - php artisan jwt:keygen
-    # # - php artisan migrate
-    # - php artisan test
+  cache:
+    - key: 
+        files:
+          - backend/composer.lock
+      policy: pull-push
+      paths:
+        - backend/vendor
 
 
 frontend:
@@ -57,7 +59,7 @@ frontend:
           - .pnpm-lock.yaml
       paths:
         - .pnpm-store
-      policy: push
+      policy: pull-push
 
 test_backend:
   stage: test
@@ -149,7 +151,7 @@ dev_deploy_to_static:
 
 dev_deploy_api:
   stage: deploy
-  image: instrumentisto/rsync-ssh:alpine
+  image: webdevops/php-dev:8.2
   environment: develop
   variables:
     DEPLOY_PATH: "/opt/data/www/shawn-huang.net/api/ss-dev"

@@ -1,3 +1,4 @@
+#!/bin/bash
 mkdir -p ~/.ssh
 echo 'Setup ssh'
 eval "$(ssh-agent -s)"
@@ -12,8 +13,8 @@ rsync -avz --delete \
       --exclude=composer.phar \
       --exclude=bootstrap/cache
       . \
-      ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}
+      "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}"
 rsync -avz \
     --exclude=storage/logs/laravel.log \
     ./storage/ \
-    ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/storage/
+    "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/storage/"
