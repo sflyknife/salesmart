@@ -10,11 +10,11 @@ cache:
         - .pnpm-lock.yaml
     paths:
       - .pnpm-store
-    policy: pull-push
+    policy: pull
   - key: 
       files:
         - backend/composer.lock
-    policy: pull-push
+    policy: pull
     paths:
       - backend/vendor
 
@@ -51,6 +51,13 @@ frontend:
     - changes:
       - .gitlab-ci.yml
       - pnpm-lock.yaml
+  cache:
+    - key:
+        files:
+          - .pnpm-lock.yaml
+      paths:
+        - .pnpm-store
+      policy: push
 
 test_backend:
   stage: test
@@ -151,27 +158,7 @@ dev_deploy_api:
   dependencies:
     - backend
   script:
-    - mkdir -p ~/.ssh
-    - echo 'Setup ssh'
-    - eval "$(ssh-agent -s)"
-    - ssh-keyscan ${DEPLOY_HOST} >> ~/.ssh/known_hosts
-    - echo "${SHNET_PRIVATE_KEY}"  | ssh-add -
-    - echo 'Syncing to server'
-    - >
-      rsync -avz --delete
-      --exclude=.env
-      --exclude=storage
-      --exclude=node_modules
-      --exclude=composer.phar
-      --exclude=bootstrap/cache
-      ./backend/
-      ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}
-    # Sync storage directory separately
-    - >
-      rsync -avz
-      --exclude=storage/logs/laravel.log
-      ./backend/storage/
-      ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/storage/
+    - sh devops/deploys/dev-be.sh
     
   rules:
     - if: $CI_COMMIT_BRANCH == "develop"
