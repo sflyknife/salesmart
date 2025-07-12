@@ -21,7 +21,6 @@ rsync -avz \
     --exclude=bootstrap/cache \
     . ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/
 
-rsync -a \
-    --delete \
+rsync -avz \
     --exclude=storage/logs/laravel.log \
     ./storage/ ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/storage/
