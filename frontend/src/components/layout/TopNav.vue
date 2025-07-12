@@ -2,9 +2,14 @@
     import {
         mdiAccount,
         mdiAccountBadge,
+        mdiAppsBox,
         mdiCreation,
+        mdiHome,
+        mdiListBox,
+        mdiLogin,
         mdiLogout,
         mdiMagnify,
+        mdiMenu,
         mdiThemeLightDark,
         mdiViewDashboard,
         mdiWeatherNight,
@@ -27,12 +32,18 @@
         navigateTo(`/products?search=${encodeURIComponent(prompt)}&type=ai`)
     }
     const aiModelOpen = ref(false)
+    const menuOpen = ref(false)
+    const menuItemClass =
+        'lg:link-primary hover:underline flex items-center gap-2 ' +
+        'border-b-primary-100 dark:border-b-primary-600/80 border-b lg:border-b-0 last:border-b-0 py-2 lg:py-0'
 </script>
 
 <template>
     <!-- Navbar -->
     <nav class="pane-secondary p-4">
-        <div class="container mx-auto flex justify-between items-center">
+        <div
+            class="container mx-auto flex justify-between items-center flex-wrap lg:flex-nowrap"
+        >
             <NuxtLink
                 to="/"
                 class="text-2xl font-bold text-primary-500 dark:text-primary-400"
@@ -40,7 +51,7 @@
             >
             <!-- theme toggle -->
             <div
-                class="px-4 cursor-pointer hover:text-secondary-300 transition-colors relative group"
+                class="px-4 cursor-pointer hover:text-secondary-300 transition-colors relative group ml-auto lg:ml-0"
                 @click="themeStore.toggleTheme()"
             >
                 <SvgIcon
@@ -55,12 +66,20 @@
                 />
                 <WidgetsTooltip position="bottom">Toggle Theme</WidgetsTooltip>
             </div>
-            <div class="flex items-center grow">
+            <div class="btn-group lg:hidden">
+                <ButtonsIcon
+                    variant="secondary"
+                    :icon="mdiMagnify"
+                    @click="navigateTo('/products')"
+                />
+                <ButtonsIcon :icon="mdiMenu" @click="menuOpen = !menuOpen" />
+            </div>
+            <div class="flex items-center grow basis-full lg:basis-auto">
                 <!-- Search Input -->
                 <form
                     v-if="route.name !== 'products'"
                     id="top-search-form"
-                    class="relative flex items-center"
+                    class="relative lg:flex items-center hidden"
                     action="/products"
                     @submit.prevent="onSearchSubmit"
                 >
@@ -87,35 +106,38 @@
                         @click="onAiSearch"
                     />
                 </form>
-                <div class="grow"></div>
-                <div class="flex gap-6">
-                    <NuxtLink to="/" class="link-primary hover:underline"
-                        >Home</NuxtLink
-                    >
-                    <NuxtLink
-                        to="/categories"
-                        class="link-primary hover:underline"
-                        >Categories</NuxtLink
-                    >
-                    <NuxtLink
-                        to="/products"
-                        class="link-primary hover:underline"
-                        >Products</NuxtLink
-                    >
+                <div class="grow hidden lg:block"></div>
+                <div
+                    :class="[
+                        'lg:flex gap-6 pane-primary lg:w-fit lg:bg-transparent px-2 lg:px-0 rounded-md lg:rounded-none mt-2',
+                        menuOpen ? 'block w-full' : 'hidden',
+                    ]"
+                    @click.stop="menuOpen = false"
+                >
+                    <NuxtLink to="/" :class="menuItemClass">
+                        <SvgIcon :icon="mdiHome" class="lg:hidden" />
+                        Home
+                    </NuxtLink>
+                    <NuxtLink to="/categories" :class="menuItemClass">
+                        <SvgIcon :icon="mdiListBox" class="lg:hidden" />
+                        Categories
+                    </NuxtLink>
+                    <NuxtLink to="/products" :class="menuItemClass">
+                        <SvgIcon :icon="mdiAppsBox" class="lg:hidden" />
+                        Products
+                    </NuxtLink>
                     <template v-if="!userStore.user">
-                        <NuxtLink
-                            to="/register"
-                            class="link-primary hover:underline"
-                            >Register</NuxtLink
-                        >
-                        <NuxtLink
-                            to="/login"
-                            class="link-primary hover:underline"
-                            >Login</NuxtLink
-                        >
+                        <NuxtLink to="/register" :class="menuItemClass">
+                            <SvgIcon :icon="mdiAccount" class="lg:hidden" />
+                            Register
+                        </NuxtLink>
+                        <NuxtLink to="/login" :class="menuItemClass">
+                            <SvgIcon :icon="mdiLogin" class="lg:hidden" />
+                            Login
+                        </NuxtLink>
                     </template>
                     <template v-else>
-                        <div class="flex gap-2">
+                        <div class="flex gap-2 flex-col lg:flex-row">
                             <ButtonsShoppingCart />
                             <ButtonsNotifications />
                             <ClientOnly>
