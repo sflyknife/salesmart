@@ -81,7 +81,7 @@
         formData.description = backupDescription.value
         backupDescription.value = ''
         aiPrompt.value = ''
-        aiQueryData.value
+        aiQueryData.value = undefined
     }
 
     watch(aiObj, (obj) => {
