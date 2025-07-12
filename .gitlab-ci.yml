@@ -117,6 +117,7 @@ dev_deploy_to_lambda:
     AWS_ACCESS_KEY_ID: $AWS_LAMBDA_ACCESS_KEY_ID
     AWS_SECRET_ACCESS_KEY: $AWS_LAMBDA_SECRET_ACCESS_KEY
     AWS_REGION: $AWS_LAMBDA_REGION
+  cache: []
   script:
     - aws lambda update-function-code --function-name "$AWS_LAMBDA_FUNCTION_NAME" --zip-file fileb://function.zip
   rules:
@@ -133,6 +134,7 @@ dev_deploy_to_static:
     DEPLOY_PATH: "/opt/data/www/shawn-huang.net/static/dev-salesmart"
     DEPLOY_HOST: "shawn-huang.net"
     DEPLOY_USER: "cicd"
+  cache: []
   dependencies:
     - dev_build_frontend
   script:
