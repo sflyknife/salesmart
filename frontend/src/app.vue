@@ -27,7 +27,7 @@
                 userStore.setUser(user)
             }
         } catch (e) {
-            console.error('Failed to refresh token:')
+            console.error('Failed to refresh token:', e)
         }
     } else if (
         decodedAccessToken &&

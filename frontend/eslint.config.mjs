@@ -30,6 +30,7 @@ export default withNuxt(
                         varsIgnorePattern: '^_',
                         args: 'after-used',
                         argsIgnorePattern: '^_',
+                        caughtErrors: 'none',
                     },
                 ],
                 'object-curly-spacing': ['error', 'always'],
@@ -45,7 +46,13 @@ export default withNuxt(
                 //         prefer: 'type-imports',
                 //     },
                 // ],
-                // '@typescript-eslint/no-unused-vars': 'off',
+                // '@typescript-eslint/no-unused-vars': [
+                //     'error',
+                //     {
+                //         caughtErrors: "none',
+                //     },
+                // ],
+                '@typescript-eslint/no-unused-vars': 'off',
                 'vue/attributes-order': [
                     'error',
                     {

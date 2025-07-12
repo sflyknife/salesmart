@@ -148,27 +148,24 @@
 .page-leave-to {
     @apply blur opacity-0;
 }
-
-html,
-body {
-    @apply dark:bg-black;
-}
-
-:root {
-    ::-webkit-scrollbar {
-        width: 10px;
-        height: 10px;
-    }
-    ::-webkit-scrollbar-thumb {
-        background-color: rgba(0, 0, 0, 0.2);
-        border-radius: 10px;
-    }
-    ::-webkit-scrollbar-track {
-        background-color: transparent;
-    }
+.btn-group {
+    @apply [&>:not(:first-child)]:rounded-l-none [&>:not(:last-child)]:rounded-r-none;
 }
 
 @layer base {
+    :root {
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background-color: transparent;
+        }
+    }
     input[type='number'].appearance-none::-webkit-inner-spin-button,
     input[type='number'].appearance-none::-webkit-outer-spin-button {
         -webkit-appearance: none;

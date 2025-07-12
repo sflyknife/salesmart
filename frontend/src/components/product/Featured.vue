@@ -12,7 +12,7 @@
 </script>
 <template>
     <div
-        class="group relative rounded-lg shadow-lg transform hover:scale-105 transition-transform overflow-hidden"
+        class="group relative rounded lg:rounded-lg shadow-lg transform hover:scale-105 transition-transform overflow-hidden"
         :class="{
             'bg-primary-50 dark:bg-primary-900':
                 variant === 'primary' || !variant,
@@ -20,23 +20,26 @@
             'bg-ai-50 dark:bg-ai-900': variant === 'ai',
         }"
     >
-        <NuxtLink :to="`/product/${product.slug}`">
+        <NuxtLink
+            :to="`/product/${product.slug}`"
+            class="block h-full relative"
+        >
             <div
                 v-if="product.salePrice && product.onSale"
-                class="absolute top-0 left-0 bg-orange-500 text-white text-xl font-semibold px-2 py-1 rounded-br-lg rounded-tl-lg drop-shadow"
+                class="absolute top-0 left-0 bg-orange-500 text-white text-sm lg:text-xl font-semibold px-1.5 py-0.5 lg:px-2 lg:py-1 rounded-br rounded-tl lg:rounded-br-lg lg:rounded-tl-lg drop-shadow"
             >
                 Sale
             </div>
-            <div class="aspect-[16/9]">
+            <div class="md:aspect-[16/9] aspect-[4/3]">
                 <UploadedImage
                     :src="product.primaryImage?.path"
                     alt="Product Image"
                     object-fit="cover"
                 />
             </div>
-            <div class="px-4 pb-4 pt-2.5">
+            <div class="p-2 lg:px-4 lg:pb-4 lg:pt-2.5">
                 <h3
-                    class="text-xl font-bold mb-2"
+                    class="md:text-xl font-bold mb-2"
                     :class="{
                         'text-primary-500 dark:text-primary-300':
                             variant === 'primary' || !variant,
@@ -48,7 +51,7 @@
                     {{ product.title }}
                 </h3>
                 <p
-                    class="text-nowrap overflow-hidden text-ellipsis label-secondary"
+                    class="text-nowrap overflow-hidden text-ellipsis label-secondary text-sm md:text-base"
                     :class="{
                         'text-primary-400 dark:text-primary-600':
                             variant === 'primary' || !variant,
@@ -62,6 +65,7 @@
                 <p class="text-right label-secondary">
                     <template v-if="product.salePrice && product.onSale">
                         <span
+                            class="hidden md:inline"
                             :class="{
                                 'label-primary':
                                     priceVariant === 'primary' || !priceVariant,
@@ -74,10 +78,10 @@
                         <LabelsMoney
                             v-if="product.salePrice && product.onSale"
                             :variant="priceVariant || 'primary'"
-                            class="font-semibold text-2xl"
+                            class="font-semibold text-xl lg:text-2xl"
                             :value="product.salePrice"
                         />
-                        &nbsp; was
+                        &nbsp;<span class="hidden md:inline">was</span>
                     </template>
                     <LabelsMoney
                         :value="product.price"
@@ -89,7 +93,7 @@
                         :class="{
                             'line-through font-medium':
                                 product.salePrice && product.onSale,
-                            'text-2xl font-bold':
+                            'lg:text-2xl text-xl font-semibold':
                                 !product.salePrice || !product.onSale,
                         }"
                     />

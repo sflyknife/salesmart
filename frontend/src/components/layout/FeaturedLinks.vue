@@ -3,12 +3,12 @@
 </script>
 <template>
     <!-- Promotion Blocks -->
-    <section class="pane-ai py-20">
+    <section class="pane-secondary lg:pane-ai py-8 md:py-12 lg:py-20">
         <div
             class="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
         >
             <div
-                class="bg-primary-500 dark:bg-primary-400 p-6 rounded-lg text-white text-center shadow-lg transform hover:-translate-y-2 transition-transform"
+                class="bg-primary-500 dark:bg-primary-400 p-6 md:rounded lg:rounded-lg text-white text-center shadow-lg transform hover:-translate-y-2 transition-transform"
             >
                 <h3 class="text-2xl font-bold">Exclusive Deals</h3>
                 <p class="mt-4">
@@ -24,7 +24,7 @@
                 >
             </div>
             <div
-                class="bg-ai-500 dark:bg-ai-400 p-6 rounded-lg text-white text-center shadow-lg transform hover:-translate-y-2 transition-transform"
+                class="bg-ai-500 dark:bg-ai-400 p-6 md:rounded lg:rounded-lg text-white text-center shadow-lg transform hover:-translate-y-2 transition-transform"
             >
                 <h3 class="text-2xl font-bold">AI Recommendations</h3>
                 <p class="mt-4">
@@ -37,7 +37,7 @@
                 >
             </div>
             <div
-                class="bg-secondary-700 dark:bg-secondary-600 p-6 rounded-lg text-white text-center shadow-lg transform hover:-translate-y-2 transition-transform"
+                class="bg-secondary-700 dark:bg-secondary-600 p-6 md:rounded lg:rounded-lg text-white text-center shadow-lg transform hover:-translate-y-2 transition-transform"
             >
                 <h3 class="text-2xl font-bold">24/7 Support</h3>
                 <p class="mt-4">

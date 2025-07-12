@@ -13,6 +13,7 @@
         <LayoutBanner />
         <LayoutFeaturedSection
             v-if="data?.products.data"
+            class="px-2 lg:px-0"
             :products="data.products.data"
         />
         <LayoutFeaturedLinks />

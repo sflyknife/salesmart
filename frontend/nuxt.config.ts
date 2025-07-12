@@ -27,6 +27,8 @@ export default defineNuxtConfig({
             bodyAttrs: {
                 class: 'bg-gray-100 dark:bg-gray-900',
             },
+            charset: 'utf-8',
+            viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
         },
         pageTransition: { name: 'page', mode: 'out-in' },
         cdnURL,

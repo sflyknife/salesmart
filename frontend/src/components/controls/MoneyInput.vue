@@ -36,9 +36,11 @@
     watch(
         () => money.value,
         (value) => {
-            typeof value === 'number'
-                ? (state.value = (value / 100).toFixed(2))
-                : (state.value = '')
+            if (typeof value === 'number') {
+                state.value = (value / 100).toFixed(2)
+            } else {
+                state.value = ''
+            }
         },
     )
 </script>
