@@ -3,7 +3,7 @@ const cdnURL: string | undefined = process.env.NUXT_CDN_URL || undefined
 
 // console.log('env', process.env)
 export default defineNuxtConfig({
-    devtools: { enabled: true },
+    devtools: { enabled: process.env.NODE_ENV !== 'production' },
     modules: [
         '@nuxt/eslint',
         '@nuxtjs/tailwindcss',
@@ -54,5 +54,9 @@ export default defineNuxtConfig({
         esbuild: {
             drop: ['console', 'debugger'],
         },
+    },
+    sourcemap: {
+        server: false,
+        client: false,
     },
 })
