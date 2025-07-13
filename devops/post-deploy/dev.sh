@@ -44,15 +44,15 @@ log "Lock file created."
 # Read the revision file
 if [ -f "REVISION" ]; then
     source REVISION || (log "Failed to source REVISION file." && exit 1)
-    log "Current commit: $COMMIT"
+    log "Current commit: $REVISION_COMMIT"
 else
     log "Revision file not found. Skipping commit info."
     exit 1
 fi
 
 # Check if environment matches
-if [ "$ENVIRONMENT" != "develop" ]; then
-    log "Environment mismatch. Expected 'develop', got '$ENVIRONMENT'. Exiting."
+if [ "$REVISION_ENVIRONMENT" != "develop" ]; then
+    log "Environment mismatch. Expected 'develop', got '$REVISION_ENVIRONMENT'. Exiting."
     exit 1
 fi
 
@@ -73,12 +73,11 @@ log "Deployment complete. Sending notification."
 
 # Write the deployed file, commit date, commit, branch, and environment from the revision file
 log "Writing deployment info to DEPLOYED file."
-echo '#!/bin/bash' > DEPLOYED
-echo "export COMMIT='$COMMIT'" >> DEPLOYED
-echo "export COMMIT_DATE='$COMMIT_DATE'" >> DEPLOYED
-echo "export BRANCH='$BRANCH'" >> DEPLOYED
-echo "export ENVIRONMENT='$ENVIRONMENT'" >> DEPLOYED
-echo "export DEPLOYED_DATE='$(date -u +'%Y-%m-%dT%H:%M:%SZ')'" >> DEPLOYED
+echo "DEPLOYED_COMMIT='$REVISION_COMMIT'" >> DEPLOYED
+echo "DEPLOYED_COMMIT_DATE='$REVISION_COMMIT_DATE'" >> DEPLOYED
+echo "DEPLOYED_BRANCH='$REVISION_BRANCH'" >> DEPLOYED
+echo "DEPLOYED_ENVIRONMENT='$REVISION_ENVIRONMENT'" >> DEPLOYED
+echo "DEPLOYED_DATE='$(date -u +'%Y-%m-%dT%H:%M:%SZ')'" >> DEPLOYED
 log "Post-deploy script completed successfully."
 # Remove the lock file
 rm -f REVISION.LOCK
