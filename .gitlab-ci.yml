@@ -69,6 +69,7 @@ test_backend:
     - changes:
       - backend/**/*
       - .gitlab-ci.yml
+      - devops/**/*
   script:
     - echo 'Running backend tests...'
     - echo 'No implemented tests yet'
@@ -81,6 +82,7 @@ test_frontend:
     - changes:
       - frontend/**/*
       - .gitlab-ci.yml
+      - devops/**/*
   script:
     - echo 'Running frontend tests...'
     - echo 'No implemented tests yet'
@@ -168,7 +170,7 @@ dev_deploy_api:
       changes:
         - backend/**/*
         - .gitlab-ci.yml
-        - devops/deploys/dev-be.sh
+        - devops/**/*
   cache:
     - key: 
         files:
