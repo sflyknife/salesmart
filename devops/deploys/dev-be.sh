@@ -21,13 +21,13 @@ fi
 
 echo '#!/bin/bash' > REVISION
 # Write revision file
-echo "export COMMIT='$CI_COMMIT_SHA'" >> REVISION
+echo "REVISION_COMMIT='$CI_COMMIT_SHA'" >> REVISION
 # Write commit date
-echo "export COMMIT_DATE='$CI_COMMIT_TIMESTAMP'" >> REVISION
+echo "REVISION_COMMIT_DATE='$CI_COMMIT_TIMESTAMP'" >> REVISION
 # Write branch name
-echo "export BRANCH='$CI_COMMIT_BRANCH'" >> REVISION
+echo "REVISION_BRANCH='$CI_COMMIT_BRANCH'" >> REVISION
 # Write deployment environment
-echo "export ENVIRONMENT='develop'" >> REVISION
+echo "REVISION_ENVIRONMENT='develop'" >> REVISION
 echo "Revision file created."
 
 echo 'Syncing project to server'
@@ -36,6 +36,18 @@ rsync -avz \
     --exclude=storage/logs/laravel.log \
     ./storage/ ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/storage/
 
+rsync -avz \
+    --delete \
+    --exclude=.env \
+    --exclude=storage \
+    --exclude=node_modules \
+    --exclude=composer.phar \
+    --exclude=bootstrap/cache \
+    --exclude=DEPLOYED \
+    . ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/
+
+
+# Remove the DEPLOYED file to trigger post-deploy script
 rsync -avz \
     --delete \
     --exclude=.env \
@@ -59,10 +71,10 @@ for i in {1..5}; do
         # Source the DEPLOYED file
         source ./DEPLOYED
 
-        echo "Commit: $COMMIT"
-        echo "Commit Date: $COMMIT_DATE"
-        echo "Branch: $BRANCH"
-        echo "Environment: $ENVIRONMENT"
+        echo "Commit: $DEPLOYED_COMMIT"
+        echo "Commit Date: $DEPLOYED_COMMIT_DATE"
+        echo "Branch: $DEPLOYED_BRANCH"
+        echo "Environment: $DEPLOYED_ENVIRONMENT"
         echo "Deployed Date: $DEPLOYED_DATE"
         break
     fi
