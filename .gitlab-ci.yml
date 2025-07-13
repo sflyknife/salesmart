@@ -162,7 +162,7 @@ dev_deploy_api:
   dependencies:
     - backend
   script:
-    - sh devops/deploys/dev-be.sh
+    - bash devops/deploys/dev-be.sh
   rules:
     - if: $CI_COMMIT_BRANCH == "develop"
       changes:
