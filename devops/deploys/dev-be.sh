@@ -21,11 +21,11 @@ fi
 
 echo '#!/bin/bash' > REVISION
 # Write revision file
-echo "export COMMIT='$(git rev-parse HEAD)'" > REVISION
+echo "export COMMIT='$CI_COMMIT_SHA'" >> REVISION
 # Write commit date
-echo "export COMMIT_DATE='$(git log -1 --format=%cd --date=iso)'" >> REVISION
+echo "export COMMIT_DATE='$CI_COMMIT_TIMESTAMP'" >> REVISION
 # Write branch name
-echo "export BRANCH='$(git rev-parse --abbrev-ref HEAD)'" >> REVISION
+echo "export BRANCH='$CI_COMMIT_BRANCH'" >> REVISION
 # Write deployment environment
 echo "export ENVIRONMENT='develop'" >> REVISION
 echo "Revision file created."
