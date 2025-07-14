@@ -73,7 +73,10 @@ export default defineNuxtConfig({
     },
     vite: {
         esbuild: {
-            drop: ['console', 'debugger'],
+            drop:
+                process.env.NODE_ENV === 'production'
+                    ? ['console', 'debugger']
+                    : [],
         },
     },
     sourcemap: {
