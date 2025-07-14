@@ -1,7 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 const cdnURL: string | undefined = process.env.NUXT_CDN_URL || undefined
 
-// console.log('env', process.env)
 export default defineNuxtConfig({
     devtools: { enabled: process.env.NODE_ENV !== 'production' },
     modules: [
@@ -29,6 +28,28 @@ export default defineNuxtConfig({
             },
             charset: 'utf-8',
             viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
+            link: [
+                {
+                    rel: 'icon',
+                    type: 'image/x-icon',
+                    href: `${cdnURL || ''}/favicon.ico`,
+                },
+                {
+                    rel: 'apple-touch-icon',
+                    sizes: '180x180',
+                    href: `${cdnURL || ''}/apple-touch-icon.png`,
+                },
+                {
+                    rel: 'manifest',
+                    href: `${cdnURL || ''}/site.webmanifest`,
+                },
+                {
+                    rel: 'icon',
+                    type: 'image/png',
+                    sizes: '96x96',
+                    href: `${cdnURL || ''}/favicon-96x96.png`,
+                },
+            ],
         },
         pageTransition: { name: 'page', mode: 'out-in' },
         cdnURL,
