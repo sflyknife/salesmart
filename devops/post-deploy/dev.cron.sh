@@ -33,7 +33,8 @@ while true; do
     if [[ -f "$PROJECT_PATH/REVISION" && ! -f "$PROJECT_PATH/DEPLOYED" ]]; then
         if [[ -f "$POST_DEPLOY_SCRIPT" ]]; then
             log "Triggering post-deploy script: $POST_DEPLOY_SCRIPT"
-            chown cicd:www-data -R $PROJECT_PATH
+            chown cicd:www-data -R $PROJECT_PATH/bootstrap/cache
+            chown cicd:www-data -R $PROJECT_PATH/storage
             sudo -u www-data bash "$POST_DEPLOY_SCRIPT"
         else
             log "Post-deploy script not found: $POST_DEPLOY_SCRIPT"
