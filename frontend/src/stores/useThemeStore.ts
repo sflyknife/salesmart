@@ -14,15 +14,10 @@ export const useThemeStore = defineStore('theme-store', () => {
 
     useHead({
         htmlAttrs: {
-            class: computed(() =>
-                theme.value === 'auto'
-                    ? isPreferredDark.value
-                        ? 'dark'
-                        : 'light'
-                    : theme.value === 'light'
-                      ? 'light'
-                      : 'dark',
-            ),
+            class: computed(() => ({
+                light: theme.value === 'light',
+                dark: theme.value === 'dark',
+            })),
         },
     })
 
