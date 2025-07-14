@@ -10,12 +10,13 @@ echo 'Syncing post-deploy scripts to server'
 rsync -avz \
     --delete \
     ./devops/post-deploy \
-    ${DEPLOY_USER}@${DEPLOY_HOST}:/home/${DEPLOY_USER}/scripts/ss-dev/
+    ${DEPLOY_USER}@${DEPLOY_HOST}:/opt/data/deploy-scripts/ss-dev
 
 cd backend
 
 if [ ! -d "vendor" ]; then
     # Check if vendor is cached
+    echo 'Vendor cache failed, installing dependencies'
     composer install --no-dev --optimize-autoloader
 fi
 
