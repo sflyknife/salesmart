@@ -87,7 +87,20 @@ export default {
         plugin(function ({ addVariant }) {
             addVariant('not-last', '&:not(:last-child)')
             addVariant('not-first', '&:not(:first-child)')
+            // addVariant('dark', [
+            //     // Case 1: When .dark class is present on an ancestor
+            //     ':where(.dark) &',
+            //     // Case 2: When prefers-color-scheme is dark and .light is not present
+            //     // '@media (prefers-color-scheme: dark) { :where(:not(.light)) & }',
+            // ])
         }),
     ],
-    darkMode: ['selector'],
+    // darkMode: ['selector'],
+    darkMode: [
+        'variant',
+        [
+            '@media (prefers-color-scheme: dark) { &:not(.light *) }',
+            '&:is(.dark *)',
+        ],
+    ],
 }
