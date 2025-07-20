@@ -8,8 +8,11 @@
 
     const userStore = useUserStore()
     const confirmationStore = useConfirmationStore()
+    const appName = 'Sale Smart'
     useHead({
-        title: 'Sale Smart',
+        titleTemplate(title) {
+            return title ? `${title} - ${appName}` : appName
+        },
     })
     if (
         (!decodedAccessToken || decodedAccessToken.exp < Date.now() / 1000) &&
