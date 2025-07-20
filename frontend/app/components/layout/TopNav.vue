@@ -109,7 +109,7 @@
                 <div class="grow hidden lg:block"></div>
                 <div
                     :class="[
-                        'lg:flex gap-6 pane-primary lg:w-fit lg:bg-transparent px-2 lg:px-0 rounded-md lg:rounded-none mt-2',
+                        'lg:flex gap-6 pane-primary lg:w-fit lg:bg-transparent lg:dark:bg-transparent px-2 lg:px-0 rounded-md lg:rounded-none mt-2',
                         menuOpen ? 'block w-full' : 'hidden',
                     ]"
                     @click.stop="menuOpen = false"

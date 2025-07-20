@@ -132,10 +132,6 @@ dev_deploy_to_static:
   stage: deploy
   image: instrumentisto/rsync-ssh:alpine
   environment: develop
-  variables:
-    DEPLOY_PATH: "/opt/data/www/shawn-huang.net/static/dev-salesmart"
-    DEPLOY_HOST: "shawn-huang.net"
-    DEPLOY_USER: "cicd"
   cache: []
   dependencies:
     - dev_build_frontend
@@ -144,9 +140,9 @@ dev_deploy_to_static:
     - echo 'Setup ssh'
     - eval "$(ssh-agent -s)"
     - ssh-keyscan ${DEPLOY_HOST} >> ~/.ssh/known_hosts
-    - echo "${SHNET_PRIVATE_KEY}"  | ssh-add -
+    - echo "${DEPLOY_PRIVATE_KEY}"  | ssh-add -
     - echo 'Syncing to server'
-    - rsync -avz --delete ./frontend/.output/public/ ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}
+    - rsync -avz --delete ./frontend/.output/public/ ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_STATIC_PATH}
   rules:
     - if: $CI_COMMIT_BRANCH == "develop"
       changes:
@@ -157,10 +153,6 @@ dev_deploy_api:
   stage: deploy
   image: webdevops/php-dev:8.2
   environment: develop
-  variables:
-    DEPLOY_PATH: "/opt/data/www/shawn-huang.net/api/ss-dev"
-    DEPLOY_HOST: "shawn-huang.net"
-    DEPLOY_USER: "cicd"
   dependencies:
     - backend
   script:

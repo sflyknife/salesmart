@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 const plugin = require('tailwindcss/plugin')
 export default {
-    content: ['src/**/*.vue', 'src/*.ts', 'src/*.vue', 'src/**/*.ts'],
+    // content: ['app/**/*.vue', 'app/*.ts', 'app/*.vue', 'app/**/*.ts'],
     theme: {
         extend: {
             // Customise the theme colours

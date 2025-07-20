@@ -174,4 +174,7 @@
     input[type='number'].appearance-none {
         -moz-appearance: textfield;
     }
+    html, body {
+        @apply h-full bg-gray-100 dark:bg-gray-900;
+    }
 }
