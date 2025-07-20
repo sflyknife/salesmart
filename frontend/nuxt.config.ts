@@ -2,6 +2,7 @@
 const cdnURL: string | undefined = process.env.NUXT_CDN_URL || undefined
 
 export default defineNuxtConfig({
+    compatibilityDate: '2025-07-20',
     devtools: { enabled: process.env.NODE_ENV !== 'production' },
     modules: [
         '@nuxt/eslint',
@@ -13,7 +14,6 @@ export default defineNuxtConfig({
     build: {
         transpile: ['@urql/vue'],
     },
-    srcDir: 'src/',
     runtimeConfig: {
         public: {
             GRAPHQL_ENDPOINT: process.env.VITE_GRAPHQL_ENDPOINT,
@@ -23,9 +23,6 @@ export default defineNuxtConfig({
     },
     app: {
         head: {
-            bodyAttrs: {
-                class: 'bg-gray-100 dark:bg-gray-900',
-            },
             charset: 'utf-8',
             viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
             link: [
