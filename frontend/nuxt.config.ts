@@ -13,7 +13,6 @@ export default defineNuxtConfig({
     build: {
         transpile: ['@urql/vue'],
     },
-    srcDir: 'src/',
     runtimeConfig: {
         public: {
             GRAPHQL_ENDPOINT: process.env.VITE_GRAPHQL_ENDPOINT,
@@ -23,9 +22,6 @@ export default defineNuxtConfig({
     },
     app: {
         head: {
-            bodyAttrs: {
-                class: 'bg-gray-100 dark:bg-gray-900',
-            },
             charset: 'utf-8',
             viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
             link: [
