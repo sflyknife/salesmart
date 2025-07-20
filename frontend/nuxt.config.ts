@@ -2,6 +2,7 @@
 const cdnURL: string | undefined = process.env.NUXT_CDN_URL || undefined
 
 export default defineNuxtConfig({
+    compatibilityDate: '2025-07-20',
     devtools: { enabled: process.env.NODE_ENV !== 'production' },
     modules: [
         '@nuxt/eslint',
