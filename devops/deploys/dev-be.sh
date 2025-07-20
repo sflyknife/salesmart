@@ -17,7 +17,7 @@ cd backend
 if [ ! -d "vendor" ]; then
     # Check if vendor is cached
     echo 'Vendor cache failed, installing dependencies'
-    composer install --no-dev --optimize-autoloader
+    composer install
 fi
 
 echo '#!/bin/bash' > REVISION
