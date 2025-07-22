@@ -1,10 +1,10 @@
-import type { NuxtSSRContext } from '#app'
+import type { CookieRef, NuxtSSRContext } from '#app'
 
 import { authExchange } from '@urql/exchange-auth'
-import {
-    RefreshTokenDocument,
-    type RefreshTokenMutation,
-    type RefreshTokenMutationVariables,
+import { RefreshTokenDocument } from '~~/graphql/mutations/refresh-token.hook'
+import type {
+    RefreshTokenMutation,
+    RefreshTokenMutationVariables,
 } from '~~/graphql/mutations/refresh-token.hook'
 import type { Operation } from '@urql/vue'
 
@@ -25,12 +25,15 @@ const appendOperation = (operation: Operation): Operation => {
         },
     }
 }
-export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
+export const createAuthExchange = (
+    accessTokenCookie: CookieRef<string | null | undefined>,
+    refreshTokenCookie: CookieRef<string | null | undefined>,
+    ssrContext?: NuxtSSRContext,
+) => {
     return authExchange(async (utils) => {
-        await Promise.resolve(null)
         return {
             addAuthToOperation(operation) {
-                const accessToken = readTokens(ssrContext).accessToken
+                const accessToken = accessTokenCookie.value
 
                 if (process.env.NODE_ENV === 'development') {
                     operation = appendOperation(operation)
@@ -38,18 +41,18 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
                 if (!accessToken) {
                     return operation
                 }
+
                 return utils.appendHeaders(operation, {
                     Authorization: `Bearer ${accessToken}`,
                 })
             },
             async refreshAuth() {
-                const refreshToken = readTokens(ssrContext).refreshToken
-                removeAccessToken()
-
+                const refreshToken = refreshTokenCookie.value
+                accessTokenCookie.value = null
                 if (!refreshToken) {
                     return
                 }
-                console.log('freshing token')
+                console.log('Refreshing access token')
 
                 const results = await utils
                     .mutate<
@@ -63,22 +66,20 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
                         return e
                     })
 
-                console.log('token refreshed')
-
                 if (results.data?.refreshToken) {
                     const { accessToken, refreshToken } =
                         results.data.refreshToken
-                    // cookies.set('access_token', accessToken, { path: '/' })
-                    writeAccessToken(accessToken, ssrContext)
                     writeRefreshToken(refreshToken, ssrContext)
+                    accessTokenCookie.value = accessToken
+                    console.log('Access token refreshed')
                 } else if (results.extensions?.reason === 'INVALID_TOKEN') {
                     console.log('Result', results)
-                    removeRefreshToken()
+                    refreshTokenCookie.value = null
                 }
             },
             willAuthError(operation) {
-                const { decodedAccessToken, decodedRefreshToken } =
-                    readTokens(ssrContext)
+                const decodedAccessToken = jwtDecode(accessTokenCookie.value)
+                const decodedRefreshToken = jwtDecode(refreshTokenCookie.value)
                 const operationNames: string[] = []
                 if (
                     operation.kind === 'mutation' &&
@@ -111,19 +112,18 @@ export const createAuthExchange = (ssrContext?: NuxtSSRContext) => {
                     return false
                 }
 
-                console.log('Check refresh token')
+                console.log(
+                    'Access token not found or expired, checking refresh token',
+                )
 
                 if (
                     decodedRefreshToken &&
                     decodedRefreshToken.exp * 1000 > Date.now()
                 ) {
-                    console.log('refresh token valid')
                     return true
                 } else {
-                    console.log('Refresh token expired')
-                    removeRefreshToken()
+                    refreshTokenCookie.value = null
                 }
-                console.log('No token')
                 return false
             },
             didAuthError(error) {
