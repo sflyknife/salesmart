@@ -31,7 +31,7 @@
             { id: number; title: string; key: string }[]
         > = {}
         permissionsData.value?.adminPermissions.data.forEach((permission) => {
-            const [groupName] = permission.key.split('.')
+            const [groupName] = permission.key.split(':') as [string, string]
             const group = groups[groupName] ?? []
             group.push(permission)
             groups[groupName] = group
