@@ -5,7 +5,6 @@ import { defineNuxtPlugin, useRuntimeConfig } from '#app'
 import { cacheExchange as graphCacheExchange } from '@urql/exchange-graphcache'
 import { makeDefaultStorage } from '@urql/exchange-graphcache/default-storage'
 import { ref } from 'vue'
-import schema from '~~/graphql/introspection.json'
 import type { GraphCacheConfig } from '~~/graphql/types'
 import { createAuthExchange } from '~/utils/urqlAuthExchange'
 
@@ -46,7 +45,6 @@ export default defineNuxtPlugin((nuxt) => {
 
     // use urql graphcache
     const cacheConfig: GraphCacheConfig = {
-        schema,
         keys: {
             Profile: (data) => data.userId!.toString(),
             AIResponse: () => null,
@@ -57,12 +55,14 @@ export default defineNuxtPlugin((nuxt) => {
         storage: defaultStorage,
     }
     const cache = graphCacheExchange(cacheConfig)
+    const accessTokenCookie = useCookie('access_token')
+    const refreshTokenCookie = useCookie('refresh_token')
 
     const client = createClient({
         url: config.public.GRAPHQL_ENDPOINT,
         exchanges: [
             cache,
-            createAuthExchange(nuxt.ssrContext),
+            createAuthExchange(accessTokenCookie, refreshTokenCookie),
             ssr, // Add `ssr` in front of the `fetchExchange`
             // createAuthExchange(nuxt.ssrContext),
             fetchExchange,
