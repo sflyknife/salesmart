@@ -1,0 +1,8 @@
+type Attempt {
+    id: Int!
+    user: User! @rename(attribute: "user")
+    ipAddress: String! @rename(attribute: "ip_address")
+    userAgent: String! @rename(attribute: "user_agent")
+    successful: Boolean! @rename(attribute: "successful")
+    attemptedAt: Timestamp! @rename(attribute: "attempted_at")
+}

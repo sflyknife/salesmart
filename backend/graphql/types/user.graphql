@@ -12,4 +12,8 @@ type User {
   unreadNotificationCount: Int!
     @count(relation: "notifications", scopes: ["unread"])
   emailVerifiedAt: Timestamp @rename(attribute: "email_verified_at")
+  lockedUntil: Timestamp @rename(attribute: "locked_until") @adminOnly
+  attempts(orderBy: _ @orderBy(columns: ["id", "attempted_at"])): [Attempt!]!
+   @hasMany(type: "PAGINATOR")
+   @adminOnly
 }
