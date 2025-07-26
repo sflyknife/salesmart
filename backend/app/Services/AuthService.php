@@ -18,7 +18,7 @@ class AuthService
 
     public function attempt(string $email, string $password): AuthAttemptResult
     {
-        $result = new AuthAttemptResult(false, 'Invalid credentials');
+        $result  = new AuthAttemptResult(false, 'Your email or password is incorrect.', 'INVALID_CREDENTIALS');
         $success = Auth::guard('web')
             ->attempt([
                 'email'    => $email,
@@ -31,7 +31,7 @@ class AuthService
             ]);
 
         if (!$success) {
-            $this->logAttempt($email, false);
+            $this->logAttempt($email, $result);
             return $result;
         }
 
@@ -41,13 +41,15 @@ class AuthService
             $user ->locked_until = null;
             $user->save();
         }
-        $this->logAttempt($email, true);
-        $result->success = true;
-        $result->message = 'Login successful';
+        $result->success    = true;
+        $result->message    = null;
+        $result->failedType = null;
+
+        $this->logAttempt($email, $result);
         return $result;
     }
 
-    private function logAttempt(string $email, bool $successful): void
+    private function logAttempt(string $email, AuthAttemptResult $result): void
     {
         $user = User::where('email', $email)->first();
         if (!$user) {
@@ -55,6 +57,10 @@ class AuthService
         }
 
         if ($user->locked_until && $user->locked_until->isFuture()) {
+            $result->message = 'Your account is locked due to too many failed login attempts.'
+                . ' Please try again after '
+                . $user->locked_until->diffForHumans()
+                . ' or contact support.';
             return;
         }
 
@@ -63,14 +69,24 @@ class AuthService
                 'type'       => 'login',
                 'ip_address' => request()->ip(),
                 'user_agent' => request()->userAgent(),
-                'successful' => $successful,
+                'successful' => $result->success,
             ]);
         }
+        $lastSucessfulAttempt = $user->attempts()
+            ->where('type', 'login')
+            ->where('successful', true)
+            ->orderBy('id', 'desc')
+            ->first();
+
+        $attemptedSince = $lastSucessfulAttempt ? $lastSucessfulAttempt->attempted_at : now()->subDay();
+        /// Use last 24 hours or the last successful attempt, whichever is more recent
+        $attemptedSince = max($attemptedSince, now()->subDay());
+
         // Get the failed attempts for the last 24 hours
         $failedAttempts = $user->attempts()
             ->where('type', 'login')
             ->where('successful', false)
-            ->where('attempted_at', '>=', now()->subDay())
+            ->where('attempted_at', '>=', $attemptedSince)
             ->orderBy('attempted_at', 'desc')
             ->get();
 
@@ -78,6 +94,9 @@ class AuthService
         if ($failedAttempts->count() >= 10) {
             $user->locked_until = now()->addDay();
             $user->save();
+            $result->message = 'Your account has been locked due to too many failed login attempts. '
+                . 'Please try again after 1 day or contact support.';
+            $result->failedType = 'ACCOUNT_LOCKED';
             return;
         }
 
@@ -88,8 +107,13 @@ class AuthService
 
         // If there are 5 or more failed attempts, lock the user account for 1 hour
         if ($recentFailedAttempts->count() >= 5) {
-            $user->locked_until = now()->addHour();
+            $user->locked_until = $lastSucessfulAttempt
+                ? max($lastSucessfulAttempt->attempted_at, now()->subHour())
+                : now()->addHour();
             $user->save();
+            $result->message = 'Your account has been locked due to too many failed login attempts. '
+                . 'Please try again after 1 hour or contact support.';
+            $result->failedType = 'ACCOUNT_LOCKED';
         }
     }
 }
