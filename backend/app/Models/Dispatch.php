@@ -29,6 +29,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|Dispatch whereTrackingNumber($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Dispatch whereTrackingUrl($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Dispatch whereUpdatedAt($value)
+ * @property-read \App\Models\Order $order
  * @mixin \Eloquent
  */
 class Dispatch extends Model

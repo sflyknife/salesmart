@@ -32,6 +32,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|OrderItem whereSalePrice($value)
  * @method static \Illuminate\Database\Eloquent\Builder|OrderItem whereSnapshot($value)
  * @method static \Illuminate\Database\Eloquent\Builder|OrderItem whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|OrderItem whereRefunded($value)
  * @mixin \Eloquent
  */
 class OrderItem extends Model

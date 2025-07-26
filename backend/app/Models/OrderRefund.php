@@ -31,6 +31,9 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund whereReason($value)
  * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund whereStatus($value)
  * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund whereUpdatedAt($value)
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Image> $images
+ * @property-read int|null $images_count
+ * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund whereNotes($value)
  * @mixin \Eloquent
  */
 class OrderRefund extends Model
