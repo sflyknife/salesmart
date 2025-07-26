@@ -23,6 +23,8 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|ProductReviewComment whereProductReviewId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|ProductReviewComment whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|ProductReviewComment whereUserId($value)
+ * @property-read \App\Models\ProductReview $productReview
+ * @property-read \App\Models\User $user
  * @mixin \Eloquent
  */
 class ProductReviewComment extends Model

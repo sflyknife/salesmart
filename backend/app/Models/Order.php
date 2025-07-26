@@ -62,6 +62,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|Order whereShippingMethodId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Order whereSnapshot($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Order whereStripeChargeId($value)
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Dispatch> $dispatches
+ * @property-read int|null $dispatches_count
+ * @method static \Illuminate\Database\Eloquent\Builder|Order pending()
  * @mixin \Eloquent
  */
 class Order extends Model
