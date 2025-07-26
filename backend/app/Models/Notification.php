@@ -28,6 +28,15 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|Notification whereSenderId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Notification whereTitle($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Notification whereUpdatedAt($value)
+ * @property string|null $notifiable_type
+ * @property int|null $notifiable_id
+ * @property-read Model|\Eloquent|null $notifiable
+ * @property-read \App\Models\User $receiver
+ * @property-read \App\Models\User|null $sender
+ * @method static \Illuminate\Database\Eloquent\Builder|Notification unread()
+ * @method static \Illuminate\Database\Eloquent\Builder|Notification whereNotifiableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Notification whereNotifiableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder|Notification whereType($value)
  * @mixin \Eloquent
  */
 class Notification extends Model
