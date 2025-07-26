@@ -20,9 +20,15 @@ class AuthService
     {
         $result = new AuthAttemptResult(false, 'Invalid credentials');
         $success = Auth::guard('web')
-            ->attempt(['email' => $email, 'password' => $password, 'disabled' => false], function ($query) {
-                $query->whereNull('locked_until')->orWhere('locked_until', '<=', now());
-            });
+            ->attempt([
+                'email'    => $email,
+                'password' => $password,
+                'disabled' => false,
+                function ($query) {
+                    $query->whereNull('locked_until')
+                        ->orWhere('locked_until', '<=', now());
+                },
+            ]);
 
         if (!$success) {
             $this->logAttempt($email, false);
@@ -30,7 +36,7 @@ class AuthService
         }
 
         /** @var User $user */
-        $user = Auth::user();
+        $user = Auth::guard('web')->user();
         if ($user->locked_until) {
             $user ->locked_until = null;
             $user->save();
@@ -48,7 +54,7 @@ class AuthService
             return;
         }
 
-        if ($user?->locked_until && $user->locked_until->isFuture()) {
+        if ($user->locked_until && $user->locked_until->isFuture()) {
             return;
         }
 

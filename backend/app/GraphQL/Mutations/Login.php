@@ -31,7 +31,7 @@ final readonly class Login
         }
 
         /** @var User $user */
-        $user = Auth::user();
+        $user = Auth::guard('web')->user();
 
         $token = new JwtToken($user->uuid, [
             'auth', 'offline_access',
