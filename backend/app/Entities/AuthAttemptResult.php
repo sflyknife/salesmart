@@ -11,10 +11,10 @@ class AuthAttemptResult
     /**
      * Create a new class instance.
      */
-    public function __construct(bool $success, ?string $failedType = null, ?string $message = null)
+    public function __construct(bool $success, ?string $message = null, ?string $failedType = null)
     {
-        $this->success = $success;
-        $this->message = $message;
+        $this->success    = $success;
+        $this->message    = $message;
         $this->failedType = $failedType;
     }
 }
