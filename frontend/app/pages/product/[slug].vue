@@ -3,6 +3,8 @@
     import { useProductQuery } from '~~/graphql/queries/product.hook'
     const route = useRoute()
     const slug = route.params.slug as string
+    const containerRef = ref<HTMLElement | null>(null)
+    const { ssrContext } = useNuxtApp()
 
     const shoppingCartStore = useShoppingCartStore()
     const messageStore = useMessageStore()
@@ -66,9 +68,24 @@
             type: 'success',
         })
     }
+    watch(
+        () => [slug, containerRef.value, ssrContext] as const,
+        ([slug, container, ssrContext], _) => {
+            if (slug && !ssrContext && container) {
+                container.scrollTo({
+                    top: 0,
+                    behavior: 'smooth',
+                })
+            }
+        },
+        {
+            immediate: true,
+            flush: 'post',
+        },
+    )
 </script>
 <template>
-    <div v-if="data?.product" class="pane h-full">
+    <div v-if="data?.product" ref="containerRef" class="pane h-full">
         <div class="container mx-auto">
             <div class="py-2">
                 <NuxtLink class="link-primary underline" to="/"
