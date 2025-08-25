@@ -27,7 +27,7 @@ workflow:
 
 backend:
   stage: install
-  image: webdevops/php-dev:8.2
+  image: webdevops/php-dev:8.4
   rules:
     - changes:
       - backend/**/*
@@ -63,7 +63,7 @@ frontend:
 
 test_backend:
   stage: test
-  image: webdevops/php-dev:8.2
+  image: webdevops/php-dev:8.4
   cache: []
   rules:
     - changes:
@@ -151,7 +151,7 @@ dev_deploy_to_static:
 
 dev_deploy_api:
   stage: deploy
-  image: webdevops/php-dev:8.2
+  image: webdevops/php-dev:8.4
   environment: develop
   dependencies:
     - backend
