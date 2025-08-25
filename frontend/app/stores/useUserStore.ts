@@ -27,9 +27,9 @@ export const useUserStore = defineStore('user-store', () => {
     const readonlyUser = computed(() => user.value)
 
     const logout = () => {
-        setUser(null)
-        removeAccessToken()
         removeRefreshToken()
+        removeAccessToken()
+        setUser(null)
     }
 
     const refreshUser = async () => {

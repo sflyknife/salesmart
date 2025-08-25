@@ -12,11 +12,13 @@ final class Ping
      */
     public function __invoke($_, array $args)
     {
-        $jwt = new JwtToken('ping');
+        $jwt      = new JwtToken('ping');
         $reParsed = JwtToken::parse($jwt->generateAccessToken());
+        $now      = new \DateTime();
         return [
             'version'   => (new JwtToken('ping'))->getExpiration() . ', ' . $reParsed->getExpiration(),
-            'timestamp' => new \DateTime(),
+            'timestamp' => $now,
+            'dateTime'  => $now,
         ];
     }
 }

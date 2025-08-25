@@ -2,6 +2,7 @@
 
 namespace App\GraphQL\Scalars;
 
+use DateTime as GlobalDateTime;
 use GraphQL\Type\Definition\ScalarType;
 use Nuwave\Lighthouse\Schema\Types\Scalars\DateTimeTz;
 use Illuminate\Support\Carbon;
@@ -23,12 +24,25 @@ final class DateTime extends DateTimeTz
         return $carbon->format(Carbon::ATOM);
     }
 
+    protected function tryParsingDate(mixed $value, string $exceptionClass): Carbon
+    {
+        if ($value instanceof GlobalDateTime) {
+            return Carbon::instance($value);
+        }
+
+        return parent::tryParsingDate($value, $exceptionClass);
+    }
+
     protected function parse($value): Carbon
     {
         $result = null;
 
         if (is_numeric($value)) {
             return Carbon::createFromTimestampMs($value);
+        }
+
+        if ($value instanceof Carbon) {
+            return $value;
         }
 
         foreach ($this->formats as $format) {
