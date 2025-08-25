@@ -13,6 +13,8 @@ use App\Services\IAIServiceProvider;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use PHPUnit\Event\Runtime\Runtime;
+use RuntimeException;
 
 /**
  * Class ProductUpdate used to update a product.
@@ -27,8 +29,8 @@ final readonly class ProductUpdate
         $user = Auth::user();
 
         /** @var Product $product */
-        $product = Product::findOrFail($args['id']);
-        $input = $args['input'];
+        $product   = Product::findOrFail($args['id']);
+        $input     = $args['input'];
         $imageFile = $input['primaryImage'] ?? null;
 
         DB::beginTransaction();
@@ -40,6 +42,8 @@ final readonly class ProductUpdate
                 $image = Image::createWithUploadedFile($imageFile, $user->id, $product);
                 if ($image) {
                     $product->primaryImage()->associate($image);
+                } else {
+                    throw new RuntimeException('Unable to store primary image');
                 }
             }
 
@@ -68,10 +72,10 @@ final readonly class ProductUpdate
                         maxTokens: 512,
                     );
                     try {
-                        $response = $service->getFastModelResults($aiPrompt);
+                        $response        = $service->getFastModelResults($aiPrompt);
                         $responseContent = $response->content;
-                        $jsonStartIndex = strpos($responseContent, '{');
-                        $jsonEndIndex = strrpos($responseContent, '}');
+                        $jsonStartIndex  = strpos($responseContent, '{');
+                        $jsonEndIndex    = strrpos($responseContent, '}');
 
                         // In case the model returns the json with some extra text
                         $response = json_decode(
@@ -82,10 +86,10 @@ final readonly class ProductUpdate
 
                         $product->meta_description = $response['meta_description'];
                         if (isset($response['tags'])) {
-                            $tags = $response['tags'];
+                            $tags   = $response['tags'];
                             $tagIds = [];
                             foreach ($tags as $tag) {
-                                $tag = strtolower($tag);
+                                $tag      = strtolower($tag);
                                 $tagModel = Tag::firstOrCreate(['title' => $tag]);
                                 $tagIds[] = $tagModel->id;
                             }
