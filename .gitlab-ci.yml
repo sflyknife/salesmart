@@ -63,7 +63,7 @@ frontend:
 
 test_backend:
   stage: test
-  image: webdevops/php-dev:8.2
+  image: webdevops/php-dev:8.4
   cache: []
   rules:
     - changes:
