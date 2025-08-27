@@ -1,0 +1,5 @@
+extend type Query {
+    adminTimesheets(
+        orderBy: _ @orderBy(columns: ["created_at", "updated_at"])
+    ): [Timesheet!]! @paginate(defaultCount: 10)
+}

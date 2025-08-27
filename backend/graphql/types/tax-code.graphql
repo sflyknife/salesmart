@@ -1,0 +1,8 @@
+## Auto generated at 2025-08-27 04:48:48
+type TaxCode {
+    id: Int!
+    title: String!
+    code: String!
+    description: String
+    percentage: Int!
+}

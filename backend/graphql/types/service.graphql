@@ -1,0 +1,8 @@
+## Auto generated at 2025-08-27 04:48:36
+type Service {
+    id: Int!
+    title: String!
+    rate: Int!
+    taxInclusive: Boolean! @rename(attribute: "tax_inclusive")
+    unit: String!
+}

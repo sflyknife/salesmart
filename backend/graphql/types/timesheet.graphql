@@ -1,0 +1,17 @@
+## Auto generated at 2025-08-27 04:49:10
+type Timesheet {
+    id: Int!
+    createdBy: User! @canResolved(ability: "view")
+
+    enteredAt: Timestamp! @rename(attribute: "entered_at")
+    startedAt: Timestamp! @rename(attribute: "started_at")
+    finishedAt: Timestamp @rename(attribute: "finished_at")
+
+    unbillableMinutes: Int! @rename(attribute: "unbillable_minutes")
+    invoicedAt: Timestamp @rename(attribute: "invoiced_at")
+    paidAt: Timestamp @rename(attribute: "paid_at")
+    notes: String
+
+    client: Client!
+    service: Service!
+}
