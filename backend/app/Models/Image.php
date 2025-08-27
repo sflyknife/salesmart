@@ -9,8 +9,6 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 /**
- *
- *
  * @property int $id
  * @property string $title
  * @property string $path
@@ -56,7 +54,7 @@ class Image extends Model
         'size',
     ];
 
-    public static function createWithUploadedFile(UploadedFile $file, int $uploaderId, Model $target): static | null
+    public static function createWithUploadedFile(UploadedFile $file, int $uploaderId, Model $target): ?static
     {
         $path = $file->storePublicly('images');
 
@@ -81,17 +79,17 @@ class Image extends Model
         return $image;
     }
 
-    public function replaceImageFile(UploadedFile $file): string | null
+    public function replaceImageFile(UploadedFile $file): ?string
     {
         $newPath = $file->storePublicly('images');
         if (!$newPath) {
             return null;
         }
 
-        $path = $this->path;
-        $this->path = $newPath;
+        $path           = $this->path;
+        $this->path     = $newPath;
         $this->filename = $file->getClientOriginalName();
-        $this->size = $file->getSize();
+        $this->size     = $file->getSize();
         $this->save();
         return $path;
     }

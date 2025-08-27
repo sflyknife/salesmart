@@ -6,8 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- *
- *
  * @property int $id
  * @property string $number
  * @property int $customer_id
@@ -63,7 +61,7 @@ class Invoice extends Model
             if ($invoice->number) {
                 return;
             }
-            $last = Invoice::query()->orderByDesc('id')->first();
+            $last   = Invoice::query()->orderByDesc('id')->first();
             $number = 'INV-000001';
             if ($last) {
                 $number = 'INV-' . str_pad((int) substr($last->number, 4) + 1, 6, '0', STR_PAD_LEFT);

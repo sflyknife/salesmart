@@ -9,8 +9,6 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Cache;
 
 /**
- *
- *
  * @property int $id
  * @property string $first_name
  * @property string $email

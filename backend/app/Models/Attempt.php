@@ -5,8 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- *
- *
  * @property-read \App\Models\User|null $user
  * @method static \Illuminate\Database\Eloquent\Builder|Attempt newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Attempt newQuery()
@@ -33,7 +31,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Attempt extends Model
 {
-    protected $table = 'attempts';
+    protected $table    = 'attempts';
     protected $fillable = [
         'user_id',
         'type',
