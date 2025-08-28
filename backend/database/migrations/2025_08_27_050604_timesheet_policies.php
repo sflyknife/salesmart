@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
     public const NAMES = [
-        'timesheet', 'service',
+        'timesheet', 'service', 'client',
     ];
     public const SCOPES = ['create', 'view', 'update', 'delete', 'viewAny'];
 

@@ -1,0 +1,5 @@
+extend type Query {
+    adminClients(
+        orderBy: _ @orderBy(columns: ["id", "email", "title"])
+    ): [Client!]! @paginate(defaultCount: 12) @guard @canModel(model: "Client", ability: "viewAny")
+}
