@@ -14,14 +14,13 @@ return new class extends Migration {
         Schema::create('clients', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('email')->unique();
+            $table->string('business_name')->unique();
+            $table->string('email');
             $table->string('phone')->nullable();
 
-            $table->foreignId('billing_address_id')->constrained('addresses');
-            $table->foreignId('mailing_address_id')->constrained('addresses');
-
             $table->string('contact_name');
-            $table->string('business_name')->nullable();
+            $table->foreignId('billing_address_id')->nullable()->constrained('addresses');
+            $table->foreignId('mailing_address_id')->nullable()->constrained('addresses');
 
             $table->softDeletes();
             $table->timestamps();

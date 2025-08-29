@@ -42,6 +42,16 @@ class Client extends Model
 {
     use SoftDeletes;
 
+    protected $fillable = [
+        'title',
+        'email',
+        'phone',
+        'billing_address_id',
+        'mailing_address_id',
+        'contact_name',
+        'business_name',
+    ];
+
     public function mailingAddress()
     {
         return $this->belongsTo(Address::class, 'mailing_address_id');
