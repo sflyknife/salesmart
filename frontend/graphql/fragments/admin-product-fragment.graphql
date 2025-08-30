@@ -1,0 +1,27 @@
+fragment AdminProductFragment on Product {
+    id
+    title
+    description
+    price
+    onSale
+    salePrice
+    slug
+    primaryImage {
+        id
+        path
+    }
+    images {
+        id
+        path
+    }
+    liveAt
+    categories {
+        id
+    }
+
+    stocks {
+        id
+        quantity
+        warehouseId
+    }
+}

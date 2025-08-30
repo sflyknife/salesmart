@@ -1,0 +1,9 @@
+mutation ProfileImageUpload($input: ProfileImageUploadInput!) {
+    profileImageUpload(input: $input) {
+        userId
+        image {
+            id
+            path
+        }
+    }
+}

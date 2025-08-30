@@ -1,0 +1,6 @@
+query ai($prompt: String!, $model: String) {
+    aiQuery(prompt: $prompt, model: $model) {
+        prompt
+        response
+    }
+}

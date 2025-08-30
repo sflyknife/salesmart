@@ -1,0 +1,20 @@
+query AdminInvoices($input: InvoiceSearchInput!, $first: Int!, $page: Int) {
+    adminInvoices(input: $input, first: $first, page: $page) {
+        paginatorInfo {
+            total
+            lastPage
+        }
+        data {
+            id
+            number
+            customer {
+                firstName
+                lastName
+                email
+            }
+            amount
+            paidAt
+            createdAt
+        }
+    }
+}

@@ -1,0 +1,10 @@
+fragment OrderItemFragment on OrderItem {
+    id
+    quantity
+    price
+    salePrice
+    refunded
+    snapshot {
+        ...OrderItemSnapshotFragment
+    }
+}

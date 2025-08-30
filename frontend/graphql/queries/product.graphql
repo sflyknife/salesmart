@@ -1,0 +1,5 @@
+query Product($slug: String!) {
+    product(slug: $slug) {
+        ...ProductFragment
+    }
+}

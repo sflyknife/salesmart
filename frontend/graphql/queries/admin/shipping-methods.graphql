@@ -1,0 +1,12 @@
+query AdminShippingMethods($first: Int, $page: Int) {
+    adminShippingMethods(first: $first, page: $page) {
+        paginatorInfo {
+            total
+            currentPage
+            lastPage
+        }
+        data {
+            ...ShippingMethodFragment
+        }
+    }
+}

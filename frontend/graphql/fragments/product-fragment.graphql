@@ -1,0 +1,27 @@
+fragment ProductFragment on Product {
+    id
+    title
+    description
+    price
+    onSale
+    salePrice
+    slug
+    metaDescription
+    tags {
+        id
+        title
+    }
+    primaryImage {
+        id
+        path
+    }
+    images {
+        id
+        path
+    }
+    categories {
+        id
+        slug
+        title
+    }
+}

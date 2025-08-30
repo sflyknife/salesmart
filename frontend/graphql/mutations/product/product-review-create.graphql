@@ -1,0 +1,15 @@
+mutation ProductReviewCreate($input: ProductReviewInput!, $slug: String!) {
+    productReviewCreate(slug: $slug, input: $input) {
+        id
+        product {
+            reviews(first: 10, page: 1) {
+                data {
+                    id
+                    rating
+                    content
+                    createdAt
+                }
+            }
+        }
+    }
+}

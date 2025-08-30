@@ -1,0 +1,15 @@
+# import ../../fragments/user-fragment.graphql
+query AdminCustomers($first: Int, $page: Int, $input: CustomerSearchInput) {
+    customers(first: $first, page: $page, input: $input) {
+        data {
+            ...UserFragment
+            createdAt
+        }
+        paginatorInfo {
+            total
+            hasMorePages
+            currentPage
+            lastPage
+        }
+    }
+}

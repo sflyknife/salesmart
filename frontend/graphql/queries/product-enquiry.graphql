@@ -1,0 +1,7 @@
+query ProductEnquiry($input: ProductEnquiryInput!) {
+    productEnquiry(input: $input) {
+        enquiry
+        response
+        error
+    }
+}

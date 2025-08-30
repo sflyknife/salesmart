@@ -1,0 +1,70 @@
+query Order($orderNumber: String!) {
+    order(orderNumber: $orderNumber) {
+        id
+        itemTotal
+        taxTotal
+        discountTotal
+        shippingTotal
+        grandTotal
+        orderNumber
+        status
+        createdAt
+        customer {
+            id
+            firstName
+            lastName
+            email
+            profile {
+                userId
+                phone
+            }
+        }
+        shippingAddress {
+            ...AddressFragment
+        }
+        billingAddress {
+            ...AddressFragment
+        }
+        snapshot {
+            id
+            shippingMethod {
+                id
+                title
+                description
+            }
+        }
+        items(first: 12, page: 1) {
+            data {
+                id
+                quantity
+                price
+                salePrice
+                refunded
+                snapshot {
+                    ...OrderItemSnapshotFragment
+                }
+            }
+        }
+        refunds(first: 12, page: 1) {
+            data {
+                id
+                amount
+                reason
+                status
+                notes
+                createdAt
+            }
+        }
+
+        dispatches(first: 12, page: 1) {
+            data {
+                id
+                status
+                courier
+                trackingNumber
+                trackingUrl
+                createdAt
+            }
+        }
+    }
+}

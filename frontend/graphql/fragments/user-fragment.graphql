@@ -1,0 +1,28 @@
+fragment UserFragment on User {
+    id
+    email
+    firstName
+    lastName
+    disabled
+    role {
+        id
+        title
+        key
+    }
+    pendingOrderCount
+    profile {
+        userId
+        phone
+        image {
+            id
+            path
+        }
+        shippingAddress {
+            ...AddressFragment
+        }
+        billingAddress {
+            ...AddressFragment
+        }
+    }
+    emailVerifiedAt
+}

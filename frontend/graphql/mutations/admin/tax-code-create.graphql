@@ -1,0 +1,6 @@
+#import ../fragments/admin-tax-code-fragment.graphql
+mutation AdminTaxCodeCreate($input: TaxCodeCreateInput!) {
+    adminTaxCodeCreate(input: $input) {
+        ...AdminTaxCodeFragment
+    }
+}

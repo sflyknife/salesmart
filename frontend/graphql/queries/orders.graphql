@@ -1,0 +1,40 @@
+query Orders($first: Int!, $page: Int!, $input: OrderSearchInput) {
+    orders(first: $first, page: $page, input: $input) {
+        data {
+            id
+            itemTotal
+            taxTotal
+            discountTotal
+            shippingTotal
+            grandTotal
+            orderNumber
+            status
+            createdAt
+            customer {
+                id
+                firstName
+                lastName
+            }
+            items(first: 4, page: 1) {
+                data {
+                    ...OrderItemFragment
+                }
+            }
+            snapshot {
+                id
+                shippingMethod {
+                    id
+                    title
+                    description
+                    price
+                }
+            }
+        }
+        paginatorInfo {
+            total
+            hasMorePages
+            currentPage
+            lastPage
+        }
+    }
+}
