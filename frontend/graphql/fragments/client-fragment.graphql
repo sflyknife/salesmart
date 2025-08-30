@@ -1,0 +1,14 @@
+fragment ClientFragment on Client {
+    id
+    title
+    email
+    phone
+    contactName
+    businessName
+    mailingAddress {
+        ...AddressFragment
+    }
+    billingAddress {
+        ...AddressFragment
+    }
+}
