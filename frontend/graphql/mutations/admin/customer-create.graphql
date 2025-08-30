@@ -1,5 +1,0 @@
-mutation AdminCustomerCreate($input: CustomerCreateInput!) {
-    adminCustomerCreate(input: $input) {
-        ...UserFragment
-    }
-}

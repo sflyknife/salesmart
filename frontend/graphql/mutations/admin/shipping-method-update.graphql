@@ -1,8 +1,0 @@
-mutation AdminShippingMethodUpdate(
-    $id: Int!
-    $input: ShippingMethodUpdateInput!
-) {
-    adminShippingMethodUpdate(id: $id, input: $input) {
-        ...ShippingMethodFragment
-    }
-}

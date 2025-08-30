@@ -1,7 +1,0 @@
-mutation AdminOrderDeliver($orderNumber: String!) {
-    adminOrderDeliver(orderNumber: $orderNumber) {
-        id
-        orderNumber
-        status
-    }
-}

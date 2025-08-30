@@ -1,5 +1,0 @@
-mutation MeUpdate($input: MeInput!) {
-    meUpdate(input: $input) {
-        ...UserFragment
-    }
-}

@@ -1,3 +1,0 @@
-mutation AdminProductDelete($id: Int!) {
-    adminProductDelete(id: $id)
-}

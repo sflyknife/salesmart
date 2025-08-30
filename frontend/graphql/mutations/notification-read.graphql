@@ -1,6 +1,0 @@
-mutation NotificationRead($id: Int!) {
-    notificationRead(id: $id) {
-        id
-        readAt
-    }
-}

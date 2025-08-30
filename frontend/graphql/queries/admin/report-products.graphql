@@ -1,9 +1,0 @@
-query AdminReportProducts($input: ReportInput!) {
-    adminReportProducts(input: $input) {
-        product {
-            id
-            title
-        }
-        value
-    }
-}

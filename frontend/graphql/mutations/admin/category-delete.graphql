@@ -1,3 +1,0 @@
-mutation AdminCategoryDelete($id: Int!) {
-    adminCategoryDelete(id: $id)
-}

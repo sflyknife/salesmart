@@ -1,6 +1,0 @@
-#import ../fragments/admin-product-fragment.graphql
-mutation AdminProductCreate($input: ProductCreateInput!) {
-    adminProductCreate(input: $input) {
-        ...AdminProductFragment
-    }
-}

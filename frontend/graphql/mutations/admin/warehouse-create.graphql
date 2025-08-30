@@ -1,6 +1,0 @@
-#import ../../fragments/warehouse-fragment.graphql
-mutation AdminWarehouseCreate($input: WarehouseCreateInput!) {
-    adminWarehouseCreate(input: $input) {
-        ...WarehouseFragment
-    }
-}

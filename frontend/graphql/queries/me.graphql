@@ -1,7 +1,0 @@
-#import '../fragments/user.graphql'
-
-query Me {
-    me {
-        ...UserFragment
-    }
-}
