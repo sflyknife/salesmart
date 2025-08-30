@@ -2,5 +2,5 @@ fragment TaxCodeFragment on TaxCode {
     id
     code
     description
-    rate
+    percentage
 }

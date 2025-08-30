@@ -1,9 +1,5 @@
 fragment TimesheetFragment on Timesheet {
     id
-    createdBy {
-        id
-        name
-    }
     enteredAt
     startedAt
     finishedAt
@@ -17,6 +13,6 @@ fragment TimesheetFragment on Timesheet {
     }
     service {
         id
-        name
+        title
     }
 }
