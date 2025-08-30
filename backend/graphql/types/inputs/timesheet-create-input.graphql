@@ -1,0 +1,15 @@
+input TimesheetCreateInput {
+    clientId: Int! @rename(attribute: "client_id")
+    serviceId: Int! @rename(attribute: "service_id")
+    createdBy: Int! @rename(attribute: "created_by")
+
+    servicedAt: Timestamp! @rename(attribute: "serviced_at")
+    startedAt: Timestamp! @rename(attribute: "started_at")
+    finishedAt: Timestamp @rename(attribute: "finished_at")
+    unbillableMinutes: Int @rename(attribute: "unbillable_minutes")
+
+    invoicedAt: Timestamp @rename(attribute: "invoiced_at")
+    paidAt: Timestamp @rename(attribute: "paid_at")
+
+    notes: String
+}

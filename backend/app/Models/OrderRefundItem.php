@@ -14,15 +14,15 @@ use Illuminate\Database\Eloquent\Model;
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \App\Models\OrderItem $orderItem
  * @property-read \App\Models\OrderRefund $orderRefund
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefundItem newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefundItem newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefundItem query()
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefundItem whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefundItem whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefundItem whereOrderItemId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefundItem whereOrderRefundId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefundItem whereQuantity($value)
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefundItem whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefundItem newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefundItem newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefundItem query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefundItem whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefundItem whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefundItem whereOrderItemId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefundItem whereOrderRefundId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefundItem whereQuantity($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefundItem whereUpdatedAt($value)
  * @mixin \Eloquent
  */
 class OrderRefundItem extends Model

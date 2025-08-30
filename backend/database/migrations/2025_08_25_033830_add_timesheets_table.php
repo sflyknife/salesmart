@@ -61,14 +61,14 @@ return new class extends Migration {
             $table->foreignId('client_id')->constrained();
             $table->foreignId('service_id')->constrained();
 
-            $table->dateTimeTz('entered_at');
-            $table->dateTimeTz('started_at');
-            $table->dateTimeTz('finished_at')->nullable();
+            $table->timestamp('serviced_at');
+            $table->timestamp('started_at');
+            $table->timestamp('finished_at')->nullable();
 
             $table->integer('unbillable_minutes')->default(0);
 
-            $table->dateTimeTz('invoiced_at')->nullable();
-            $table->dateTimeTz('paid_at')->nullable();
+            $table->timestamp('invoiced_at')->nullable();
+            $table->timestamp('paid_at')->nullable();
 
             $table->string('notes')->nullable();
 
