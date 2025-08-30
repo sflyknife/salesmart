@@ -33,4 +33,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class TaxCode extends Model
 {
     use SoftDeletes;
+
+    protected $fillable = [
+        'title',
+        'code',
+        'description',
+        'percentage',
+    ];
 }
