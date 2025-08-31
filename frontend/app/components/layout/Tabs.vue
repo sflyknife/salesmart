@@ -7,7 +7,7 @@
     const activeTab = defineModel<string | null>('activeTab', { default: null })
 
     if ((props.defaultTab || props.tabs.length) && activeTab.value === null) {
-        activeTab.value = props.defaultTab ?? props.tabs[0].value
+        activeTab.value = props.defaultTab ?? props.tabs[0]?.value ?? null
     }
 
     const setActiveTab = (tab: string) => {
