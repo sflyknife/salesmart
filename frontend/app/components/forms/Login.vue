@@ -1,16 +1,10 @@
 <script setup lang="ts">
+    import type { UserFragment } from '~~/graphql/fragments/user-fragment.hook'
     import { useLoginMutation } from '~~/graphql/mutations/login.hook'
     const messageStore = useMessageStore()
 
     const emit = defineEmits<{
-        success: [
-            {
-                id: number
-                email: string
-                firstName: string
-                lastName: string
-            },
-        ]
+        success: [UserFragment]
         failure: []
     }>()
 

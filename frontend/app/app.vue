@@ -46,7 +46,7 @@
 <template>
     <div class="min-h-dvh flex flex-col">
         <LayoutTopNav class="sticky top-0 z-10" />
-        <div class="grow">
+        <div class="grow relative">
             <NuxtPage />
         </div>
         <LayoutFooter />
