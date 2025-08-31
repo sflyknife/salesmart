@@ -11,7 +11,7 @@ final readonly class Invoices
     /** @param  array{}  $args */
     public function __invoke(null $_, array $args)
     {
-        $input = $args['input'] ?? [];
+        $input  = $args['input']   ?? [];
         $search = $input['search'] ?? null;
 
         $query = Invoice::query();

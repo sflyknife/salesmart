@@ -6,6 +6,7 @@ namespace App\GraphQL\Mutations\Admin;
 
 use App\Models\Address;
 use App\Models\Client;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 final readonly class ClientCreate
@@ -18,22 +19,24 @@ final readonly class ClientCreate
 
         $client = new Client($input);
         $client->save();
+        $mailingAddress = $input['mailing_address'] ?? null;
+        $billingAddress = $input['billing_address'] ?? null;
 
-        if ($input['mailing_address'] ?? false) {
-            $address = new Address($input['mailing_address']);
+        if ($mailingAddress) {
+            $address = new Address($mailingAddress);
             $address->targetable()->associate($client);
             $address->save();
             $client->mailing_address_id = $address->id;
         }
 
-        if ($input['billing_address'] ?? false) {
-            $address = new Address($input['billing_address']);
+        if ($billingAddress) {
+            $address = new Address($billingAddress);
             $address->targetable()->associate($client);
             $address->save();
             $client->billing_address_id = $address->id;
         }
 
-        if ($input['mailing_address'] ?? false || $input['billing_address'] ?? false) {
+        if ($mailingAddress || $billingAddress) {
             $client->save();
         }
 

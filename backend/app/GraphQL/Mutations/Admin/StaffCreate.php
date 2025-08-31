@@ -25,7 +25,7 @@ final readonly class StaffCreate
         try {
             /** @var User $user */
 
-            $user = User::create($input);
+            $user      = User::create($input);
             $imageFile = $input['image'] ?? null;
 
             if ($imageFile) {

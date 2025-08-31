@@ -11,7 +11,7 @@ final readonly class Orders
     /** @param  array{}  $args */
     public function __invoke(null $_, array $args)
     {
-        $input = $args['input'] ?? [];
+        $input  = $args['input']   ?? [];
         $search = $input['search'] ?? null;
         $status = $input['status'] ?? null;
         $filter = $input['filter'] ?? null;

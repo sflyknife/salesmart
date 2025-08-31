@@ -21,9 +21,6 @@ class ClientPolicy
      */
     public function view(User $user, Client $client): bool
     {
-        if ($client->createdBy->id === $user->id) {
-            return true;
-        }
         return $user->role->hasPermissions(['client:view']);
     }
 
@@ -40,9 +37,6 @@ class ClientPolicy
      */
     public function update(User $user, Client $client): bool
     {
-        if ($client->createdBy->id === $user->id) {
-            return true;
-        }
         return $user->role->hasPermissions(['client:update']);
     }
 
@@ -51,9 +45,6 @@ class ClientPolicy
      */
     public function delete(User $user, Client $client): bool
     {
-        if ($client->createdBy->id === $user->id) {
-            return true;
-        }
         return $user->role->hasPermissions(['client:delete']);
     }
 

@@ -37,9 +37,9 @@ final readonly class Register
         //     );
         // }
 
-        $fields = $input;
+        $fields             = $input;
         $fields['password'] = Hash::make($fields['password']);
-        $user = new User($fields);
+        $user               = new User($fields);
         $user->role()->associate($customerRole);
         $user->save();
 

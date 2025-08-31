@@ -1,0 +1,3 @@
+extend type Query {
+    adminClient(id: Int! @whereKey): Client @find @canQuery(ability: "view")
+}

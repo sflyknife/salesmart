@@ -17,14 +17,14 @@ final readonly class MeUpdate
     {
         /** @var User $user */
 
-        $user = Auth::user();
+        $user  = Auth::user();
         $input = $args['input'];
 
         DB::beginTransaction();
 
         $user->update($input);
         $imageFile = $input['image'] ?? null;
-        $oldImage = null;
+        $oldImage  = null;
         if ($imageFile) {
             if ($user->profile->image_id) {
                 $oldImage = $user->profile->image->replaceImageFile($imageFile);

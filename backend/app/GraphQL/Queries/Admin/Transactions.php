@@ -11,9 +11,9 @@ final readonly class Transactions
     /** @param  array{}  $args */
     public function __invoke(null $_, array $args)
     {
-        $input = $args['input'] ?? [];
+        $input  = $args['input']   ?? [];
         $search = $input['search'] ?? null;
-        $type = $input['type'] ?? null;
+        $type   = $input['type']   ?? null;
         $status = $input['status'] ?? null;
 
         $query = Transaction::query();

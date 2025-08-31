@@ -44,15 +44,14 @@ GRAPHQL;
                 ?? throw new DefinitionException("Missing argument 'scopes' for directive '@staffManager'.");
 
             /** @var \App\Models\User user */
-            $user = $context->user();
+            $user                = $context->user();
             $requiredPermissions = collect($scopes)->map(fn(string $scope) => "staff:$scope");
             if (
                 // Unauthenticated users don't get to see anything
                 ! $user
                 || (
                     $user->role->key !== 'admin'
-                    &&
-                        $user->role->permissions()
+                        && $user->role->permissions()
                             ->whereIn('key', $requiredPermissions)
                             ->count() !== $requiredPermissions->count()
                 )

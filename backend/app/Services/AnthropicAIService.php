@@ -31,7 +31,7 @@ class AnthropicAIService implements IAIServiceProvider
             ],
         ];
         logger('Anthropic fast request', ['body' => $body]);
-        $result = Anthropic::messages()->create($body);
+        $result   = Anthropic::messages()->create($body);
         $response = new AIResponse(
             content: $result->content[0]->text,
             fullResponse: $result->content,
@@ -55,7 +55,7 @@ class AnthropicAIService implements IAIServiceProvider
 
         logger('Anthropic accurate request', ['body' => $body]);
 
-        $result = Anthropic::messages()->create($body);
+        $result   = Anthropic::messages()->create($body);
         $response = new AIResponse(
             content: $result->content[0]->text,
             fullResponse: $result->content,

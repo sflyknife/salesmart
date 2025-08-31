@@ -15,7 +15,7 @@ return new class extends Migration {
 
         foreach ($rows as $row) {
             [$permission, $scope] = explode('.', $row->key);
-            $newKey = $permission . ':' . $scope;
+            $newKey               = $permission . ':' . $scope;
             DB::table('permissions')
                 ->where('id', $row->id)
                 ->update(['key' => $newKey]);
@@ -30,7 +30,7 @@ return new class extends Migration {
         $rows = DB::table('permissions')->get();
         foreach ($rows as $row) {
             [$permission, $scope] = explode(':', $row->key);
-            $newKey = $permission . '.' . $scope;
+            $newKey               = $permission . '.' . $scope;
             DB::table('permissions')
                 ->where('id', $row->id)
                 ->update(['key' => $newKey]);

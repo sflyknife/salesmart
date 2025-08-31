@@ -14,8 +14,8 @@ final readonly class ReportProducts
     {
         $input = $args['input'];
         $start = $input['start'];
-        $end = $input['end'];
-        $flag = $input['flag'];
+        $end   = $input['end'];
+        $flag  = $input['flag'];
 
         /// sort products by total quantity sold
         if ($flag === 'by-qty') {
@@ -55,12 +55,12 @@ ORDER BY
 SQL;
 
         }
-        $rows = DB::select($query, [$start, $end]);
+        $rows     = DB::select($query, [$start, $end]);
         $products = Product::whereIn('id', array_column($rows, 'product_id'))->get()->keyBy('id');
-        $data = [];
+        $data     = [];
         foreach ($rows as $row) {
             $product = $products[$row->product_id];
-            $data[] = [
+            $data[]  = [
                 'product' => $product,
                 'value'   => $flag === 'by-qty' ? $row->total_quantity : $row->total_sales,
             ];

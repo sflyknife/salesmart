@@ -16,7 +16,7 @@ final readonly class CategoryUpdate
     public function __invoke(null $_, array $args)
     {
         $input = $args['input'];
-        $id = $args['id'];
+        $id    = $args['id'];
 
         $imageFile = $input['image'] ?? null;
         DB::beginTransaction();
@@ -32,7 +32,7 @@ final readonly class CategoryUpdate
 
             if ($imageFile) {
                 if ($category->primary_image_id) {
-                    $image = $category->primaryImage;
+                    $image        = $category->primaryImage;
                     $oldImageFile = $image->replaceImageFile($imageFile);
                 } else {
                     $image = Image::createWithUploadedFile($imageFile, $user->id, $category);

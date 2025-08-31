@@ -38,7 +38,7 @@ final readonly class CustomerCreate
             // Create the customer
 
             /** @var User $customer */
-            $customer = new User($input);
+            $customer     = new User($input);
             $customerRole = Role::where('key', 'customer')->first();
             $customer->role()->associate($customerRole);
             $customer->save();

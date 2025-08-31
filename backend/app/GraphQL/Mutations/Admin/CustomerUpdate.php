@@ -27,14 +27,14 @@ final readonly class CustomerUpdate
         $customer = User::findOrFail($args['id']);
         DB::beginTransaction();
 
-        $profile = $customer->profile;
+        $profile   = $customer->profile;
         $imageFile = $input['image'] ?? null;
 
         // Replace the image if it exists
         $oldImagePath = null;
         if ($imageFile) {
             if ($profile->image_id) {
-                $image = $profile->image;
+                $image        = $profile->image;
                 $oldImagePath = $image->replaceImageFile($imageFile);
             } else {
                 $image = Image::createWithUploadedFile($imageFile, $admin->id, $profile);

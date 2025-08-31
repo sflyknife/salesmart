@@ -16,11 +16,11 @@ final readonly class ProfileUpdate
     public function __invoke(null $_, array $args)
     {
         $userId = $args['user_id'];
-        $input = $args['input'];
+        $input  = $args['input'];
 
         /** @var User $currentUser */
         $currentUser = Auth::user();
-        $user = $userId ? User::findOrFail($userId) : $currentUser;
+        $user        = $userId ? User::findOrFail($userId) : $currentUser;
 
         if (!Gate::inspect('update', $user)) {
             throw new UnauthorizedException('You are not authorized to perform this action');

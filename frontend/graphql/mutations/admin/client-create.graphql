@@ -1,4 +1,4 @@
-#import ../fragments/admin-client-fragment.graphql
+#import ../fragments/client-fragment.graphql
 mutation AdminClientCreate($input: ClientCreateInput!) {
     adminClientCreate(input: $input) {
         ...ClientFragment

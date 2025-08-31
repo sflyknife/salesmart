@@ -53,9 +53,9 @@ class JwtToken
     ) {
         $this->alg = env('JWT_ALG', 'HS256');
         $this->typ = 'JWT';
-        $time = time();
+        $time      = time();
 
-        $this-> accessTokenTtl = env('JWT_ACCESS_TOKEN_TTL', 15 * 60);
+        $this-> accessTokenTtl  = env('JWT_ACCESS_TOKEN_TTL', 15 * 60);
         $this-> refreshTokenTtl = env('JWT_REFRESH_TOKEN_TTL', 7 * 24 * 3600);
 
         $this->payload = [
@@ -74,11 +74,11 @@ class JwtToken
      * @return Token|null
      * @throws InvalidArgumentException
      */
-    public static function parse(string $token, $type = 'access'): static | null
+    public static function parse(string $token, $type = 'access'): ?static
     {
         $secret = $type === 'access' ? env('JWT_SECRET') : env('JWT_REFRESH_SECRET');
-        $key = new Key($secret, env('JWT_ALG', 'HS256'));
-        $data = null;
+        $key    = new Key($secret, env('JWT_ALG', 'HS256'));
+        $data   = null;
 
         try {
             $data = JWT::decode($token, $key);
@@ -86,7 +86,7 @@ class JwtToken
             return null;
         }
 
-        $token = new static($data->sub);
+        $token          = new static($data->sub);
         $token->payload = (array) $data;
         return $token;
     }
@@ -128,7 +128,7 @@ class JwtToken
      */
     public function generateAccessToken(): string
     {
-        $payload = $this->getPayload();
+        $payload               = $this->getPayload();
         $payload['token_type'] = 'access';
         return JWT::encode($payload, env('JWT_SECRET'), $this->alg);
     }
@@ -139,26 +139,26 @@ class JwtToken
      */
     public function generateRefreshToken(): string
     {
-        $payload = $this->getPayload();
+        $payload               = $this->getPayload();
         $payload['token_type'] = 'refresh';
-        $time = time();
-        $payload['exp'] = $time + $this->refreshTokenTtl;
-        $payload['iat'] = $time;
-        $payload['nbf'] = $time;
+        $time                  = time();
+        $payload['exp']        = $time + $this->refreshTokenTtl;
+        $payload['iat']        = $time;
+        $payload['nbf']        = $time;
         return JWT::encode($payload, env('JWT_REFRESH_SECRET'), $this->alg);
     }
 
-    public function getIssuer(): string | null
+    public function getIssuer(): ?string
     {
         return $this->payload['iss'] ?? null;
     }
 
-    public function getSubject(): string | null
+    public function getSubject(): ?string
     {
         return $this->payload['sub'] ?? null;
     }
 
-    public function getAudience(): string | null
+    public function getAudience(): ?string
     {
         return $this->payload['aud'] ?? null;
     }
@@ -214,7 +214,7 @@ class JwtToken
         return $this;
     }
 
-    public function get(string $key): string | null
+    public function get(string $key): ?string
     {
         return $this->payload[$key] ?? null;
     }

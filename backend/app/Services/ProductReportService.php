@@ -10,14 +10,14 @@ class ProductReportService implements IReportService
     /**
      * @inheritDoc
      */
-    public function generateReport(string $reportType, string|null $dateStart, string|null $dateEnd, $sort = 'asc'): array
+    public function generateReport(string $reportType, ?string $dateStart, ?string $dateEnd, $sort = 'asc'): array
     {
         if ($dateStart !== $dateEnd) {
             $startTimestamp = Carbon::parse($dateStart)->timestamp;
-            $endTimestamp = Carbon::parse($dateEnd)->timestamp;
+            $endTimestamp   = Carbon::parse($dateEnd)->timestamp;
         } else {
             $startTimestamp = 0;
-            $endTimestamp = 0;
+            $endTimestamp   = 0;
         }
 
         $sql = $this->getAggregateSQL($reportType, $startTimestamp, $endTimestamp);
@@ -41,7 +41,7 @@ class ProductReportService implements IReportService
     protected function getAggregateSQL(string $type, int $startTimestamp, int $endTimestamp): string
     {
         $startDateTime = $startTimestamp ? date('Y-m-d H:i:s', $startTimestamp) : '';
-        $endDateTime = $endTimestamp ? date('Y-m-d H:i:s', $endTimestamp) : '';
+        $endDateTime   = $endTimestamp ? date('Y-m-d H:i:s', $endTimestamp) : '';
 
         return match ($type) {
             'product.sales-quantity' => $this->getSaleQuantitySQL($startDateTime, $endDateTime),
