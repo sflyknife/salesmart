@@ -15,19 +15,19 @@ use Illuminate\Database\Eloquent\Model;
  * @property \Illuminate\Support\Carbon|null $delivered_at
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
- * @method static \Illuminate\Database\Eloquent\Builder|Dispatch newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|Dispatch newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|Dispatch query()
- * @method static \Illuminate\Database\Eloquent\Builder|Dispatch whereCourier($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Dispatch whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Dispatch whereDeliveredAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Dispatch whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Dispatch whereOrderId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Dispatch whereStatus($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Dispatch whereTrackingNumber($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Dispatch whereTrackingUrl($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Dispatch whereUpdatedAt($value)
  * @property-read \App\Models\Order $order
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dispatch newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dispatch newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dispatch query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dispatch whereCourier($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dispatch whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dispatch whereDeliveredAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dispatch whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dispatch whereOrderId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dispatch whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dispatch whereTrackingNumber($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dispatch whereTrackingUrl($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dispatch whereUpdatedAt($value)
  * @mixin \Eloquent
  */
 class Dispatch extends Model

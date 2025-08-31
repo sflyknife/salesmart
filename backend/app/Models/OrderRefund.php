@@ -14,24 +14,24 @@ use Illuminate\Database\Eloquent\Model;
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property string|null $notes
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Image> $images
+ * @property-read int|null $images_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\OrderRefundItem> $items
  * @property-read int|null $items_count
  * @property-read \App\Models\Order $order
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Transaction> $transactions
  * @property-read int|null $transactions_count
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund query()
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund whereAmount($value)
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund whereOrderId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund whereReason($value)
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund whereStatus($value)
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund whereUpdatedAt($value)
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Image> $images
- * @property-read int|null $images_count
- * @method static \Illuminate\Database\Eloquent\Builder|OrderRefund whereNotes($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefund newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefund newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefund query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefund whereAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefund whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefund whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefund whereNotes($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefund whereOrderId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefund whereReason($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefund whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|OrderRefund whereUpdatedAt($value)
  * @mixin \Eloquent
  */
 class OrderRefund extends Model

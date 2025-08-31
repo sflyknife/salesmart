@@ -19,21 +19,21 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read \App\Models\Image|null $primaryImage
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Product> $products
  * @property-read int|null $products_count
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion onlyTrashed()
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion query()
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion whereDeletedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion whereDescription($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion whereEndAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion wherePrimaryImageId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion whereStartAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion withTrashed()
- * @method static \Illuminate\Database\Eloquent\Builder|Promotion withoutTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion whereEndAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion wherePrimaryImageId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion whereStartAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Promotion withoutTrashed()
  * @mixin \Eloquent
  */
 class Promotion extends Model

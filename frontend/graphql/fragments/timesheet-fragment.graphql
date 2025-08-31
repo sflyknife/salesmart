@@ -1,0 +1,18 @@
+fragment TimesheetFragment on Timesheet {
+    id
+    enteredAt
+    startedAt
+    finishedAt
+    unbillableMinutes
+    invoicedAt
+    paidAt
+    notes
+    client {
+        id
+        title
+    }
+    service {
+        id
+        title
+    }
+}

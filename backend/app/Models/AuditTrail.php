@@ -16,20 +16,20 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $ip_address
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
- * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail query()
- * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail whereAuditableId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail whereAuditableType($value)
- * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail whereEvent($value)
- * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail whereIpAddress($value)
- * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail whereNewValues($value)
- * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail whereOldValues($value)
- * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|AuditTrail whereUserId($value)
  * @property-read Model|\Eloquent $auditable
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditTrail newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditTrail newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditTrail query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditTrail whereAuditableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditTrail whereAuditableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditTrail whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditTrail whereEvent($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditTrail whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditTrail whereIpAddress($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditTrail whereNewValues($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditTrail whereOldValues($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditTrail whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AuditTrail whereUserId($value)
  * @mixin \Eloquent
  */
 class AuditTrail extends Model
