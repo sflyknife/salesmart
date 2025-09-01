@@ -1,6 +1,14 @@
+<script setup lang="ts">
+    import { mdiBriefcaseVariantOutline } from '@mdi/js'
+
+    useDashboardMeta(
+        { icon: String(mdiBriefcaseVariantOutline) },
+        true,
+        '/dashboard/business',
+    )
+</script>
 <template>
     <div>
-        <div>Business Dashboard</div>
-        <RouterView />
+        <NuxtPage />
     </div>
 </template>

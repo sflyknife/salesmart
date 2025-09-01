@@ -8,6 +8,6 @@
                 <NuxtLink to="/dashboard/business/services">Services</NuxtLink>
             </li>
         </ul>
-        <RouterView />
+        <NuxtPage />
     </div>
 </template>

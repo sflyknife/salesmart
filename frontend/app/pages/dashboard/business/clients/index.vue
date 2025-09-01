@@ -1,9 +1,14 @@
 <script setup lang="ts">
-    import { mdiPencil, mdiTrashCanOutline } from '@mdi/js'
+    import { mdiBriefcaseAccount, mdiPencil, mdiTrashCanOutline } from '@mdi/js'
     import { useAdminClientsQuery } from '~~/graphql/queries/admin/clients.hook'
     import { useAdminClientDeleteMutation } from '~~/graphql/mutations/admin/client-delete.hook'
     import type { ClientFragment } from '~~/graphql/fragments/client-fragment.hook'
+
     const page = useRoutePaginator()
+    const router = useRouter()
+    const route = useRoute()
+    const baseURL = route.path
+
     const {
         data,
         fetching,
@@ -35,9 +40,11 @@
 
     const rowClass =
         'grid grid-cols-[1fr,1fr,2fr,1fr,1fr] gap-4 py-2 items-center'
-    const router = useRouter()
-    const route = useRoute()
-    const baseURL = route.path
+    useDashboardMeta(
+        { icon: String(mdiBriefcaseAccount) },
+        true,
+        '/dashboard/business/clients',
+    )
 </script>
 
 <template>

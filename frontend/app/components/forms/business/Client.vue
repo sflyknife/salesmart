@@ -1,22 +1,17 @@
 <script setup lang="ts">
     import type { ClientFragment } from '~~/graphql/fragments/client-fragment.hook'
-    import type { ClientCreateInput } from '~~/graphql/types'
-
-    const props = defineProps<{
-        client?: ClientFragment | null
-    }>()
-    const initialData: ClientCreateInput = {
-        title: '',
-        businessName: '',
-        contactName: '',
-        email: '',
-        phone: '',
-    }
-
-    const data = reactive<ClientCreateInput>(props.client || initialData)
+    const data = defineModel<ClientFragment>('client', {
+        default: {
+            title: '',
+            businessName: '',
+            contactName: '',
+            email: '',
+            phone: '',
+        },
+    })
 
     const emit = defineEmits<{
-        submit: [ClientCreateInput]
+        submit: [ClientFragment]
     }>()
 
     const errors = shallowRef<{
@@ -38,27 +33,8 @@
             }
             return
         }
-        emit('submit', data)
+        emit('submit', data.value)
     }
-
-    const updateClientData = (clientData?: ClientCreateInput | null) => {
-        errors.value = {}
-        if (clientData) {
-            console.log('set client data', data, clientData)
-            Object.assign(data, clientData)
-        } else {
-            console.log('set initial data')
-            Object.assign(data, clientData)
-        }
-        console.log('client data has change', clientData)
-    }
-
-    watch(
-        () => props.client,
-        (d) => {
-            updateClientData(d)
-        },
-    )
 </script>
 
 <template>

@@ -3,6 +3,10 @@
     import { useAdminClientQuery } from '~~/graphql/queries/admin/client.hook'
     import { useAdminClientCreateMutation } from '~~/graphql/mutations/admin/client-create.hook'
     import { useAdminClientUpdateMutation } from '~~/graphql/mutations/admin/client-update.hook'
+    import {
+        mdiBriefcaseAccountOutline,
+        mdiBriefcasePlusOutline,
+    } from '@mdi/js'
 
     const route = useRoute()
     const router = useRouter()
@@ -11,13 +15,14 @@
     )
     const messageStore = useMessageStore()
 
-    const { data, fetching } = useAdminClientQuery({
+    const { data } = useAdminClientQuery({
         variables: {
             id: clientId,
         },
         pause: computed(() => !clientId.value),
         requestPolicy: 'cache-and-network',
     })
+
     const { executeMutation: createClient, fetching: creating } =
         useAdminClientCreateMutation()
     const { executeMutation: updateClient, fetching: updating } =
@@ -70,21 +75,44 @@
             })
         }
     }
+    const { setDashboardMeta } = useDashboardMeta({
+        icon: clientId.value
+            ? mdiBriefcaseAccountOutline
+            : mdiBriefcasePlusOutline,
+        title: clientId.value ? '' : 'New Client',
+    })
+    watch(
+        () => data?.value?.adminClient,
+        (client) => {
+            console.log('client changed', client)
+            if (client) {
+                setDashboardMeta(
+                    {
+                        title: client.title,
+                    },
+                    false,
+                )
+                console.log('setTitle', client.title)
+            } else {
+                setDashboardMeta(
+                    {
+                        title: 'New Client',
+                    },
+                    false,
+                )
+                console.log('setTitle', 'New Client')
+            }
+        },
+        {
+            flush: 'post',
+        },
+    )
 </script>
 <template>
     <div>
-        <h2 class="label-primary text-lg font-semibold">
-            {{
-                data?.adminClient?.id
-                    ? `Client: ${data.adminClient.title}`
-                    : fetching
-                      ? 'Client: ...'
-                      : 'New Client'
-            }}
-        </h2>
         <FormsBusinessClient
             id="client-edit-form"
-            :client="data?.adminClient"
+            :client="data?.adminClient ?? undefined"
             @submit="onSubmit"
         />
         <ButtonsBase
