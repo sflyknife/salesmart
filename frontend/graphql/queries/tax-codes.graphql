@@ -1,0 +1,11 @@
+query TaxCodes($first: Int, $page: Int) {
+    taxCodes(first: $first, page: $page) {
+        paginatorInfo {
+            currentPage
+            lastPage
+        }
+        data {
+            ...TaxCodeFragment
+        }
+    }
+}

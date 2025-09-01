@@ -35,8 +35,8 @@
         <div
             class="grid overflow-hidden transition-all duration-300"
             :class="{
-                'grid-rows-[0fr] py-0': !expanded,
-                'grid-rows-[1fr] py-2': expanded,
+                'grid-rows-[0fr]': !expanded,
+                'grid-rows-[1fr]': expanded,
             }"
         >
             <div

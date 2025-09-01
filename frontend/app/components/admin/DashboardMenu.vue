@@ -14,6 +14,9 @@
         mdiExitToApp,
         mdiFileDocumentOutline,
         mdiBagSuitcaseOutline,
+        mdiBriefcaseAccount,
+        mdiTagText,
+        mdiPrinterPosWrenchOutline,
     } from '@mdi/js'
     import { useAdminOrdersPendingCountQuery } from '~~/graphql/queries/admin/orders-pending-count.hook'
 
@@ -31,6 +34,9 @@
     useHead({
         title: 'Dashboard - Admin portal',
     })
+
+    const menuClass =
+        'block relative dark:hover:bg-primary-700/20 grow rounded p-2 transition-colors'
 
     const menus = [
         {
@@ -92,13 +98,30 @@
             label: 'Business',
             icon: mdiBagSuitcaseOutline,
             to: '/dashboard/business',
+            children: [
+                {
+                    label: 'Clients',
+                    to: '/dashboard/business/clients',
+                    icon: mdiBriefcaseAccount,
+                },
+                {
+                    label: 'Services',
+                    to: '/dashboard/business/services',
+                    icon: mdiPrinterPosWrenchOutline,
+                },
+                {
+                    label: 'Tax Code',
+                    to: '/dashboard/business/tax-code',
+                    icon: mdiTagText,
+                },
+            ],
         },
     ]
 </script>
 
 <template>
     <div
-        class="pane-primary p-2 [&>*:not(:empty)]:p-2 [&>*]:rounded [&>*:has(svg):hover]:bg-primary-200/20 [&>*]:transition-colors [&>*]:cursor-pointer rounded-lg"
+        class="pane-primary p-2 [&>*]:rounded [&>*]:transition-colors [&>*]:cursor-pointer rounded-lg"
     >
         <NuxtLink class="font-medium text-lg block" to="/dashboard"
             >Dashboard</NuxtLink
@@ -114,22 +137,62 @@
                 v-if="typeof menu === 'string'"
                 class="border-b m-2 border-b-primary-200 dark:border-b-primary-600"
             ></div>
-            <NuxtLink
+            <template
                 v-if="typeof menu !== 'string' && (!menu.adminOnly || isAdmin)"
-                :to="menu.to"
-                class="block relative"
-                active-class="font-bold"
             >
-                <SvgIcon class="inline-block mr-2" :icon="menu.icon" />
-                {{ menu.label }}
-            </NuxtLink>
+                <UiControlsAccordion
+                    v-if="'children' in menu"
+                    :model-value="true"
+                    :label="menu.label"
+                    class="p-0"
+                >
+                    <template #label>
+                        <NuxtLink
+                            :to="menu.to"
+                            :class="menuClass"
+                            active-class="font-bold"
+                        >
+                            <SvgIcon
+                                class="inline-block mr-2 rounded"
+                                :icon="menu.icon"
+                            />
+                            {{ menu.label }}
+                        </NuxtLink>
+                    </template>
+                    <div>
+                        <NuxtLink
+                            v-for="child in menu.children"
+                            :key="child.to"
+                            :to="child.to"
+                            :class="menuClass"
+                            class="pl-6"
+                            active-class="font-bold"
+                        >
+                            <SvgIcon
+                                class="inline-block mr-2"
+                                :icon="child.icon"
+                            />
+                            {{ child.label }}
+                        </NuxtLink>
+                    </div>
+                </UiControlsAccordion>
+                <NuxtLink
+                    v-else
+                    :to="menu.to"
+                    :class="menuClass"
+                    active-class="font-bold"
+                >
+                    <SvgIcon class="inline-block mr-2" :icon="menu.icon" />
+                    {{ menu.label }}
+                </NuxtLink>
+            </template>
         </template>
         <div
             class="border-b m-2 border-b-primary-200 dark:border-b-primary-600"
         ></div>
         <NuxtLink
             to="/dashboard/profile"
-            class="block"
+            :class="menuClass"
             active-class="font-bold bg-primary-300/20"
         >
             <SvgIcon
@@ -138,11 +201,11 @@
             />
             My Profile
         </NuxtLink>
-        <div @click="passwordModalOpen = true">
+        <div :class="menuClass" @click="passwordModalOpen = true">
             <SvgIcon class="inline-block mr-2" :icon="mdiShieldKeyOutline" /> My
             Password
         </div>
-        <div @click="logout">
+        <div :class="menuClass" @click="logout">
             <SvgIcon class="inline-block mr-2" :icon="mdiExitToApp" />Log out
         </div>
         <Teleport to="#teleports">
