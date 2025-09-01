@@ -1,14 +1,38 @@
 <script setup lang="ts">
-    import { ButtonsBase, LayoutGrid } from '#components'
-    import { mdiPencil } from '@mdi/js'
+    import { mdiPencil, mdiTrashCanOutline } from '@mdi/js'
     import { useAdminClientsQuery } from '~~/graphql/queries/admin/clients.hook'
+    import { useAdminClientDeleteMutation } from '~~/graphql/mutations/admin/client-delete.hook'
+    import type { ClientFragment } from '~~/graphql/fragments/client-fragment.hook'
     const page = useRoutePaginator()
-    const { data, fetching, error } = useAdminClientsQuery({
+    const {
+        data,
+        fetching,
+        error,
+        executeQuery: refetch,
+    } = useAdminClientsQuery({
         variables: {
             page: page,
         },
         requestPolicy: 'cache-and-network',
     })
+
+    const { executeMutation: deleteClient } = useAdminClientDeleteMutation()
+    const { promptDelete } = useGraphQLPrompt()
+
+    const onDelete = (client: ClientFragment) => {
+        promptDelete(
+            'Client',
+            `${client.title} [${client.businessName}]`,
+            async () => {
+                const resp = await deleteClient({
+                    id: client.id,
+                })
+                await refetch()
+                return resp
+            },
+        )
+    }
+
     const rowClass =
         'grid grid-cols-[1fr,1fr,2fr,1fr,1fr] gap-4 py-2 items-center'
     const router = useRouter()
@@ -56,7 +80,14 @@
                     <ButtonsIcon
                         size="sm"
                         :icon="mdiPencil"
+                        class="mr-2"
                         @click="router.push(`${baseURL}/${item.id}`)"
+                    />
+                    <ButtonsIcon
+                        size="sm"
+                        :icon="mdiTrashCanOutline"
+                        variant="error"
+                        @click="onDelete(item)"
                     />
                 </div>
             </template>

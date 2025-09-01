@@ -2,6 +2,7 @@
     import type { ClientCreateInput } from '~~/graphql/types'
     import { useAdminClientQuery } from '~~/graphql/queries/admin/client.hook'
     import { useAdminClientCreateMutation } from '~~/graphql/mutations/admin/client-create.hook'
+    import { useAdminClientUpdateMutation } from '~~/graphql/mutations/admin/client-update.hook'
 
     const route = useRoute()
     const router = useRouter()
@@ -19,10 +20,34 @@
     })
     const { executeMutation: createClient, fetching: creating } =
         useAdminClientCreateMutation()
+    const { executeMutation: updateClient, fetching: updating } =
+        useAdminClientUpdateMutation()
 
     const onSubmit = (data: ClientCreateInput) => {
         if (clientId.value) {
-            // todo update
+            updateClient({
+                id: clientId.value,
+                input: {
+                    title: data.title,
+                    email: data.email,
+                    contactName: data.contactName,
+                    businessName: data.businessName,
+                    phone: data.phone,
+                },
+            }).then((resp) => {
+                if (resp.data?.adminClientUpdate) {
+                    messageStore.fireToastMessage({
+                        message: 'Client updated',
+                        type: 'success',
+                    })
+                } else {
+                    const error = getErrorMessage(resp)
+                    messageStore.fireToastMessage({
+                        message: error.message || 'Failed to update client',
+                        type: 'error',
+                    })
+                }
+            })
         } else {
             createClient({
                 input: data,
@@ -62,7 +87,11 @@
             :client="data?.adminClient"
             @submit="onSubmit"
         />
-        <ButtonsBase :loading="creating" type="submit" form="client-edit-form">
+        <ButtonsBase
+            :loading="creating || updating"
+            type="submit"
+            form="client-edit-form"
+        >
             Save
         </ButtonsBase>
     </div>

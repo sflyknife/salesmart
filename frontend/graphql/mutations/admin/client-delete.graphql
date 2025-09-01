@@ -1,0 +1,3 @@
+mutation AdminClientDelete($id: Int!) {
+    adminClientDelete(id: $id)
+}

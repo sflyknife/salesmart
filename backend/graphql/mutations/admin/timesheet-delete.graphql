@@ -1,0 +1,4 @@
+extend type Mutation {
+    timesheetDelete(id: Int!): Boolean!
+        @field(resolver: "App\\GraphQL\\Mutations\\Admin\\TimesheetDelete")
+}

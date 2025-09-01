@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\Recorder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -41,6 +42,16 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Client extends Model
 {
     use SoftDeletes;
+    use Recorder;
+
+    protected static function booted(): void
+    {
+        static::deleting(function (Model $model) {
+            self::recordModelAction($model, 'client:deleted', [
+                'old_values' => $model->toJson(),
+            ]);
+        });
+    }
 
     protected $fillable = [
         'title',
