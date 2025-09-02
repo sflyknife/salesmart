@@ -6,7 +6,7 @@
     useDashboardMeta({ icon: String(mdiTagText) })
 
     const { data, fetching, error } = useTaxCodesQuery()
-    const rowClass = 'grid grid-cols-[1fr,1fr,2fr,1fr] gap-4 py-2 items-center'
+    const rowClass = 'grid grid-cols-[1fr,2fr,1fr] gap-4 py-2 items-center'
 </script>
 <template>
     <div>
@@ -21,19 +21,17 @@
             :current-page="data?.taxCodes?.paginatorInfo?.currentPage ?? 1"
             :skeleton="{
                 rows: 5,
-                cols: 4,
+                cols: 3,
                 rowClass,
             }"
             @update:current-page="page = $event"
         >
             <template #header>
-                <div>ID</div>
                 <div>Code</div>
                 <div>Description</div>
                 <div>Percentage</div>
             </template>
             <template #default="{ item }">
-                <div>{{ item.id }}</div>
                 <div>{{ item.code }}</div>
                 <div>{{ item.description }}</div>
                 <div>{{ item.percentage }}%</div>

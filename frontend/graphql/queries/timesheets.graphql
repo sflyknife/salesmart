@@ -1,0 +1,11 @@
+query TimeSheets($page: Int, $first: Int) {
+    timesheets(page: $page, first: $first) {
+        data {
+            ...TimesheetFragment
+        }
+        paginatorInfo {
+            currentPage
+            lastPage
+        }
+    }
+}

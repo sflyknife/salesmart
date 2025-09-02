@@ -17,6 +17,7 @@
         mdiBriefcaseAccount,
         mdiTagText,
         mdiPrinterPosWrenchOutline,
+        mdiClockOutline,
     } from '@mdi/js'
     import { useAdminOrdersPendingCountQuery } from '~~/graphql/queries/admin/orders-pending-count.hook'
 
@@ -99,6 +100,11 @@
             icon: mdiBagSuitcaseOutline,
             to: '/dashboard/business',
             children: [
+                {
+                    label: 'Timesheets',
+                    to: '/dashboard/business/timesheets',
+                    icon: mdiClockOutline,
+                },
                 {
                     label: 'Clients',
                     to: '/dashboard/business/clients',

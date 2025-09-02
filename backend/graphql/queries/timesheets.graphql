@@ -1,0 +1,5 @@
+extend type Query {
+    timesheets(
+        orderBy: _ @orderBy(columns: ["created_at", "updated_at"])
+    ): [Timesheet!]! @canQuery(ability: "viewAny") @paginate(defaultCount: 10)
+}
