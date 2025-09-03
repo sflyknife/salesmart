@@ -5,8 +5,9 @@
         name?: string
         id?: string
         variant?: 'primary' | 'secondary' | 'ai' | 'error'
+        value?: string
     }>()
-    const checked = defineModel<boolean>()
+    const checked = defineModel<boolean>({ default: false })
 </script>
 <template>
     <span
@@ -21,10 +22,11 @@
     >
         <input
             :id="id"
-            v-model="checked"
+            :checked="checked"
+            :value="value"
             type="checkbox"
             :name="name"
-            class="invisible absolute"
+            class="invisible absolute pointer-events-none"
             @mousedown.prevent.stop
         />
         <SvgIcon

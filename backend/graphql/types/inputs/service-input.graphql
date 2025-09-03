@@ -1,0 +1,8 @@
+input ServiceInput {
+    title: String!
+    description: String
+    rate: Int!
+    taxInclusive: Boolean! @rename(attribute: "tax_inclusive")
+    taxCodeId: Int! @rename(attribute: "tax_code_id")
+    unit: ServiceUnit!
+}

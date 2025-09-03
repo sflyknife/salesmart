@@ -7,7 +7,7 @@ $finder = (new PhpCsFixer\Finder())
     ->in(__DIR__ . '/backend')
 ;
 $config = (new PhpCsFixer\Config())
-    ->setParallelConfig(new PhpCsFixer\Runner\Parallel\ParallelConfig(16, 20))
+    // ->setParallelConfig(new PhpCsFixer\Runner\Parallel\ParallelConfig(16, 20))
     ->setRiskyAllowed(true)
     ->setRules([
         '@PER-CS'                             => true,

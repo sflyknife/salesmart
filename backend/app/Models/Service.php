@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Traits\Recorder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property int $id
@@ -38,6 +40,34 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Service extends Model
 {
     use SoftDeletes;
+    use Recorder;
+    protected $fillable = [
+        'title',
+        'description',
+        'rate',
+        'tax_inclusive',
+        'tax_code_id',
+        'unit',
+    ];
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::created(function (self $model) {
+            static::recordModelAction($model, 'service:create', [
+                'new_data' => $model->toJson(),
+            ]);
+        });
+
+        static::updating(function (self $model) {
+            static::recordModelAction($model, 'service:update', [
+                'old_data' => json_encode($model->getDirtyForUpdate(), JSON_FORCE_OBJECT),
+                'new_data' => $model->toJson(),
+            ]);
+        });
+    }
+
     //
     public function taxCode()
     {

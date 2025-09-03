@@ -2,7 +2,15 @@
 type Service {
     id: Int!
     title: String!
-    rate: Int!
+    description: String
+    rate: Int! @canRead(ability: "viewRate")
     taxInclusive: Boolean! @rename(attribute: "tax_inclusive")
-    unit: String!
+    taxCodeId: Int! @rename(attribute: "tax_code_id")
+
+    taxCode: TaxCode!
+    unit: ServiceUnit!
+}
+enum ServiceUnit {
+    hour
+    each
 }

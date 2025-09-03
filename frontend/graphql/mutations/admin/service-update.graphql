@@ -1,0 +1,5 @@
+mutation AdminServiceUpdate($id: Int!, $input: ServiceInput!) {
+    adminServiceUpdate(id: $id, input: $input) {
+        ...ServiceFragment
+    }
+}
