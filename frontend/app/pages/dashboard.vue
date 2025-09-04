@@ -102,7 +102,7 @@
     )
 </script>
 <template>
-    <div v-if="userStore.user" class="h-full pane pt-12">
+    <div class="h-full pane pt-12">
         <div
             class="grid grid-cols-7 flex-grow container h-full mx-auto pb-32 gap-8"
         >
@@ -117,16 +117,20 @@
                     :current="breadCrumbs.current"
                     class="pb-4"
                 />
-                <AdminDashboardTitle>
-                    <SvgIcon
-                        v-if="pageMeta.icon"
-                        :icon="pageMeta.icon"
-                        class="inline-block"
-                        size="fit"
-                    />
-                    {{ pageMeta.title ?? breadCrumbs.current }}
+                <AdminDashboardTitle class="flex items-center">
+                    <div class="grow">
+                        <div id="dashboard-title-prepend"></div>
+                        <SvgIcon
+                            v-if="pageMeta.icon"
+                            :icon="pageMeta.icon"
+                            class="inline-block"
+                            size="fit"
+                        />
+                        {{ pageMeta.title ?? breadCrumbs.current }}
+                    </div>
+                    <div id="dashboard-title-append"></div>
                 </AdminDashboardTitle>
-                <router-view /><!-- Todo, use NuxtPage -->
+                <NuxtPage /><!-- Todo, use NuxtPage -->
             </div>
         </div>
     </div>

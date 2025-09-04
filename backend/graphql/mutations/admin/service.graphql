@@ -6,4 +6,6 @@ extend type Mutation {
     adminServiceUpdate(id: Int! @find, input: ServiceInput! @spread): Service!
         @canQuery(ability: "update", model: "Service")
         @update(model: "Service")
+
+    adminServiceDelete(id: Int!): Boolean! @safeDelete(model: "Service")
 }

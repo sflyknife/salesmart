@@ -1,4 +1,0 @@
-extend type Mutation {
-    adminServiceDelete(id: Int!): Boolean
-        @field(resolver: "App\\GraphQL\\Mutations\\Admin\\ServiceDelete")
-}

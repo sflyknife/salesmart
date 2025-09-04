@@ -112,13 +112,11 @@
             <label class="label-primary" for="taxInclusive"
                 >Tax Inclusive*</label
             >
-            <ControlsCheckbox
-                id="taxInclusive"
+            <ButtonsToggle
                 v-model="data.taxInclusive"
                 name="taxInclusive"
+                rounded
                 required
-                :error="errors.taxInclusive"
-                value="1"
             />
             <div
                 v-if="errors.taxInclusive"
@@ -127,7 +125,7 @@
                 {{ errors.taxInclusive }}
             </div>
 
-            <label class="label-primary" for="taxCodeId">Tax Code ID*</label>
+            <label class="label-primary" for="taxCodeId">Tax Code*</label>
             <ControlsTaxCodeSelect
                 id="taxCodeId"
                 v-model="data.taxCodeId"

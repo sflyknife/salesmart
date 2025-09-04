@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { mdiBriefcaseAccount, mdiPencil, mdiTrashCanOutline } from '@mdi/js'
+    import { mdiBriefcaseAccount } from '@mdi/js'
     import { useAdminClientsQuery } from '~~/graphql/queries/admin/clients.hook'
     import { useAdminClientDeleteMutation } from '~~/graphql/mutations/admin/client-delete.hook'
     import type { ClientFragment } from '~~/graphql/fragments/client-fragment.hook'
@@ -83,18 +83,13 @@
                 <div>{{ item.businessName }}</div>
                 <div>{{ item.email }}</div>
                 <div>{{ item.phone }}</div>
-                <div class="text-right">
-                    <ButtonsIcon
+                <div class="flex items-center justify-end">
+                    <ButtonsRowActions
                         size="sm"
-                        :icon="mdiPencil"
-                        class="mr-2"
-                        @click="router.push(`${baseURL}/${item.id}`)"
-                    />
-                    <ButtonsIcon
-                        size="sm"
-                        :icon="mdiTrashCanOutline"
-                        variant="error"
-                        @click="onDelete(item)"
+                        rounded
+                        title="Edit"
+                        @edit="router.push(`${baseURL}/${item.id}`)"
+                        @delete="onDelete(item)"
                     />
                 </div>
             </template>

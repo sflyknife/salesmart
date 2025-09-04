@@ -45,9 +45,6 @@ class ServicePolicy
      */
     public function delete(User $user, Service $service): bool
     {
-        if ($service->createdBy->id === $user->id) {
-            return true;
-        }
         return $user->role->hasPermissions(['service:delete']);
     }
 
