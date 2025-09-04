@@ -48,7 +48,7 @@ class AIResponse implements Serializable
     {
         $data = json_decode($serialized, true);
 
-        $this->content = $data['content'];
+        $this->content      = $data['content'];
         $this->fullResponse = $data['fullResponse'];
     }
 }

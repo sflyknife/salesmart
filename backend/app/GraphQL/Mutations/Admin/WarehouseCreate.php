@@ -24,10 +24,10 @@ final readonly class WarehouseCreate
         }
 
         DB::beginTransaction();
-        $input = $args['input'];
+        $input        = $args['input'];
         $addressInput = $input['address'];
 
-        $address = new Address($addressInput);
+        $address            = new Address($addressInput);
         $address->is_public = true;
         $address->targetable()->associate($user);
         $address->save();

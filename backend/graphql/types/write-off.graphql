@@ -1,0 +1,9 @@
+## Auto generated at 2025-08-27 04:49:10
+type WriteOff {
+    id: Int!
+    amount: Int!
+    reason: String
+    createdBy: User! @rename(attribute: "created_by")
+    approvedBy: User @rename(attribute: "approved_by")
+    rejectedBy: User @rename(attribute: "rejected_by")
+}

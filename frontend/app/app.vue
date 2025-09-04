@@ -44,9 +44,9 @@
     }
 </script>
 <template>
-    <div class="w-dvw h-dvh flex flex-col overflow-x-hidden overflow-y-auto">
+    <div class="min-h-dvh flex flex-col">
         <LayoutTopNav class="sticky top-0 z-10" />
-        <div class="grow">
+        <div class="grow relative">
             <NuxtPage />
         </div>
         <LayoutFooter />

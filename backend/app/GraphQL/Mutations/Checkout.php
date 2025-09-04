@@ -27,15 +27,15 @@ final readonly class Checkout
         /** @var \App\Models\User $customer */
         $customer = Auth::user();
 
-        $input = $args['input'];
-        $items = $input['items'];
-        $slugs = collect($items)->pluck('slug')->toArray();
+        $input    = $args['input'];
+        $items    = $input['items'];
+        $slugs    = collect($items)->pluck('slug')->toArray();
         $products = Product::whereIn('slug', $slugs)
             ->get()->keyBy('slug');
-        $itemTotal = 0;
+        $itemTotal     = 0;
         $discountTotal = 0;
         foreach ($items as $item) {
-            $slug = $item['slug'];
+            $slug    = $item['slug'];
             $product = $products[$slug] ?? null;
             if (!$product) {
                 throw new InvalidInputException("Product with slug $slug not found", 'product', [
@@ -45,14 +45,14 @@ final readonly class Checkout
             $price = $product->on_sale && $product->sale_price
                 ? $product->sale_price
                 : $product->price;
-            $itemTotal += $price * $item['quantity'];
+            $itemTotal     += $price * $item['quantity'];
             $discountTotal += $product->price - $price;
         }
-        $shipping = ShippingMethod::findOrFail($input['shippingMethod']);
+        $shipping   = ShippingMethod::findOrFail($input['shippingMethod']);
         $orderTotal = $itemTotal + $shipping->price;
-        $gst = round($orderTotal * 0.15);
-        $token = $input['token'];
-        $intentId = $input['intentId'];
+        $gst        = round($orderTotal * 0.15);
+        $token      = $input['token'];
+        $intentId   = $input['intentId'];
 
 
         // $paymentId = ... from Stripe using $itemTotal and $customerId
@@ -104,7 +104,7 @@ final readonly class Checkout
             }
 
             $orderNumber = date('YmdHis') . str_pad((string) mt_rand(1000, 9999), 4, '0', STR_PAD_LEFT);
-            $order = new Order([
+            $order       = new Order([
                 'user_id'             => $customer->id,
                 'order_number'        => $orderNumber,
                 'item_total'          => $itemTotal,

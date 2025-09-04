@@ -1,0 +1,9 @@
+input ClientCreateInput {
+    title: String!
+    email: String!
+    contactName: String! @rename(attribute: "contact_name")
+    businessName: String @rename(attribute: "business_name")
+    phone: String
+    mailingAddress: AddressCreateInput @rename(attribute: "mailing_address")
+    billingAddress: AddressCreateInput @rename(attribute: "billing_address")
+}

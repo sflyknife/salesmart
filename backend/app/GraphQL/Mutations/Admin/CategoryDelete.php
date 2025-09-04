@@ -18,7 +18,7 @@ final readonly class CategoryDelete
     /** @param  array{}  $args */
     public function __invoke(null $_, array $args)
     {
-        $id = $args['id'];
+        $id   = $args['id'];
         $user = Auth::user();
 
         /** @var Category $category */

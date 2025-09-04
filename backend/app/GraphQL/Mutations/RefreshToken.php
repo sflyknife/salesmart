@@ -15,7 +15,7 @@ final readonly class RefreshToken
     public function __invoke(null $_, array $args)
     {
         $tokenString = $args['token'];
-        $token = JwtToken::parse($tokenString, 'refresh');
+        $token       = JwtToken::parse($tokenString, 'refresh');
 
         if (!$token) {
             throw new InvalidInputException('Invalid fresh token.', 'INVALID_TOKEN');

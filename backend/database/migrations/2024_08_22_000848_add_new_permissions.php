@@ -25,7 +25,7 @@ return new class extends Migration {
 
 
         $permissionGroups = ['customer', 'staff', 'product', 'category', 'order', 'warehouse', 'shipping', 'setting'];
-        $actions = [
+        $actions          = [
             'create',
             'update',
             'delete',

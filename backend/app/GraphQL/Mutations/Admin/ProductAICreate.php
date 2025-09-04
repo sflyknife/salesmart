@@ -21,9 +21,9 @@ final readonly class ProductAICreate
     /** @param  array{}  $args */
     public function __invoke(null $_, array $args)
     {
-        $input = $args['input'];
+        $input       = $args['input'];
         $inputPrompt = $input['prompt'];
-        $model = $args['model'] ?? 'fast';
+        $model       = $args['model'] ?? 'fast';
 
         $existingCategories = Category::all()->sortBy('sort_order')
             ->take(20)
@@ -40,7 +40,7 @@ final readonly class ProductAICreate
 
         /** @var IAIServiceProvider $aiService */
         $aiService = App::make(IAIServiceProvider::class);
-        $aiPrompt = new AIPrompt(
+        $aiPrompt  = new AIPrompt(
             content: $prompt,
             background: 'You are running a whole sale website, you are on a product creation page.',
             maxTokens: 4096,

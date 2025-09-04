@@ -1,0 +1,3 @@
+extend type Query {
+    taxCodes: [TaxCode!]! @paginate(defaultCount: 10)
+}

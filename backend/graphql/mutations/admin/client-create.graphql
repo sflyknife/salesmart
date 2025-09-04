@@ -1,0 +1,6 @@
+extend type Mutation {
+    adminClientCreate(input: ClientCreateInput!): Client!
+        @field(resolver: "App\\GraphQL\\Mutations\\Admin\\ClientCreate")
+        @guard
+        @canModel(model: "Client", ability: "create")
+}

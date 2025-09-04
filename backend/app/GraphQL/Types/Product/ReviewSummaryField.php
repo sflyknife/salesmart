@@ -11,12 +11,12 @@ final readonly class ReviewSummaryField
     /** @param  array{}  $args */
     public function __invoke(Product $product, array $args)
     {
-        $avg = $product->reviews()->avg('rating');
-        $count = $product->reviews()->count();
+        $avg        = $product->reviews()->avg('rating');
+        $count      = $product->reviews()->count();
         $breakdowns = $product->reviews()->selectRaw('rating, count(*) as count')->groupBy('rating')->get();
 
         $breakdownsArray = [];
-        $id = "product-review-summary-{$product->id}";
+        $id              = "product-review-summary-{$product->id}";
         for ($i = 5; $i >= 1; $i--) {
             $breakdownsArray[$i] = [
                 'id'     => "{$id}-{$i}",

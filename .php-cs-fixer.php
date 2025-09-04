@@ -6,16 +6,21 @@ $finder = (new PhpCsFixer\Finder())
     ])
     ->in(__DIR__ . '/backend')
 ;
-
-return (new PhpCsFixer\Config())
+$config = (new PhpCsFixer\Config())
     // ->setParallelConfig(new PhpCsFixer\Runner\Parallel\ParallelConfig(16, 20))
     ->setRiskyAllowed(true)
     ->setRules([
         '@PER-CS'                             => true,
         'no_whitespace_before_comma_in_array' => true,
         'binary_operator_spaces'              => [
-            'operators' => ['=>' => 'align_single_space_minimal'],
+            'default'   => 'align_single_space',
+            'operators' => [
+                '=>' => 'align_single_space_minimal',
+            ],
         ],
+        'concat_space' => ['spacing' => 'one'],
     ])
     ->setFinder($finder)
 ;
+
+return $config;

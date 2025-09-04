@@ -6,8 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- *
- *
  * @property int $id
  * @property int $product_id
  * @property int $user_id
@@ -20,17 +18,17 @@ use Illuminate\Database\Eloquent\Model;
  * @property-read int|null $comments_count
  * @property-read \App\Models\Product $product
  * @property-read \App\Models\User $user
- * @method static \Illuminate\Database\Eloquent\Builder|ProductReview newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|ProductReview newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|ProductReview query()
- * @method static \Illuminate\Database\Eloquent\Builder|ProductReview whereContent($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ProductReview whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ProductReview whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ProductReview whereProductId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ProductReview whereRating($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ProductReview whereTitle($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ProductReview whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ProductReview whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ProductReview newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ProductReview newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ProductReview query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ProductReview whereContent($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ProductReview whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ProductReview whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ProductReview whereProductId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ProductReview whereRating($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ProductReview whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ProductReview whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ProductReview whereUserId($value)
  * @mixin \Eloquent
  */
 class ProductReview extends Model

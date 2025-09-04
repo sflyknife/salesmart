@@ -8,7 +8,7 @@ trait ModelSlug
 {
     protected static function generateSlug(string $title, ?int $id = null): string
     {
-        $slug = Str::slug($title);
+        $slug  = Str::slug($title);
         $query = static::query()->withTrashed()->where('slug', 'like', "{$slug}%");
         if ($id) {
             $query->where('id', '!=', $id);

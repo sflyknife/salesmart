@@ -1,0 +1,6 @@
+input TaxCodeCreateInput {
+    title: String!
+    code: String!
+    description: String
+    percentage: Int!
+}

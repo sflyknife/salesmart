@@ -1,0 +1,10 @@
+mutation AdminClientUpdate($id: Int!, $input: ClientUpdateInput!) {
+    adminClientUpdate(id: $id, input: $input) {
+        id
+        title
+        businessName
+        contactName
+        email
+        phone
+    }
+}

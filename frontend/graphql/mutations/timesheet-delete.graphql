@@ -1,0 +1,3 @@
+mutation TimesheetDelete($id: Int!) {
+    timesheetDelete(id: $id)
+}

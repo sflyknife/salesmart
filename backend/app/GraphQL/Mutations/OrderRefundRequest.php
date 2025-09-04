@@ -22,9 +22,9 @@ final readonly class OrderRefundRequest
     public function __invoke(null $_, array $args)
     {
         /** @var Ordels\User $customer */
-        $order = Order::where('order_number', $args['order_number'])->firstOrFail();
-        $input = $args['input'];
-        $reason = $input['reason'];
+        $order       = Order::where('order_number', $args['order_number'])->firstOrFail();
+        $input       = $args['input'];
+        $reason      = $input['reason'];
         $refundItems = $input['refundItems'];
         if (empty($refundItems)) {
             throw new InvalidInputException('Refund items are required', 'refundItems', [
@@ -59,7 +59,7 @@ final readonly class OrderRefundRequest
             foreach ($refundItems as $item) {
                 /** @var OrderItem $orderItem */
                 $orderItem = $order->items()->where('id', $item['id'])->firstOrFail();
-                $quantity = $item['quantity'];
+                $quantity  = $item['quantity'];
 
                 if ($quantity > $orderItem->quantity - $orderItem->refunded) {
                     throw new InvalidInputException('Invalid refund quantity', 'refundItems', [

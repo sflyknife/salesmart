@@ -15,7 +15,7 @@ final readonly class PaymentIntentCreate
     {
         $user = Auth::user();
 
-        $input = $args['input'];
+        $input  = $args['input'];
         $amount = $input['amount'];
 
 

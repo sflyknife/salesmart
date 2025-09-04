@@ -40,7 +40,7 @@ class Keygen extends Command
             return;
         }
 
-        $jwtSecret = base64_encode(random_bytes(32));
+        $jwtSecret        = base64_encode(random_bytes(32));
         $jwtRefreshSecret = base64_encode(random_bytes(32));
 
         $file = fopen(base_path('.env'), 'a');

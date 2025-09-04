@@ -18,13 +18,13 @@ final readonly class ProfileImageUpload
     public function __invoke(null $_, array $args)
     {
         /** @var \App\Models\User $user */
-        $user = Auth::user();
+        $user    = Auth::user();
         $profile = $user->profile;
-        $input = $args['input'];
+        $input   = $args['input'];
 
         /** @var \Illuminate\Http\UploadedFile $file $imageFile */
         $imageFile = $input['image'];
-        $userId = $input['user_id'];
+        $userId    = $input['user_id'];
 
         if ($userId !== $user->id) {
             $role = $user->role;

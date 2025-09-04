@@ -36,7 +36,7 @@ final readonly class RoleSave
             $role->fill($input);
             $role->key = Str::slug($role->title);
         } else {
-            $role = new Role($input);
+            $role      = new Role($input);
             $role->key = Str::slug($role->title);
         }
 

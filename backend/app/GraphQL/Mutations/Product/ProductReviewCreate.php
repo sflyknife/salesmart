@@ -17,7 +17,7 @@ final readonly class ProductReviewCreate
     /** @param  array{}  $args */
     public function __invoke(null $_, array $args)
     {
-        $input = $args['input'];
+        $input   = $args['input'];
         $product = Product::whereSlug($args['slug'])->firstOrFail();
 
         $rating = $input['rating'];
@@ -29,7 +29,7 @@ final readonly class ProductReviewCreate
 
         /** @var IAIServiceProvider $aiService */
         $aiService = App::make(IAIServiceProvider::class);
-        $prompt = "Verify the customer's input for the product '{$product->title}', and find out if the review is relevant and helpful. It must be suitable for a general audience. Review title: >>>";
+        $prompt    = "Verify the customer's input for the product '{$product->title}', and find out if the review is relevant and helpful. It must be suitable for a general audience. Review title: >>>";
         $prompt .= $input['title'];
         $prompt .= '<<<. Review content: >>>';
         $prompt .= $input['content'];

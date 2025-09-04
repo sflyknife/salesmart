@@ -122,8 +122,8 @@
                         <div>
                             <LabelsMoney
                                 :value="
-                                    item.orderItem.salePrice ??
-                                    item.orderItem.price
+                                    (item.orderItem.salePrice ??
+                                        item.orderItem.price) * item.quantity
                                 "
                                 class="font-semibold"
                             />

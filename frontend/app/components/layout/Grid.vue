@@ -19,7 +19,7 @@
             rowClass?: string
         }
         totalPages?: number
-        emtpyText?: string
+        emptyText?: string
     }>()
     const currentPage = defineModel<number>('currentPage', {
         default: 1,
@@ -45,7 +45,7 @@
         </div>
     </template>
     <div v-if="!items?.length && !fetching" class="text-center mb-2 py-4">
-        <slot name="empty">{{ emtpyText ?? 'No items available' }}</slot>
+        <slot name="empty">{{ emptyText ?? 'No items available' }}</slot>
     </div>
     <div class="flex-grow"></div>
     <div v-if="items?.length" class="flex justify-center w-full mt-32">

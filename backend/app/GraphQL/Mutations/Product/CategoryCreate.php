@@ -29,12 +29,12 @@ final readonly class CategoryCreate
         }
 
         try {
-            $category = new Category($input);
+            $category             = new Category($input);
             $category->sort_order = Category::all()->count() + 1;
             $category->save();
 
             if ($file) {
-                $image = Image::createWithUploadedFile($file, $user->id, $category);
+                $image                      = Image::createWithUploadedFile($file, $user->id, $category);
                 $category->primary_image_id = $image->id;
                 $category->save();
             }

@@ -13,10 +13,10 @@ class OrderReportService implements IReportService
     {
         if ($dateStart !== $dateEnd) {
             $startTimestamp = Carbon::parse($dateStart)->timestamp;
-            $endTimestamp = Carbon::parse($dateEnd)->timestamp;
+            $endTimestamp   = Carbon::parse($dateEnd)->timestamp;
         } else {
             $startTimestamp = 0;
-            $endTimestamp = 0;
+            $endTimestamp   = 0;
         }
 
         $sql = $this->getAggregateSQL($reportType, $startTimestamp, $endTimestamp);
@@ -50,7 +50,7 @@ class OrderReportService implements IReportService
     protected function getAggregateSQL(string $type, int $startTimestamp, int $endTimestamp): string
     {
         $startDateTime = $startTimestamp ? date('Y-m-d H:i:s', $startTimestamp) : '';
-        $endDateTime = $endTimestamp ? date('Y-m-d H:i:s', $endTimestamp) : '';
+        $endDateTime   = $endTimestamp ? date('Y-m-d H:i:s', $endTimestamp) : '';
 
         $dateColumn = match ($type) {
             'sales.quantity-monthly', 'sales.amount-monthly' => 'DATE_TRUNC(\'month\', o.created_at)',

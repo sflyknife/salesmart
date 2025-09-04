@@ -1,0 +1,4 @@
+extend type Mutation {
+    adminClientDelete(id: Int!): Boolean!
+        @field(resolver: "App\\GraphQL\\Mutations\\Admin\\ClientDelete")
+}

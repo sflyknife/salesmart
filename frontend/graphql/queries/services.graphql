@@ -1,0 +1,23 @@
+query Services(
+    $orderBy: [QueryServicesOrderByOrderByClause!]
+    $ids: [Int!]
+    $title: String
+    $page: Int
+    $first: Int
+) {
+    services(
+        orderBy: $orderBy
+        ids: $ids
+        title: $title
+        page: $page
+        first: $first
+    ) {
+        data {
+            ...ServiceFragment
+        }
+        paginatorInfo {
+            currentPage
+            lastPage
+        }
+    }
+}

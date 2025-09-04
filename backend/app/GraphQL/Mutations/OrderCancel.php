@@ -22,9 +22,9 @@ final readonly class OrderCancel
     public function __invoke(null $_, array $args)
     {
         /** @var Order $order */
-        $order = Order::whereOrderNumber($args['order_number'])->firstOrFail();
-        $user = Auth::user();
-        $input = $args['input'];
+        $order  = Order::whereOrderNumber($args['order_number'])->firstOrFail();
+        $user   = Auth::user();
+        $input  = $args['input'];
         $reason = $input['reason'];
 
         if ($order->status !== 'pending') {
@@ -38,7 +38,7 @@ final readonly class OrderCancel
 
         /** @var StripeService $service */
         $service = App::make(StripeService::class);
-        $charge = $order->transactions()->where('type', 'charge')->orderBy('created_at', 'asc')->first();
+        $charge  = $order->transactions()->where('type', 'charge')->orderBy('created_at', 'asc')->first();
         if (!$charge) {
             throw new OperationNotAllowedException('No payment found for this order');
         }
@@ -91,10 +91,10 @@ final readonly class OrderCancel
             logger('Refund created', ['refund' => $results]);
             DB::commit();
 
-            $refund->status = 'completed';
+            $refund->status         = 'completed';
             $refund->payment_status = $results->status;
-            $refund->data = json_encode($results);
-            $refund->payment_id = $results->id;
+            $refund->data           = json_encode($results);
+            $refund->payment_id     = $results->id;
             $refund->save();
 
             $orderRefund->status = 'approved';

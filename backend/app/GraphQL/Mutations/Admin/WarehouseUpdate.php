@@ -26,7 +26,7 @@ final readonly class WarehouseUpdate
 
         /** @var Warehouse $warehouse */
         $warehouse = Warehouse::findOrFail($id);
-        $input = $args['input'];
+        $input     = $args['input'];
 
         DB::beginTransaction();
         $warehouse->fill($input);
@@ -39,7 +39,7 @@ final readonly class WarehouseUpdate
             $address->save();
         }
 
-        $imageFile = $input['image'] ?? null;
+        $imageFile        = $input['image'] ?? null;
         $currentImageFile = null;
         if ($imageFile) {
             $currentImageFile = $warehouse->image->replaceImageFile($imageFile);

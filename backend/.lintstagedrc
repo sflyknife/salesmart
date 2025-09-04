@@ -1,0 +1,3 @@
+{
+    "*.{graphql}": "prettier --write"
+}

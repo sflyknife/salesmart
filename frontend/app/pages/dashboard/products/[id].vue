@@ -122,7 +122,7 @@
 <template>
     <div class="grid gap-x-8 grid-cols-2">
         <div>
-            <div class="w-full aspect-square max-w-96">
+            <div class="w-full max-w-96">
                 <FormsImageUploadForm
                     rounded
                     size="sm"
