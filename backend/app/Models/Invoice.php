@@ -6,8 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- *
- *
  * @property int $id
  * @property string $number
  * @property int $customer_id
@@ -22,20 +20,20 @@ use Illuminate\Database\Eloquent\Model;
  * @property-read \App\Models\User $customer
  * @property-read Model|\Eloquent $invoiceable
  * @property-read \App\Models\Transaction|null $transaction
- * @method static \Illuminate\Database\Eloquent\Builder|Invoice newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|Invoice newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|Invoice query()
- * @method static \Illuminate\Database\Eloquent\Builder|Invoice whereAmount($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Invoice whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Invoice whereCustomerId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Invoice whereDeletedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Invoice whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Invoice whereInvoiceableId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Invoice whereInvoiceableType($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Invoice whereNumber($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Invoice wherePaidAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Invoice whereTransactionId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Invoice whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invoice newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invoice newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invoice query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invoice whereAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invoice whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invoice whereCustomerId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invoice whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invoice whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invoice whereInvoiceableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invoice whereInvoiceableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invoice whereNumber($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invoice wherePaidAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invoice whereTransactionId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invoice whereUpdatedAt($value)
  * @mixin \Eloquent
  */
 class Invoice extends Model
@@ -63,7 +61,7 @@ class Invoice extends Model
             if ($invoice->number) {
                 return;
             }
-            $last = Invoice::query()->orderByDesc('id')->first();
+            $last   = Invoice::query()->orderByDesc('id')->first();
             $number = 'INV-000001';
             if ($last) {
                 $number = 'INV-' . str_pad((int) substr($last->number, 4) + 1, 6, '0', STR_PAD_LEFT);

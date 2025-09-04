@@ -45,7 +45,7 @@ final readonly class OrderRefundProcess
         // If the refund is declined, update the refund status and return the refunded items
         if (!$approved) {
             $orderRefund->status = 'declined';
-            $orderRefund->notes = $input['notes'];
+            $orderRefund->notes  = $input['notes'];
             $orderRefund->save();
 
             $orderRefund->items()->each(function (OrderRefundItem $item) {
@@ -59,9 +59,9 @@ final readonly class OrderRefundProcess
         }
 
         // If the refund is approved, create a refund transaction and refund the charge
-        $transaction = $order->transactions()->where('type', 'charge')->firstOrFail();
+        $transaction         = $order->transactions()->where('type', 'charge')->firstOrFail();
         $orderRefund->status = 'approved';
-        $orderRefund->notes = $input['notes'];
+        $orderRefund->notes  = $input['notes'];
         $orderRefund->save();
         $user = Auth::user();
 
@@ -91,10 +91,10 @@ final readonly class OrderRefundProcess
         DB::commit();
 
         // Update the refund transaction with the results
-        $refundTransaction->status = 'completed';
+        $refundTransaction->status         = 'completed';
         $refundTransaction->payment_status = $results->status;
-        $refundTransaction->data = json_encode($results);
-        $refundTransaction->payment_id = $results->id;
+        $refundTransaction->data           = json_encode($results);
+        $refundTransaction->payment_id     = $results->id;
         $refundTransaction->save();
 
         // Update the order status

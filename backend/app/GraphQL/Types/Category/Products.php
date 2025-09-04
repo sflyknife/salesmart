@@ -12,7 +12,7 @@ final readonly class Products
     /** @param  array{}  $args */
     public function __invoke(Category $category, array $args)
     {
-        $input = $args['input'] ?? [];
+        $input    = $args['input']     ?? [];
         $excludes = $input['excludes'] ?? [];
 
         $query = Product::query()

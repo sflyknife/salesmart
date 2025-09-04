@@ -1,0 +1,12 @@
+extend type Query {
+    services(
+        orderBy: _ @orderBy(columns: ["id", "title", "rate"])
+        ids: [Int!] @whereKey
+        title: String @where(operator: "ilike")
+    ): [Service!]!
+        @canQuery(ability: "viewAny", model: "Service")
+        @orderBy(column: "title", order: ASC)
+        @paginate(defaultCount: 10)
+
+    service(id: Int! @whereKey): Service! @find @canQuery(ability: "view")
+}

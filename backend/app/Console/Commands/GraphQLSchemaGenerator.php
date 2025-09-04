@@ -53,9 +53,7 @@ class GraphQLSchemaGenerator extends Command
 
         if (count($tables) === 1 && $tables[0] === '*') {
             $tables = array_map(
-                fn($table) => $searchPath
-                    ? $table->getShortestName($searchPath)
-                    : $table->getName(),
+                fn($table) => $table->getName(),
                 $this->getAllTables(),
             );
         }
@@ -91,8 +89,8 @@ class GraphQLSchemaGenerator extends Command
     private function getSchemaManager()
     {
         $defaultConnection = Config::get('database.default');
-        $connectionConfig = Config::get("database.connections.$defaultConnection");
-        $connection = DriverManager::getConnection([
+        $connectionConfig  = Config::get("database.connections.$defaultConnection");
+        $connection        = DriverManager::getConnection([
             'dbname'      => $connectionConfig['database'],
             'user'        => $connectionConfig['username'],
             'password'    => $connectionConfig['password'],
@@ -111,11 +109,11 @@ class GraphQLSchemaGenerator extends Command
 
     private function getAllTables()
     {
-        $tables = $this->getSchemaManager()->listTables();
-        $results = [];
+        $tables     = $this->getSchemaManager()->listTables();
+        $results    = [];
         $searchPath = $this->getSeachPath();
         foreach ($tables as $table) {
-            if ($searchPath && $table->getNamespaceName() !== $searchPath) {
+            if ($searchPath && $table->getObjectName()->toString() !== $table->getName()) {
                 continue;
             }
             $results[] = $table;
@@ -143,13 +141,13 @@ class GraphQLSchemaGenerator extends Command
         return ucfirst($tableName);
     }
 
-    protected function getField(Column $column): array | null
+    protected function getField(Column $column): ?array
     {
         $columnName = $column->getName();
 
-        $typeMap = config('gql.scalar_mapping.column_type') ?? [];
-        $nameMap = config('gql.scalar_mapping.column_name') ?? [];
-        $ignoredPatterns = config('gql.ignored_column_patterns') ?? [];
+        $typeMap         = config('gql.scalar_mapping.column_type') ?? [];
+        $nameMap         = config('gql.scalar_mapping.column_name') ?? [];
+        $ignoredPatterns = config('gql.ignored_column_patterns')    ?? [];
 
         foreach ($ignoredPatterns as $pattern) {
             if (preg_match($pattern, $columnName)) {
@@ -204,8 +202,8 @@ class GraphQLSchemaGenerator extends Command
 
         $path = base_path(config('gql.schema.path'));
 
-        $group = $this->option('group');
-        $dir = sprintf('%s/types/%s', $path, $group);
+        $group    = $this->option('group');
+        $dir      = sprintf('%s/types/%s', $path, $group);
         $filePath = str_replace('//', '/', $dir);
         if (!is_dir($dir)) {
             mkdir($dir);
@@ -242,20 +240,20 @@ class GraphQLSchemaGenerator extends Command
 
     protected function mergeSchema(string $path, string $name, array $columnRows): bool
     {
-        $typeStarts = false;
-        $typeFound = false;
-        $fields = [];
-        $newRows = [];
+        $typeStarts   = false;
+        $typeFound    = false;
+        $fields       = [];
+        $newRows      = [];
         $tempFileName = $path . '.tmp';
 
         $tmpFile = fopen($tempFileName, 'w+');
-        $lines = file($path);
-        $indent = config('gql.schema.indent');
+        $lines   = file($path);
+        $indent  = config('gql.schema.indent');
         foreach ($lines as $line) {
             if (preg_match("/^type\s+$name(\s|{)/", trim($line))) {
                 fputs($tmpFile, $line);
                 $typeStarts = true;
-                $typeFound = true;
+                $typeFound  = true;
             } else {
                 if (trim($line) === '}' && $typeStarts) {
                     $typeStarts = false;

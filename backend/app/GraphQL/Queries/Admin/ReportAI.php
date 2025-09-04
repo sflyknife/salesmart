@@ -25,7 +25,7 @@ final readonly class ReportAI
     {
 
         /** @var User $user */
-        $user = Auth::user();
+        $user        = Auth::user();
         $promptInput = trim($args['prompt']);
 
         // Supported reports
@@ -64,12 +64,12 @@ final readonly class ReportAI
             return $service->getFastModelResults($aiPrompt);
         });
 
-        $title = 'Sorry, but we could not generate a report your inputs, please try to explain it in a different way.';
-        $entries = [];
-        $error = null;
-        $chartType = 'bar';
-        $dateStart = Carbon::now()->subYear(1)->format('Y-m-d H:i:s');
-        $dateEnd = Carbon::now()->format('Y-m-d H:i:s');
+        $title      = 'Sorry, but we could not generate a report your inputs, please try to explain it in a different way.';
+        $entries    = [];
+        $error      = null;
+        $chartType  = 'bar';
+        $dateStart  = Carbon::now()->subYear(1)->format('Y-m-d H:i:s');
+        $dateEnd    = Carbon::now()->format('Y-m-d H:i:s');
         $seriesName = 'Value';
         $reportType = null;
 
@@ -86,10 +86,10 @@ final readonly class ReportAI
             }
 
             $reportType = $obj['report'];
-            $dateStart = $obj['dateStart'] ?? $dateStart;
-            $dateEnd = $obj['dateEnd'] ?? $dateEnd;
-            $sortOrder = $obj['sort'] ?? 'asc';
-            $chartType = $obj['chart'];
+            $dateStart  = $obj['dateStart'] ?? $dateStart;
+            $dateEnd    = $obj['dateEnd']   ?? $dateEnd;
+            $sortOrder  = $obj['sort']      ?? 'asc';
+            $chartType  = $obj['chart'];
 
             $title = $obj['reportName'] ?? 'Report';
 
@@ -107,7 +107,7 @@ final readonly class ReportAI
                 throw new \Exception($error);
             }
 
-            $entries = $service->generateReport($reportType, $dateStart, $dateEnd, $sortOrder);
+            $entries    = $service->generateReport($reportType, $dateStart, $dateEnd, $sortOrder);
             $seriesName = $service->getSeriesName($reportType);
 
         } catch (\Exception $e) {
@@ -125,7 +125,7 @@ final readonly class ReportAI
             'reportType'     => $reportType ?: 'Error',
             'seriesName'     => $seriesName,
             'startTimestamp' => Carbon::parse($dateStart)->timestamp * 1000,
-            'endTimestamp'   => Carbon::parse($dateEnd)->timestamp * 1000,
+            'endTimestamp'   => Carbon::parse($dateEnd)->timestamp   * 1000,
         ];
     }
 }

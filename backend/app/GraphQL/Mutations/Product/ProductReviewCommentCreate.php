@@ -17,7 +17,7 @@ final readonly class ProductReviewCommentCreate
         $product = Product::whereSlug($args['slug'])->firstOrFail();
 
         $reviewId = $input['reviewId'];
-        $review = $product->reviews()->findOrFail($reviewId);
+        $review   = $product->reviews()->findOrFail($reviewId);
 
         $comment = $review->comments()->create([
             'user_id' => Auth::user()->id,

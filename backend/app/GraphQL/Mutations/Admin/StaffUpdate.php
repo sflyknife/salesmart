@@ -18,11 +18,11 @@ final readonly class StaffUpdate
     public function __invoke(null $_, array $args)
     {
         $input = $args['input'];
-        $id = $args['id'];
+        $id    = $args['id'];
 
         DB::beginTransaction();
 
-        $user = null;
+        $user      = null;
         $imagePath = null;
         try {
             /** @var User $user */
@@ -40,7 +40,7 @@ final readonly class StaffUpdate
             $user->update($input);
             $user->save();
 
-            $profile = $user->profile;
+            $profile   = $user->profile;
             $imageFile = $input['image'] ?? null;
 
             if ($imageFile) {

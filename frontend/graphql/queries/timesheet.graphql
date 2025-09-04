@@ -1,0 +1,5 @@
+query Timesheet($id: Int!) {
+    timesheet(id: $id) {
+        ...TimesheetFragment
+    }
+}

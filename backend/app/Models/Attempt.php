@@ -5,12 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- *
- *
- * @property-read \App\Models\User|null $user
- * @method static \Illuminate\Database\Eloquent\Builder|Attempt newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|Attempt newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|Attempt query()
  * @property int $id
  * @property int $user_id
  * @property string $type
@@ -20,20 +14,24 @@ use Illuminate\Database\Eloquent\Model;
  * @property bool $successful
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
- * @method static \Illuminate\Database\Eloquent\Builder|Attempt whereAttemptedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Attempt whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Attempt whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Attempt whereIpAddress($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Attempt whereSuccessful($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Attempt whereType($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Attempt whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Attempt whereUserAgent($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Attempt whereUserId($value)
+ * @property-read \App\Models\User $user
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attempt newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attempt newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attempt query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attempt whereAttemptedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attempt whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attempt whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attempt whereIpAddress($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attempt whereSuccessful($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attempt whereType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attempt whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attempt whereUserAgent($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Attempt whereUserId($value)
  * @mixin \Eloquent
  */
 class Attempt extends Model
 {
-    protected $table = 'attempts';
+    protected $table    = 'attempts';
     protected $fillable = [
         'user_id',
         'type',

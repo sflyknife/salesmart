@@ -1,5 +1,8 @@
 extend type Query {
-  adminOrders(input: OrderSearchInput): [Order!]!
-    @paginate(builder: "App\\GraphQL\\Queries\\Admin\\Orders")
-    @hasPermissions(keys: ["order:viewAny"])
+    adminOrders(
+        input: OrderSearchInput
+        orderBy: _ @orderBy(columns: ["created_at", "updated_at"])
+    ): [Order!]!
+        @paginate(builder: "App\\GraphQL\\Queries\\Admin\\Orders")
+        @hasPermissions(keys: ["order:viewAny"])
 }

@@ -19,7 +19,7 @@ final readonly class AIQuery
             throw new OperationNotAllowedException('Please log in to use our AI features.');
         }
         $prompt = $args['prompt'];
-        $model = $args['model'] ?? 'fast';
+        $model  = $args['model'] ?? 'fast';
 
         if (empty($prompt) || !trim($prompt)) {
             return [
@@ -30,7 +30,7 @@ final readonly class AIQuery
 
 
         /** @var IAIServiceProvider $service */
-        $service = App::make(IAIServiceProvider::class);
+        $service  = App::make(IAIServiceProvider::class);
         $aiPrompt = new AIPrompt(
             content: $prompt,
             background: 'You are running a whole sale website',

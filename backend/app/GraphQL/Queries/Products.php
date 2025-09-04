@@ -14,12 +14,12 @@ final readonly class Products
     /** @param  array{}  $args */
     public function __invoke(null $_, array $args)
     {
-        $input = $args['input'] ?? [];
+        $input        = $args['input']         ?? [];
         $searchString = $input['searchString'] ?? '';
-        $category = $input['category'] ?? '';
-        $excludes = $input['excludes'] ?? [];
-        $slugs = $input['slugs'] ?? [];
-        $filters = $input['filters'] ?? null;
+        $category     = $input['category']     ?? '';
+        $excludes     = $input['excludes']     ?? [];
+        $slugs        = $input['slugs']        ?? [];
+        $filters      = $input['filters']      ?? null;
 
         /** @var Builder */
         $query = Product::whereNotNull('live_at');
@@ -46,7 +46,7 @@ final readonly class Products
                 $categories = Category::where(function (Builder $sub) use ($categoryNames) {
                     foreach ($categoryNames as $category) {
                         $singular = Str::singular($category);
-                        $plural = Str::plural($singular);
+                        $plural   = Str::plural($singular);
                         $sub->orWhere('title', 'ilike', "%$singular%")
                             ->orWhere('title', 'ilike', "%$plural%");
                     }
@@ -54,7 +54,7 @@ final readonly class Products
             }
             if (isset($filters['minPriceInCents'])) {
                 $minPriceInCents = $filters['minPriceInCents'];
-                $query = $query->where(function (Builder $sub) use ($minPriceInCents) {
+                $query           = $query->where(function (Builder $sub) use ($minPriceInCents) {
                     $sub->where('price', '>=', $minPriceInCents)
                         ->orWhere(function (Builder $sub) use ($minPriceInCents) {
                             $sub->where('sale_price', '>=', $minPriceInCents)
@@ -65,7 +65,7 @@ final readonly class Products
             }
             if (isset($filters['maxPriceInCents'])) {
                 $maxPriceInCents = $filters['maxPriceInCents'];
-                $query = $query->where(function (Builder $sub) use ($maxPriceInCents) {
+                $query           = $query->where(function (Builder $sub) use ($maxPriceInCents) {
                     $sub->where('price', '<=', $maxPriceInCents)
                         ->orWhere(function (Builder $sub) use ($maxPriceInCents) {
                             $sub
@@ -97,7 +97,7 @@ final readonly class Products
                 $query = $query->where(function (Builder $sub) use ($suggestedProducts) {
                     foreach ($suggestedProducts as $suggestedProduct) {
                         $singular = Str::singular($suggestedProduct);
-                        $plural = Str::plural($singular);
+                        $plural   = Str::plural($singular);
                         $sub->orWhereLike('title', "%$singular%")
                             ->orWhereLike('title', "%$plural%");
                     }

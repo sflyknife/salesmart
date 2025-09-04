@@ -8,8 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- *
- *
  * @property int $id
  * @property string $title
  * @property string $description
@@ -20,22 +18,22 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property \Illuminate\Support\Carbon|null $deleted_at
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod onlyTrashed()
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod query()
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod whereDeletedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod whereDescription($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod whereMaxDistance($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod whereMaxWeight($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod whereMinTotal($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod wherePrice($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod whereTitle($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod withTrashed()
- * @method static \Illuminate\Database\Eloquent\Builder|ShippingMethod withoutTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod whereMaxDistance($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod whereMaxWeight($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod whereMinTotal($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod wherePrice($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod whereTitle($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShippingMethod withoutTrashed()
  * @mixin \Eloquent
  */
 class ShippingMethod extends Model

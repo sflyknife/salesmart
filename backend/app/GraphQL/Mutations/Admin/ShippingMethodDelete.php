@@ -14,7 +14,7 @@ final readonly class ShippingMethodDelete
     /** @param  array{}  $args */
     public function __invoke(null $_, array $args)
     {
-        $id = $args['id'];
+        $id   = $args['id'];
         $user = Auth::user();
 
         if ($user->role->key !== 'admin') {

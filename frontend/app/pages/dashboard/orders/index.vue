@@ -4,7 +4,11 @@
     import type { OrderStatusType } from '~/types/order'
     import type { AISearchTag } from '~/types/searchTag'
     import { useAdminOrdersQuery } from '~~/graphql/queries/admin/orders.hook'
-    import type { OrderSearchInput } from '~~/graphql/types'
+    import {
+        QueryAdminOrdersOrderByColumn,
+        SortOrder,
+        type OrderSearchInput,
+    } from '~~/graphql/types'
     const currentPage = useRoutePaginator()
     // const urlSearch = useRouteSearchParams<{
     //     search?: string
@@ -38,6 +42,12 @@
             page: currentPage,
             first: rows,
             input: searchInput,
+            orderBy: [
+                {
+                    column: QueryAdminOrdersOrderByColumn.CreatedAt,
+                    order: SortOrder.Desc,
+                },
+            ],
         },
         requestPolicy: 'cache-and-network',
     })
@@ -161,7 +171,7 @@
                         :value="item"
                         :selected="item === status"
                     >
-                        {{ item[0].toUpperCase() + item.slice(1) }}
+                        {{ item[0]!.toUpperCase() + item.slice(1) }}
                     </option>
                 </ControlsSelect>
                 <button class="button-primary px-4 y-2" @click="executeQuery">

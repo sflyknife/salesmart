@@ -20,7 +20,7 @@ final readonly class ProductEnquiry
     {
         $input = $args['input'];
 
-        $user = Auth::user();
+        $user   = Auth::user();
         $userId = $user ? $user->id : 'public';
 
         /** @var Product $product */

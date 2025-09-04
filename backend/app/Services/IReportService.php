@@ -18,8 +18,8 @@ interface IReportService
      */
     public function generateReport(
         string $reportType,
-        string|null $dateStart,
-        string|null $dateEnd,
+        ?string $dateStart,
+        ?string $dateEnd,
         $sort = 'asc',
     ): array;
 

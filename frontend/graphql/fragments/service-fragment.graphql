@@ -1,0 +1,9 @@
+fragment ServiceFragment on Service {
+    id
+    title
+    description
+    rate
+    taxInclusive
+    taxCodeId
+    unit
+}

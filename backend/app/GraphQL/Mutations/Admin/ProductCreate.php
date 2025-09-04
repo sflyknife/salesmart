@@ -22,7 +22,7 @@ final readonly class ProductCreate
         $user = Auth::user();
 
         /** @var Product $product */
-        $input = $args['input'];
+        $input     = $args['input'];
         $imageFile = $input['primaryImage'] ?? null;
 
         DB::beginTransaction();

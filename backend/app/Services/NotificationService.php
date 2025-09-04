@@ -31,7 +31,7 @@ class NotificationService
 {
     public function __construct(
         private User $receiver,
-        private User|null $sender = null,
+        private ?User $sender = null,
         private bool $withEmail = true,
     ) {
         //
@@ -44,7 +44,7 @@ class NotificationService
     public function notifyOrderConfirmed(Order $order)
     {
         $orderLink = $this->getOrderLink($order);
-        $message = <<<EOT
+        $message   = <<<EOT
             Your order $orderLink has been confirmed. We are preparing your order for dispatch.
         EOT;
 
@@ -75,9 +75,9 @@ class NotificationService
      */
     public function notifyOrderDispatched(Order $order, Dispatch $dispatch)
     {
-        $orderLink = $this->getOrderLink($order);
+        $orderLink    = $this->getOrderLink($order);
         $dispatchedAt = $dispatch->created_at->format('d/m/Y');
-        $message = <<<EOT
+        $message      = <<<EOT
             Your order $orderLink has been dispatched.<br />
             Dispatched on: {$dispatchedAt}<br />
             Tracking number: <a href="{$dispatch->tracking_link}">{$dispatch->tracking_number}</a>
@@ -110,7 +110,7 @@ class NotificationService
     public function notifyOrderCancelled(Order $order, OrderRefund $refund)
     {
         $orderLink = $this->getOrderLink($order);
-        $message = <<<EOT
+        $message   = <<<EOT
             Your order $orderLink has been cancelled. Your payment of {$refund->amount} has been refunded.<br />
             Reason: {$refund->reason}
         EOT;
@@ -139,9 +139,9 @@ class NotificationService
      */
     public function notifyOrderDelivered(Order $order, Dispatch $dispatch)
     {
-        $orderLink = $this->getOrderLink($order);
+        $orderLink    = $this->getOrderLink($order);
         $formatedDate = $dispatch->delivered_at->format('d/m/Y h:i A');
-        $message = <<<EOT
+        $message      = <<<EOT
             Your order $orderLink has was delivered on {$formatedDate}. Thank you for shopping with us.
         EOT;
 
@@ -167,7 +167,7 @@ class NotificationService
     public function notifyOrderRefundApproved(Order $order, OrderRefund $refund)
     {
         $orderLink = $this->getOrderLink($order);
-        $message = <<<EOT
+        $message   = <<<EOT
             Your refund request for order $orderLink has been approved. Your payment of {$refund->amount} has been refunded.<br />
             Reason: {$refund->reason}<br>
             Notes from our team: {$refund->notes}<br />

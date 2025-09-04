@@ -19,7 +19,7 @@ final readonly class Login
     {
         /** @var AuthService $authService */
         $authService = App::make(AuthService::class);
-        $input = $args['input'];
+        $input       = $args['input'];
 
         $result = $authService->attempt(
             $input['email'],

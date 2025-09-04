@@ -1,0 +1,5 @@
+mutation AdminServiceCreate($input: ServiceInput!) {
+    adminServiceCreate(input: $input) {
+        ...ServiceFragment
+    }
+}

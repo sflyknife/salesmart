@@ -1,0 +1,7 @@
+fragment TaxCodeFragment on TaxCode {
+    id
+    title
+    code
+    description
+    percentage
+}

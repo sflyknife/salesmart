@@ -1,0 +1,16 @@
+query AdminClients($page: Int, $first: Int) {
+    adminClients(
+        orderBy: { column: ID, order: ASC }
+        page: $page
+        first: $first
+    ) {
+        paginatorInfo {
+            total
+            currentPage
+            lastPage
+        }
+        data {
+            ...ClientFragment
+        }
+    }
+}

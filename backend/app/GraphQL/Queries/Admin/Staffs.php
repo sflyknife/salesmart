@@ -12,11 +12,11 @@ final readonly class Staffs
     /** @param  array{}  $args */
     public function __invoke(null $_, array $args)
     {
-        $input = $args['input'] ?? [];
+        $input  = $args['input']   ?? [];
         $search = $input['search'] ?? '';
 
         $customerRole = Role::where('key', 'customer')->first();
-        $query = User::where('role_id', '!=', $customerRole->id);
+        $query        = User::where('role_id', '!=', $customerRole->id);
         if ($search) {
             $query->where(function ($query) use ($search) {
                 $query->whereAny(

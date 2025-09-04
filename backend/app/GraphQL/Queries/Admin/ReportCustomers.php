@@ -14,8 +14,8 @@ final readonly class ReportCustomers
     {
         $input = $args['input'];
         $start = $input['start'];
-        $end = $input['end'];
-        $flag = $input['flag'];
+        $end   = $input['end'];
+        $flag  = $input['flag'];
 
         if ($flag === 'by-qty') {
             // Sort user by user.orders.sum(order_items.quantity)
@@ -57,13 +57,13 @@ ORDER BY
 SQL;
         }
 
-        $rows = DB::select($query, [$start, $end]);
-        $ids = array_map(fn($row) => $row->id, $rows);
+        $rows  = DB::select($query, [$start, $end]);
+        $ids   = array_map(fn($row) => $row->id, $rows);
         $users = User::whereIn('id', $ids)->get()->keyBy('id');
 
         $sorted = [];
         foreach ($rows as $row) {
-            $user = $users[$row->id];
+            $user     = $users[$row->id];
             $sorted[] = [
                 'value' => $flag === 'by-qty' ? $row->total_quantity : $row->total_amount,
                 'user'  => $user,

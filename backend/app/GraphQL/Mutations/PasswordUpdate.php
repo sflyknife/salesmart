@@ -19,7 +19,7 @@ final readonly class PasswordUpdate
     public function __invoke(null $_, array $args)
     {
         /** @var User $user */
-        $user = Auth::user();
+        $user  = Auth::user();
         $input = $args['input'];
         if (!Hash::check($input['current_password'], $user->password)) {
             throw new InvalidInputException('Incorrect password.', 'password', ['current_password']);

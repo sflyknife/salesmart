@@ -1,0 +1,5 @@
+query AdminClient($id: Int!) {
+    adminClient(id: $id) {
+        ...ClientFragment
+    }
+}

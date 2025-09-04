@@ -1,4 +1,4 @@
-interface ConfirmationType {
+export interface ConfirmationType {
     title: string
     content: string
     variant?: 'primary' | 'secondary' | 'danger' | 'ai' | 'warning'

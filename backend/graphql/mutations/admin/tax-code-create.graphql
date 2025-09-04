@@ -1,0 +1,6 @@
+extend type Mutation {
+    adminTaxCodeCreate(input: TaxCodeCreateInput!): TaxCode!
+        @create(model: "TaxCode")
+        @guard
+        @canModel(model: "TaxCode", ability: "create")
+}

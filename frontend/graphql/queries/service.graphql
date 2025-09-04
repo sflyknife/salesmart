@@ -1,0 +1,10 @@
+query Service($id: Int!) {
+    service(id: $id) {
+        ...ServiceFragment
+        taxCode {
+            id
+            title
+            percentage
+        }
+    }
+}

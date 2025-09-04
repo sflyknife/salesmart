@@ -1,5 +1,10 @@
-query AdminOrders($input: OrderSearchInput, $first: Int!, $page: Int!) {
-    adminOrders(input: $input, first: $first, page: $page) {
+query AdminOrders(
+    $input: OrderSearchInput
+    $first: Int!
+    $page: Int!
+    $orderBy: [QueryAdminOrdersOrderByOrderByClause!]
+) {
+    adminOrders(input: $input, first: $first, page: $page, orderBy: $orderBy) {
         data {
             id
             itemTotal

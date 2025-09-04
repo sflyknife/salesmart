@@ -1,0 +1,7 @@
+input ClientUpdateInput {
+    title: String!
+    email: String!
+    contactName: String! @rename(attribute: "contact_name")
+    businessName: String @rename(attribute: "business_name")
+    phone: String
+}

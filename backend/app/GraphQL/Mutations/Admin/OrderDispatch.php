@@ -24,23 +24,23 @@ final readonly class OrderDispatch
         /** @var Order $order */
         $order = Order::whereOrderNumber($args['order_number'])->firstOrFail();
 
-        $input = $args['input'];
-        $courier = $input['courier'];
+        $input          = $args['input'];
+        $courier        = $input['courier'];
         $trackingNumber = $input['trackingNumber'];
-        $trackingUrl = $input['trackingUrl'] ?? null;
+        $trackingUrl    = $input['trackingUrl'] ?? null;
 
         // Convert the courier name to a tracking URL
         switch ($courier) {
             case 'dhl':
                 $trackingUrl = 'https://www.dhl.com/en/express/tracking.html?AWB=' . $trackingNumber;
-                $courier = 'DHL';
+                $courier     = 'DHL';
                 break;
             case 'fedex':
                 $trackingUrl = 'https://www.fedex.com/apps/fedextrack/?action=track&trackingnumber=' . $trackingNumber;
-                $courier = 'FedEx';
+                $courier     = 'FedEx';
                 break;
             case 'nzpost':
-                $courier = 'NZ Post';
+                $courier     = 'NZ Post';
                 $trackingUrl = 'https://www.nzpost.co.nz/tools/tracking?trackid=' . $trackingNumber;
                 break;
             default:

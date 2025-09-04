@@ -50,8 +50,7 @@ GRAPHQL;
                 ! $user
                 || (
                     $user->role->key !== 'admin'
-                    &&
-                        $user->role->permissions()
+                        && $user->role->permissions()
                             ->whereIn('key', $permissions)
                             ->count() !== count($permissions)
                 )

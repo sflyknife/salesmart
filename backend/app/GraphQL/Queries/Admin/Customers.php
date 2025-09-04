@@ -13,7 +13,7 @@ final readonly class Customers
     /** @param  array{}  $args */
     public function __invoke(null $_, array $args)
     {
-        $input = $args['input'] ?? [];
+        $input  = $args['input']   ?? [];
         $search = $input['search'] ?? '';
 
         $query = User::query()

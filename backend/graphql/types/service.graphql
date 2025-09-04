@@ -1,0 +1,16 @@
+## Auto generated at 2025-08-27 04:48:36
+type Service {
+    id: Int!
+    title: String!
+    description: String
+    rate: Int! @canRead(ability: "viewRate")
+    taxInclusive: Boolean! @rename(attribute: "tax_inclusive")
+    taxCodeId: Int! @rename(attribute: "tax_code_id")
+
+    taxCode: TaxCode!
+    unit: ServiceUnit!
+}
+enum ServiceUnit {
+    hour
+    each
+}
