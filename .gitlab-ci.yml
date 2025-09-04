@@ -53,6 +53,7 @@ frontend:
     - changes:
       - .gitlab-ci.yml
       - pnpm-lock.yaml
+      - devops/**/*
   cache:
     - key:
         files:
@@ -83,6 +84,7 @@ test_frontend:
       - frontend/**/*
       - .gitlab-ci.yml
       - devops/**/*
+      - pnpm-lock.yaml
   script:
     - echo 'Running frontend tests...'
     - echo 'No implemented tests yet'
@@ -95,6 +97,8 @@ dev_build_frontend:
       changes:
         - frontend/**/*
         - .gitlab-ci.yml
+        - pnpm-lock.yaml
+        - devops/**/*
   environment: develop
   script:
     - sh devops/builds/dev-fe.sh
@@ -127,6 +131,8 @@ dev_deploy_to_lambda:
       changes:
         - frontend/**/*
         - .gitlab-ci.yml
+        - pnpm-lock.yaml
+        - devops/**/*
 
 dev_deploy_to_static:
   stage: deploy
@@ -148,6 +154,8 @@ dev_deploy_to_static:
       changes:
         - frontend/**/*
         - .gitlab-ci.yml
+        - pnpm-lock.yaml
+        - devops/**/*
 
 dev_deploy_api:
   stage: deploy
