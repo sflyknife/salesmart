@@ -5,4 +5,13 @@
         icon: String(mdiClockOutline),
     })
 </script>
-<template><div>TimeSheets list</div></template>
+<template>
+    <div>
+        <ui-delayed-teleport to="#dashboard-title-append">
+            <ButtonsBase
+                @click="$router.push('/dashboard/business/timesheets/new')"
+                >New Timesheet</ButtonsBase
+            >
+        </ui-delayed-teleport>
+    </div>
+</template>

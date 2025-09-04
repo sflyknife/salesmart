@@ -49,15 +49,11 @@
 
 <template>
     <div>
-        <div class="flex">
-            <div>Clients</div>
-            <div class="grow"></div>
-            <div>
-                <ButtonsBase @click="router.push(`${baseURL}/new`)"
-                    >New Client</ButtonsBase
-                >
-            </div>
-        </div>
+        <UiDelayedTeleport to="#dashboard-title-append">
+            <ButtonsBase @click="router.push(`${baseURL}/new`)"
+                >New Client</ButtonsBase
+            >
+        </UiDelayedTeleport>
         <LayoutGrid
             :items="data?.adminClients?.data"
             :fetching="fetching"

@@ -1,10 +1,6 @@
 <script setup lang="ts">
     import { useTaxCodesQuery } from '~~/graphql/queries/tax-codes.hook'
     defineProps<{
-        size?: 'sm' | 'md' | 'lg'
-        variant?: 'primary' | 'secondary'
-        error?: string | boolean
-        borderless?: boolean
         showEmpty?: boolean
     }>()
 
@@ -20,21 +16,12 @@
     }
 </script>
 <template>
-    <select
-        :class="{
-            border: !borderless,
-            'p-1': size === 'sm',
-            'p-2': size === 'md' || !size,
-            'p-3': size === 'lg',
-            'input-error': error,
-            'input-primary': (variant === 'primary' || !variant) && !error,
-            'input-secondary': variant === 'secondary' && !error,
-        }"
-        @change="onChange"
-    >
+    <ControlsSelect v-model="value" @change="onChange">
         <option v-if="fetching" disabled>Loading...</option>
         <template v-else>
-            <option v-if="!value || showEmpty" value="">Select Tax Code</option>
+            <option v-if="!value || showEmpty" value="0">
+                Select Tax Code
+            </option>
             <option
                 v-for="taxCode in data?.taxCodes.data"
                 :key="taxCode.id"
@@ -44,5 +31,5 @@
                 {{ taxCode.title }}
             </option>
         </template>
-    </select>
+    </ControlsSelect>
 </template>
