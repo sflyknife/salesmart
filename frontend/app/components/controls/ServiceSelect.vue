@@ -20,7 +20,7 @@
     }
 </script>
 <template>
-    <ControlsSelect v-model="value" @change="onChange">
+    <ControlsSelect :model-value="String(value)" @change="onChange">
         <option v-if="fetching" disabled>Loading...</option>
         <template v-else>
             <option v-if="!value || showEmpty" value="0">Select Service</option>

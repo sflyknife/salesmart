@@ -1,6 +1,0 @@
-extend type Mutation {
-    adminTimesheetCreate(input: TimesheetCreateInput!): Timesheet!
-        @create(model: "Timesheet")
-        @guard
-        @canModel(model: "Timesheet", ability: "create")
-}

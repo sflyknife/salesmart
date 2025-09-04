@@ -1,4 +1,4 @@
-input TimesheetCreateInput {
+input TimesheetInput {
     clientId: Int! @rename(attribute: "client_id")
     serviceId: Int! @rename(attribute: "service_id")
 

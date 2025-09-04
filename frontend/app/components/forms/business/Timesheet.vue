@@ -1,17 +1,16 @@
 <script setup lang="ts">
-    import type { TimesheetCreateInput } from '~~/graphql/types'
+    import type { TimesheetInput } from '~~/graphql/types'
     import dayjs from 'dayjs'
 
-    type ModelType = TimesheetCreateInput & { id?: number }
+    type ModelType = TimesheetInput & { id: number }
 
-    const initialValue: ModelType = {
-        id: 0,
+    const initialValue: TimesheetInput = {
         servicedAt: dayjs().startOf('d').valueOf(),
         startedAt: 0,
         finishedAt: dayjs().startOf('minutes').valueOf(),
         unbillableMinutes: 0,
-        invoicedAt: 0,
-        paidAt: 0,
+        invoicedAt: null,
+        paidAt: null,
         notes: '',
         clientId: 0,
         serviceId: 0,
@@ -21,10 +20,10 @@
         timesheet: ModelType | null
     }>()
 
-    const data = ref<ModelType>(props.timesheet || initialValue)
+    const data = ref<TimesheetInput>(props.timesheet || initialValue)
 
     const emit = defineEmits<{
-        submit: [ModelType]
+        submit: [TimesheetInput]
     }>()
 
     const errors = shallowRef<{
@@ -45,7 +44,12 @@
                     }
                 }
             }
-            return
+        }
+        if (data.value.startedAt < data.value.servicedAt) {
+            errors.value = {
+                ...errors.value,
+                startedAt: 'Started At must be after Entered At',
+            }
         }
         if (data.value.finishedAt && data.value.startedAt) {
             if (data.value.finishedAt < data.value.startedAt) {
@@ -53,7 +57,6 @@
                     ...errors.value,
                     finishedAt: 'Finished At must be after Started At',
                 }
-                return
             }
         }
         if (data.value.clientId === 0) {
@@ -61,13 +64,14 @@
                 ...errors.value,
                 clientId: 'Client is required',
             }
-            return
         }
         if (data.value.serviceId === 0) {
             errors.value = {
                 ...errors.value,
                 serviceId: 'Service is required',
             }
+        }
+        if (Object.keys(errors.value).length) {
             return
         }
 
@@ -95,19 +99,17 @@
             <label class="label-primary" for="enteredAt">Entered At*</label>
             <ControlsInput
                 id="servicedAt"
-                :model-value="
-                    data.servicedAt ? fromTimestamp(data.servicedAt) : ''
-                "
-                :update:model-value="
-                    (val: string) => {
-                        data.servicedAt = toTimestamp(val)
-                    }
-                "
+                :value="data.servicedAt ? fromTimestamp(data.servicedAt) : ''"
                 type="datetime-local"
                 name="servicedAt"
                 required
                 class="rounded"
                 :error="errors.servicedAt"
+                @update:model-value="
+                    (val: string) => {
+                        data.servicedAt = toTimestamp(val)
+                    }
+                "
             />
             <div
                 v-if="errors.servicedAt"
@@ -122,16 +124,16 @@
                 :model-value="
                     data.startedAt ? fromTimestamp(data.startedAt) : ''
                 "
-                :update:model-value="
-                    (val: string) => {
-                        data.startedAt = toTimestamp(val)
-                    }
-                "
                 type="datetime-local"
                 name="startedAt"
                 required
                 class="rounded"
                 :error="errors.startedAt"
+                @update:model-value="
+                    (val: string) => {
+                        data.startedAt = toTimestamp(val)
+                    }
+                "
             />
             <div
                 v-if="errors.startedAt"
@@ -146,15 +148,15 @@
                 :model-value="
                     data.finishedAt ? fromTimestamp(data.finishedAt) : ''
                 "
-                :update:model-value="
-                    (val: string) => {
-                        data.finishedAt = toTimestamp(val)
-                    }
-                "
                 type="datetime-local"
                 name="finishedAt"
                 class="rounded"
                 :error="errors.finishedAt"
+                @update:model-value="
+                    (val: string) => {
+                        data.finishedAt = toTimestamp(val)
+                    }
+                "
             />
             <div
                 v-if="errors.finishedAt"
@@ -188,15 +190,15 @@
                 :model-value="
                     data.invoicedAt ? fromTimestamp(data.invoicedAt) : ''
                 "
-                :update:model-value="
-                    (val: string) => {
-                        data.invoicedAt = toTimestamp(val)
-                    }
-                "
                 type="datetime-local"
                 name="invoicedAt"
                 class="rounded"
                 :error="errors.invoicedAt"
+                @update:model-value="
+                    (val: string) => {
+                        data.invoicedAt = toTimestamp(val)
+                    }
+                "
             />
             <div
                 v-if="errors.invoicedAt"
@@ -211,15 +213,15 @@
                 :model-value="
                     data.paidAt ? new Date(data.paidAt).toString() : ''
                 "
-                :update:model-value="
-                    (val: string) => {
-                        data.paidAt = val ? new Date(val).getTime() : 0
-                    }
-                "
                 type="datetime-local"
                 name="paidAt"
                 class="rounded"
                 :error="errors.paidAt"
+                @update:model-value="
+                    (val: string) => {
+                        data.paidAt = val ? new Date(val).getTime() : 0
+                    }
+                "
             />
             <div
                 v-if="errors.paidAt"

@@ -1,0 +1,12 @@
+extend type Mutation {
+    timesheetCreate(input: TimesheetInput! @spread): Timesheet!
+        @inject(context: "user.id", name: "created_by")
+        @canQuery(model: "Timesheet", ability: "create")
+        @create(model: "Timesheet")
+
+    timesheetUpdate(id: Int! @find, input: TimesheetInput! @spread): Timesheet!
+        @canQuery(ability: "update")
+        @update(model: "Timesheet")
+
+    timesheetDelete(id: Int!): Boolean! @safeDelete(model: "Timesheet")
+}

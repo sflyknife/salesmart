@@ -1,7 +1,19 @@
-query TimeSheets($page: Int, $first: Int) {
-    timesheets(page: $page, first: $first) {
+query Timesheets(
+    $page: Int
+    $first: Int
+    $orderBy: [QueryTimesheetsOrderByOrderByClause!]
+) {
+    timesheets(page: $page, first: $first, orderBy: $orderBy) {
         data {
             ...TimesheetFragment
+            client {
+                id
+                title
+            }
+            service {
+                id
+                title
+            }
         }
         paginatorInfo {
             currentPage

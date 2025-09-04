@@ -1,0 +1,6 @@
+#import ../fragments/admin-timesheet-fragment.graphql
+mutation TimesheetCreate($input: TimesheetInput!) {
+    timesheetCreate(input: $input) {
+        ...TimesheetFragment
+    }
+}

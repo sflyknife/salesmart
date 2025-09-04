@@ -3,7 +3,7 @@ type Timesheet {
     id: Int!
     createdBy: User! @canResolved(ability: "view")
 
-    enteredAt: Timestamp! @rename(attribute: "entered_at")
+    servicedAt: Timestamp! @rename(attribute: "serviced_at")
     startedAt: Timestamp! @rename(attribute: "started_at")
     finishedAt: Timestamp @rename(attribute: "finished_at")
 
@@ -13,5 +13,7 @@ type Timesheet {
     notes: String
 
     client: Client!
+    clientId: Int! @rename(attribute: "client_id")
     service: Service!
+    serviceId: Int! @rename(attribute: "service_id")
 }

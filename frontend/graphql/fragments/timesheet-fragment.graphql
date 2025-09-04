@@ -1,18 +1,12 @@
 fragment TimesheetFragment on Timesheet {
     id
-    enteredAt
+    servicedAt
     startedAt
     finishedAt
     unbillableMinutes
     invoicedAt
     paidAt
     notes
-    client {
-        id
-        title
-    }
-    service {
-        id
-        title
-    }
+    clientId
+    serviceId
 }

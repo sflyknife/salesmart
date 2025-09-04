@@ -20,7 +20,7 @@ class TimesheetPolicy
      */
     public function view(User $user, Timesheet $timesheet): bool
     {
-        if ($timesheet->createdBy->id === $user->id) {
+        if ($timesheet->created_by === $user->id) {
             return true;
         }
         return $user->role->hasPermissions(['timesheet:view']);
@@ -39,7 +39,7 @@ class TimesheetPolicy
      */
     public function update(User $user, Timesheet $timesheet): bool
     {
-        if ($timesheet->createdBy->id === $user->id) {
+        if ($timesheet->created_by === $user->id) {
             return true;
         }
         return $user->role->hasPermissions(['timesheet:update']);
@@ -50,7 +50,7 @@ class TimesheetPolicy
      */
     public function delete(User $user, Timesheet $timesheet): bool
     {
-        if ($timesheet->createdBy->id === $user->id) {
+        if ($timesheet->created_by === $user->id) {
             return true;
         }
         return $user->role->hasPermissions(['timesheet:delete']);

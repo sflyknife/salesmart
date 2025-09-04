@@ -1,0 +1,3 @@
+extend type Query {
+    timesheet(id: Int! @whereKey): Timesheet @find @canQuery(ability: "view")
+}
