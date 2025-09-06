@@ -17,10 +17,11 @@
     }
 
     const props = defineProps<{
-        timesheet: ModelType | null
+        timesheet?: ModelType | null
     }>()
 
     const data = ref<TimesheetInput>(props.timesheet || initialValue)
+    console.log('props timesheet', props.timesheet, data.value)
 
     const emit = defineEmits<{
         submit: [TimesheetInput]
@@ -85,9 +86,19 @@
         return dateString ? dayjs(dateString).valueOf() : 0
     }
 
+    const dateToTimestamp = (dateString: string) => {
+        return dateString
+            ? dayjs(dateString, 'YYYY-MM-DD').startOf('d').valueOf()
+            : 0
+    }
+    const timestampToDate = (timestamp: number) => {
+        return timestamp ? dayjs(timestamp).format('YYYY-MM-DD') : ''
+    }
+
     watch(
         () => props.timesheet,
-        (val) => {
+        (val, old) => {
+            console.log('props timesheet changed', { val, old })
             data.value = val || initialValue
         },
     )
@@ -183,53 +194,82 @@
             >
                 {{ errors.unbillableMinutes }}
             </div>
-
-            <label class="label-primary" for="invoicedAt">Invoiced At</label>
-            <ControlsInput
-                id="invoicedAt"
-                :model-value="
-                    data.invoicedAt ? fromTimestamp(data.invoicedAt) : ''
-                "
-                type="datetime-local"
-                name="invoicedAt"
-                class="rounded"
-                :error="errors.invoicedAt"
+            <label class="label-primary" for="invoiced">Invoiced</label>
+            <ButtonsToggle
+                :model-value="data.invoicedAt"
+                name="invoiced"
+                rounded
                 @update:model-value="
-                    (val: string) => {
-                        data.invoicedAt = toTimestamp(val)
+                    (val: boolean) => {
+                        data.invoicedAt = val
+                            ? dayjs().startOf('day').valueOf()
+                            : null
                     }
                 "
             />
+            <template v-if="data.invoicedAt">
+                <label class="label-primary" for="invoicedAt"
+                    >Invoiced Date</label
+                >
+                <ControlsInput
+                    id="invoicedAt"
+                    :model-value="
+                        data.invoicedAt ? timestampToDate(data.invoicedAt) : ''
+                    "
+                    type="date"
+                    name="invoicedAt"
+                    class="rounded"
+                    :error="errors.invoicedAt"
+                    @update:model-value="
+                        (val: string) => {
+                            data.invoicedAt = val ? dateToTimestamp(val) : null
+                        }
+                    "
+                />
+            </template>
             <div
                 v-if="errors.invoicedAt"
                 class="label-error text-sm text-right col-span-2"
             >
                 {{ errors.invoicedAt }}
             </div>
-
-            <label class="label-primary" for="paidAt">Paid At</label>
-            <ControlsInput
-                id="paidAt"
-                :model-value="
-                    data.paidAt ? new Date(data.paidAt).toString() : ''
-                "
-                type="datetime-local"
-                name="paidAt"
-                class="rounded"
-                :error="errors.paidAt"
+            <label class="label-primary" for="paid">Paid</label>
+            <ButtonsToggle
+                :model-value="data.paidAt"
+                name="paid"
+                rounded
                 @update:model-value="
-                    (val: string) => {
-                        data.paidAt = val ? new Date(val).getTime() : 0
+                    (val: boolean) => {
+                        data.paidAt = val
+                            ? dayjs().startOf('day').valueOf()
+                            : null
                     }
                 "
             />
-            <div
-                v-if="errors.paidAt"
-                class="label-error text-sm text-right col-span-2"
-            >
-                {{ errors.paidAt }}
-            </div>
-
+            <template v-if="data.paidAt">
+                <label class="label-primary" for="paidAt">Paid Date</label>
+                <ControlsInput
+                    id="paidAt"
+                    :model-value="
+                        data.paidAt ? timestampToDate(data.paidAt) : ''
+                    "
+                    type="date"
+                    name="paidAt"
+                    class="rounded"
+                    :error="errors.paidAt"
+                    @update:model-value="
+                        (val: string) => {
+                            data.paidAt = val ? dateToTimestamp(val) : null
+                        }
+                    "
+                />
+                <div
+                    v-if="errors.paidAt"
+                    class="label-error text-sm text-right col-span-2"
+                >
+                    {{ errors.paidAt }}
+                </div>
+            </template>
             <label class="label-primary" for="notes">Notes</label>
             <ControlsTextarea
                 id="notes"
