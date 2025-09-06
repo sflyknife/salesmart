@@ -20,6 +20,7 @@
             id: clientId,
         },
         pause: computed(() => !clientId.value),
+        // requestPolicy: 'network-only',
         requestPolicy: 'cache-and-network',
     })
 
@@ -112,7 +113,7 @@
     <div>
         <FormsBusinessClient
             id="client-edit-form"
-            :client="data?.adminClient ?? undefined"
+            :client="data?.adminClient"
             @submit="onSubmit"
         />
         <ButtonsBase

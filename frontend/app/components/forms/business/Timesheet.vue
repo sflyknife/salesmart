@@ -17,10 +17,11 @@
     }
 
     const props = defineProps<{
-        timesheet: ModelType | null
+        timesheet?: ModelType | null
     }>()
 
     const data = ref<TimesheetInput>(props.timesheet || initialValue)
+    console.log('props timesheet', props.timesheet, data.value)
 
     const emit = defineEmits<{
         submit: [TimesheetInput]
@@ -96,7 +97,8 @@
 
     watch(
         () => props.timesheet,
-        (val) => {
+        (val, old) => {
+            console.log('props timesheet changed', { val, old })
             data.value = val || initialValue
         },
     )

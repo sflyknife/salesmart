@@ -1,9 +1,10 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 const cdnURL: string | undefined = process.env.NUXT_CDN_URL || undefined
+const isProd = process.env.NODE_ENV === 'production'
 
 export default defineNuxtConfig({
     compatibilityDate: '2025-07-20',
-    devtools: { enabled: process.env.NODE_ENV !== 'production' },
+    devtools: { enabled: !isProd },
     modules: [
         '@nuxt/eslint',
         '@nuxtjs/tailwindcss',
@@ -75,9 +76,12 @@ export default defineNuxtConfig({
                     ? ['console', 'debugger']
                     : [],
         },
+        define: {
+            __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: !isProd,
+        },
     },
     sourcemap: {
-        server: false,
-        client: false,
+        server: !isProd,
+        client: !isProd,
     },
 })
