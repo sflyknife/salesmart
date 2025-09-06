@@ -50,6 +50,7 @@ export default defineNuxtPlugin((nuxt) => {
             AIResponse: () => null,
             AIReportEntry: () => null,
             ProductEnquiryResponse: () => null,
+            PaginatorInfo: () => null,
         },
         resolvers: {},
         storage: defaultStorage,

@@ -70,6 +70,7 @@
 
     definePageMeta({
         middleware: ['auth'],
+        pageTransition: false,
     })
 
     const isCustomer = computed(() => userStore.user?.role?.key === 'customer')

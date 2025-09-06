@@ -1,14 +1,17 @@
 <script setup lang="ts">
     import type { ClientFragment } from '~~/graphql/fragments/client-fragment.hook'
-    const data = defineModel<ClientFragment>('client', {
-        default: {
-            title: '',
-            businessName: '',
-            contactName: '',
-            email: '',
-            phone: '',
-        },
-    })
+    const props = defineProps<{
+        client?: ClientFragment | null
+    }>()
+    const initialValue: ClientFragment = {
+        id: 0,
+        title: '',
+        businessName: '',
+        contactName: '',
+        email: '',
+        phone: '',
+    }
+    const data = ref<ClientFragment>(props.client || initialValue)
 
     const emit = defineEmits<{
         submit: [ClientFragment]
@@ -35,6 +38,13 @@
         }
         emit('submit', data.value)
     }
+
+    watch(
+        () => props.client,
+        (val) => {
+            data.value = val || initialValue
+        },
+    )
 </script>
 
 <template>
