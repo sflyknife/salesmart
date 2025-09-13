@@ -29,7 +29,7 @@
     const { executeMutation: updateClient, fetching: updating } =
         useAdminClientUpdateMutation()
 
-    const onSubmit = (data: ClientCreateInput) => {
+    const onSubmit = (data: ClientCreateInput & { id?: number }) => {
         if (clientId.value) {
             updateClient({
                 id: clientId.value,
@@ -55,6 +55,9 @@
                 }
             })
         } else {
+            if (data.id) {
+                delete data.id
+            }
             createClient({
                 input: data,
             }).then((resp) => {
