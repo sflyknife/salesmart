@@ -21,8 +21,17 @@
     //     status: urlSearch.value.status || 'pending',
     // })
 
+    const supportedStatus: OrderStatusType[] = [
+        'pending',
+        'processing',
+        'dispatched',
+        'delivered',
+        'cancelled',
+    ]
     const messageStore = useMessageStore()
-    const searchInput = ref<OrderSearchInput>({})
+    const searchInput = ref<OrderSearchInput>({
+        status: supportedStatus[0],
+    })
 
     const {
         doSearch: doAISearch,
@@ -51,14 +60,6 @@
         },
         requestPolicy: 'cache-and-network',
     })
-
-    const supportedStatus = [
-        'pending',
-        'processing',
-        'dispatched',
-        'delivered',
-        'cancelled',
-    ]
 
     // const doSearch = () => {
     //     currentPage.value = 1
@@ -99,10 +100,12 @@
     const clearSearch = () => {
         search.value = ''
     }
+    const activeTab = ref<OrderStatusType | 'ai'>(supportedStatus[0]!)
 
     watch(tags, (tgs) => {
         if (!tgs.length) {
             searchInput.value = {}
+            activeTab.value = supportedStatus[0]!
             return
         }
         //         startTimestamp: Timestamp
@@ -145,7 +148,23 @@
         }
     })
     const rowClass =
-        'grid-cols-[8rem,10rem,1fr,10rem,6rem,7rem,5rem] gap-4 items-center box-primary text-sm'
+        'grid-cols-[8rem,10rem,1fr,10rem,6rem,5rem] gap-4 items-center box-primary text-sm'
+
+    const tabs = computed(() => {
+        return (
+            tags.value.length ? ['ai', ...supportedStatus] : supportedStatus
+        ).map((s) => ({
+            title: s === 'ai' ? 'AI' : s[0]!.toUpperCase() + s.slice(1),
+            value: s,
+        }))
+    })
+    const setTab = (tab: string | null) => {
+        activeTab.value = tab as OrderStatusType | 'ai'
+        if (tab !== 'ai') {
+            //
+            searchInput.value.status = tab as OrderStatusType
+        }
+    }
 </script>
 <template>
     <div class="pane h-full">
@@ -197,70 +216,104 @@
                 tag-class="rounded mr-2 mt-2"
                 @delete:tag="onTagDelete"
             />
-            <LayoutGrid
-                v-model:current-page="currentPage"
-                :items="data?.adminOrders?.data"
-                :row-class="rowClass"
-                :total-pages="data?.adminOrders?.paginatorInfo?.lastPage"
-                :fetching="fetching"
-                :skeleton="{ cols: 7, rows: 5, rowClass: 'h-24 pb-2' }"
-                item-row-class="pane-secondary grid mb-2 p-1 rounded-lg"
-                header-class="mb-2 pb-2 px-1"
-                emtpy-text="No orders available"
+            <LayoutTabs
+                :tabs="tabs"
+                :model-value="activeTab"
+                class="mb-4"
+                @update:active-tab="setTab"
             >
-                <template #header>
-                    <div></div>
-                    <div>Order#</div>
-                    <div>Customer</div>
-                    <div>Status</div>
-                    <div class="text-right">Total</div>
-                    <div class="text-end">Date</div>
-                    <div></div>
-                </template>
-                <template #default="{ item }">
-                    <div>
-                        <ShopOrderPreview
-                            class="rounded p-1 overflow-hidden aspect-[4/3]"
-                            :items="item.items.data"
-                        />
-                    </div>
-                    <div>{{ item.orderNumber }}</div>
-                    <div>
-                        <p>
-                            {{ item.customer.firstName }}
-                            {{ item.customer.lastName }}
-                        </p>
-                        <p>
-                            {{ item.customer.email }}
-                        </p>
-                        <p>
-                            {{ item.customer.profile.phone }}
-                        </p>
-                    </div>
-                    <div>
-                        <LabelsOrderStatus
-                            :status="item.status as OrderStatusType"
-                        />
-                    </div>
-                    <div class="text-right">
-                        <LabelsMoney :value="item.grandTotal"></LabelsMoney>
-                    </div>
-                    <div class="whitespace-pre-line text-right">
-                        {{ dayjs(item.createdAt).format('ll \n LT') }}
-                    </div>
-                    <div class="text-right pr-1">
-                        <ButtonsBase
-                            variant="primary"
-                            @click="
-                                navigateTo(
-                                    `/dashboard/orders/${item.orderNumber}`,
-                                )
-                            "
-                            >View</ButtonsBase
-                        >
+                <template #tab="{ tab, activeTab: active, onChange }">
+                    <div
+                        class="px-3 py-1.5 mr-1"
+                        :class="[
+                            tab.value === active
+                                ? 'pane-primary rounded-tl rounded-tr'
+                                : 'label-primary hover:bg-primary-50 dark:hover:bg-primary-800 transition-colors cursor-pointer rounded-t',
+                        ]"
+                        @click="onChange(tab.value)"
+                    >
+                        {{ tab.title }}
                     </div>
                 </template>
-            </LayoutGrid>
+                <template #default="{ activeTab }">
+                    <LayoutGrid
+                        v-model:current-page="currentPage"
+                        :items="data?.adminOrders?.data"
+                        :row-class="rowClass"
+                        :total-pages="
+                            data?.adminOrders?.paginatorInfo?.lastPage
+                        "
+                        :fetching="fetching"
+                        :skeleton="{ cols: 7, rows: 5, rowClass: 'h-24 pb-2' }"
+                        :item-row-class="
+                            [
+                                activeTab === 'ai'
+                                    ? 'pane-ai'
+                                    : 'pane-secondary',
+                                'grid mb-2 p-1 rounded-lg',
+                            ].join(' ')
+                        "
+                        header-class="mb-2 pb-2 px-1"
+                        emtpy-text="No orders available"
+                        class="border-primary-50 dark:border-primary-800 border-t-2 pt-2 h-full"
+                    >
+                        <template #header>
+                            <div></div>
+                            <div>Order#</div>
+                            <div>Customer</div>
+                            <div>Status</div>
+                            <div class="text-right">Total</div>
+                            <div></div>
+                        </template>
+                        <template #default="{ item }">
+                            <div>
+                                <ShopOrderPreview
+                                    class="rounded p-1 overflow-hidden aspect-[4/3]"
+                                    :items="item.items.data"
+                                />
+                            </div>
+                            <div>
+                                {{ dayjs(item.createdAt).format('ll \n LT') }}
+                                <br />
+                                {{ item.orderNumber }}
+                            </div>
+                            <div>
+                                <p>
+                                    {{ item.customer.firstName }}
+                                    {{ item.customer.lastName }}
+                                </p>
+                                <p>
+                                    {{ item.customer.email }}
+                                </p>
+                                <p>
+                                    {{ item.customer.profile.phone }}
+                                </p>
+                            </div>
+                            <div>
+                                <LabelsOrderStatus
+                                    :status="item.status as OrderStatusType"
+                                />
+                            </div>
+                            <div class="text-right">
+                                <LabelsMoney
+                                    :value="item.grandTotal"
+                                ></LabelsMoney>
+                            </div>
+                            <div class="text-right pr-1">
+                                <ButtonsBase
+                                    variant="primary"
+                                    @click="
+                                        navigateTo(
+                                            `/dashboard/orders/${item.orderNumber}`,
+                                        )
+                                    "
+                                    >View</ButtonsBase
+                                >
+                            </div>
+                        </template>
+                    </LayoutGrid>
+                </template>
+            </LayoutTabs>
         </div>
     </div>
 </template>

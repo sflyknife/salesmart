@@ -3,6 +3,7 @@
         tabs: T[]
         defaultTab?: string
         disabled?: boolean
+        headerClass?: string
     }>()
     const activeTab = defineModel<string | null>('activeTab', { default: null })
 
@@ -19,19 +20,24 @@
 </script>
 <template>
     <div>
-        <div class="flex">
+        <div class="flex" :class="headerClass">
             <slot
                 :active-tab="activeTab"
                 name="tabs"
                 :set-active-tab="setActiveTab"
             >
-                <div
-                    v-for="tab in tabs"
-                    :key="tab.value"
-                    @click="activeTab = tab.value"
-                >
-                    {{ tab.title }}
-                </div>
+                <template v-for="tab in tabs" :key="tab.value">
+                    <slot
+                        name="tab"
+                        :tab="tab"
+                        :active-tab="activeTab"
+                        @change="setActiveTab(tab.value)"
+                    >
+                        <div @click="activeTab = tab.value">
+                            {{ tab.title }}
+                        </div>
+                    </slot>
+                </template>
             </slot>
         </div>
         <slot :active-tab="activeTab" />
