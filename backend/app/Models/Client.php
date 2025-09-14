@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Traits\Recorder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -43,6 +44,7 @@ class Client extends Model
 {
     use SoftDeletes;
     use Recorder;
+    use HasFactory;
 
     protected static function booted(): void
     {
