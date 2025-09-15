@@ -55,7 +55,7 @@
                 }
             })
         } else {
-            if (data.id) {
+            if ('id' in data) {
                 delete data.id
             }
             createClient({
