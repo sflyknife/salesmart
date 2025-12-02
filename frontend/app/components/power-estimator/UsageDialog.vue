@@ -1,5 +1,6 @@
 <script setup lang="ts">
-    import type { DailyUsage } from '~/types/powerEstimator'
+    import type { DailyUsage, DayName } from '~/types/powerEstimator'
+    const days: DayName[] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
     const dailyUsages = defineModel<DailyUsage[]>({
         required: true,
@@ -20,21 +21,26 @@
             draftUsages.value = draftUsages.value.map((u, i) => {
                 if (i < 5) {
                     return {
-                        ...u,
+                        day: days[i] as DayName,
                         hourlyUsage: {
                             ...weekdayUsage.hourlyUsage,
                         },
                     }
                 }
                 return {
-                    ...weekendUsage,
+                    day: days[i] as DayName,
                     hourlyUsage: {
                         ...weekendUsage.hourlyUsage,
                     },
                 }
             })
+            dailyUsages.value = [...draftUsages.value]
+        } else {
+            dailyUsages.value = draftUsages.value.map((u, i) => ({
+                ...u,
+                day: days[i] as DayName,
+            }))
         }
-        dailyUsages.value = [...draftUsages.value]
         open.value = false
     }
     watch(dailyUsages, (newVal) => {
