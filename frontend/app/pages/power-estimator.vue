@@ -374,7 +374,7 @@
     })
 </script>
 <template>
-    <div class="grid grid-cols-4 pane sticky top-0">
+    <div class="md:grid grid-cols-4 pane sticky top-0">
         <div class="p-2">
             <h2
                 class="font-medium pl-2 pb-2 border-b-2 box-primary text-lg label-primary"
@@ -470,7 +470,7 @@
                 </div>
             </UiControlsAccordion>
             <div
-                class="border box-warning my-4 pane-warning rounded text-sm p-4"
+                class="border box-warning my-4 pane-warning rounded text-sm md:p-4 p-1"
             >
                 Please note that this is an estimation tool only. The default
                 plans are for reference and may not reflect actual rates. Please
@@ -495,14 +495,14 @@
                         @click="usageModalOpen = true"
                     />
                 </div>
-                <div class="p-4 w-full h-32 min-h-[25dvh]">
+                <div class="md:p-4 p-1 w-full h-32 min-h-[25dvh]">
                     <canvas ref="usageCanvasRef" class="w-full h-full"></canvas>
                 </div>
             </div>
             <h2 class="label-primary text-center text-xl py-2 mt-4">
                 Estimated Cost
             </h2>
-            <div class="px-8 py-2 rounded w-full h-[50dvh]">
+            <div class="lg:px-8 md:px-4 py-2 rounded w-full h-[50dvh]">
                 <canvas id="usage-chart" ref="canvasRef"></canvas>
             </div>
         </div>

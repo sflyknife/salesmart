@@ -22,7 +22,7 @@
             {{ label }}
         </div>
         <div
-            class="grid grid-cols-6 gap-x-4 items-center box-secondary border border-t-0 p-2 rounded-b"
+            class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-x-4 items-center box-secondary border border-t-0 p-2 rounded-b"
         >
             <div
                 v-for="(val, h) of usage"

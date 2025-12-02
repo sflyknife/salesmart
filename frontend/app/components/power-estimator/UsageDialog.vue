@@ -45,23 +45,24 @@
     <OverlaysDialog v-model="open" title="Update usage" class="z-50" closable>
         <form
             id="usage-form"
-            class="w-[80vw] max-h-[80dvh] overflow-y-auto"
+            class="w-full md:w-[80vw] max-h-[calc(90dvh-40px)] md:max-h-[80dvh] overflow-y-auto px-1 md:px-4"
             @submit.prevent="onSubmit"
         >
             <div>
                 <ButtonsToggle v-model="simpleView" rounded /> Weekdays/Weekends
+                only
             </div>
             <template v-if="simpleView">
                 <PowerEstimatorHourlyUsage
                     :key="draftUsages[0]!.day"
                     v-model="draftUsages[0]!.hourlyUsage"
-                    class="m-2 p-2 box-secondary"
+                    class="md:mb-2 p-1 md:p-2 box-secondary"
                     label="Weekdays"
                 />
                 <PowerEstimatorHourlyUsage
                     :key="draftUsages[5]!.day"
                     v-model="draftUsages[5]!.hourlyUsage"
-                    class="m-2 p-2 box-secondary"
+                    class="md:mb-2 p-1 md:p-2 box-secondary"
                     label="Weekends"
                 />
             </template>
@@ -70,7 +71,7 @@
                     v-for="d in draftUsages"
                     :key="d.day"
                     v-model="d.hourlyUsage"
-                    class="m-2 p-2 box-secondary"
+                    class="md:mb-2 p-1 md:p-2 box-secondary"
                     :label="d.day"
                 />
             </template>
