@@ -16,7 +16,7 @@
 <template>
     <OverlaysModal :open="open">
         <div
-            class="p-2 md:p-4 rounded-lg min-w-80 w-fit shadow-lg shadow-secondary-700/30"
+            class="w-fit min-w-80 rounded-lg p-2 shadow-lg shadow-secondary-700/30 md:p-4"
             :class="{
                 pane: !variant,
                 'pane-primary': variant === 'primary',
@@ -28,7 +28,7 @@
         >
             <slot name="header">
                 <h2
-                    class="p-2 md:p-0 text-xl font-bold mb-2 md:mb-4 flex justify-between items-center"
+                    class="mb-2 flex items-center justify-between p-2 text-xl font-bold md:mb-4 md:p-0"
                 >
                     <span>
                         {{ title }}
@@ -36,7 +36,7 @@
                     <span>
                         <SvgIcon
                             v-if="closable"
-                            class="absolute top-2 right-2 block hover:text-primary-500 cursor-pointer"
+                            class="absolute right-2 top-2 block cursor-pointer hover:text-primary-500"
                             :icon="mdiClose"
                             @click="close"
                         />
@@ -44,7 +44,7 @@
                 </h2>
             </slot>
             <slot>
-                <div class="w-80 mb-4">
+                <div class="mb-4 w-80">
                     {{ message }}
                 </div>
             </slot>
@@ -54,7 +54,7 @@
                 :open="open"
                 :close="close"
             >
-                <div class="flex justify-end w-full">
+                <div class="flex w-full justify-end">
                     <slot name="buttons" :close="close">
                         <ButtonsBase @click="close"> Close </ButtonsBase>
                         <slot name="primaryButton" @close="close" />
