@@ -27,7 +27,7 @@
                     }
                 }
                 return {
-                    ...weekendUsage,
+                    ...u,
                     hourlyUsage: {
                         ...weekendUsage.hourlyUsage,
                     },
