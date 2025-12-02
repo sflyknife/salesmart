@@ -26,7 +26,7 @@
 <template>
     <form name="power-plan-form" class="text-sm" @submit.prevent="onSubmit">
         <div
-            class="grid grid-cols-[1fr_2fr] md:grid-cols-[1fr_2fr_1fr_2fr] gap-4 py-4 mb-2 border-y box-secondary items-center w-full"
+            class="box-secondary mb-2 grid w-full grid-cols-[1fr_2fr] items-center gap-4 border-y py-4 md:grid-cols-[1fr_2fr_1fr_2fr]"
         >
             <label class="block">Plan Name:</label>
             <ControlsInput v-model="draft.name" type="text" class="" required />
@@ -76,7 +76,7 @@
             />
         </div>
         Off-Peak Hours:
-        <div class="grid grid-cols-4 md:grid-cols-6 gap-2">
+        <div class="grid grid-cols-4 gap-2 md:grid-cols-6">
             <label
                 v-for="h in Array.from({ length: 24 }, (_, i) => i)"
                 :key="`hour-${h}`"

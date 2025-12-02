@@ -1,5 +1,6 @@
 <script setup lang="ts">
-    import type { DailyUsage } from '~/types/powerEstimator'
+    import type { DailyUsage, DayName } from '~/types/powerEstimator'
+    const days: DayName[] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
     const dailyUsages = defineModel<DailyUsage[]>({
         required: true,
@@ -20,21 +21,26 @@
             draftUsages.value = draftUsages.value.map((u, i) => {
                 if (i < 5) {
                     return {
-                        ...u,
+                        day: days[i] as DayName,
                         hourlyUsage: {
                             ...weekdayUsage.hourlyUsage,
                         },
                     }
                 }
                 return {
-                    ...weekendUsage,
+                    day: days[i] as DayName,
                     hourlyUsage: {
                         ...weekendUsage.hourlyUsage,
                     },
                 }
             })
+            dailyUsages.value = [...draftUsages.value]
+        } else {
+            dailyUsages.value = draftUsages.value.map((u, i) => ({
+                ...u,
+                day: days[i] as DayName,
+            }))
         }
-        dailyUsages.value = [...draftUsages.value]
         open.value = false
     }
     watch(dailyUsages, (newVal) => {
@@ -45,7 +51,7 @@
     <OverlaysDialog v-model="open" title="Update usage" class="z-50" closable>
         <form
             id="usage-form"
-            class="w-full md:w-[80vw] max-h-[calc(90dvh-40px)] md:max-h-[80dvh] overflow-y-auto px-1 md:px-4"
+            class="max-h-[calc(90dvh-40px)] w-full overflow-y-auto px-1 md:max-h-[80dvh] md:w-[80vw] md:px-4"
             @submit.prevent="onSubmit"
         >
             <div>
@@ -56,13 +62,13 @@
                 <PowerEstimatorHourlyUsage
                     :key="draftUsages[0]!.day"
                     v-model="draftUsages[0]!.hourlyUsage"
-                    class="md:mb-2 p-1 md:p-2 box-secondary"
+                    class="box-secondary p-1 md:mb-2 md:p-2"
                     label="Weekdays"
                 />
                 <PowerEstimatorHourlyUsage
                     :key="draftUsages[5]!.day"
                     v-model="draftUsages[5]!.hourlyUsage"
-                    class="md:mb-2 p-1 md:p-2 box-secondary"
+                    class="box-secondary p-1 md:mb-2 md:p-2"
                     label="Weekends"
                 />
             </template>
@@ -71,7 +77,7 @@
                     v-for="d in draftUsages"
                     :key="d.day"
                     v-model="d.hourlyUsage"
-                    class="md:mb-2 p-1 md:p-2 box-secondary"
+                    class="box-secondary p-1 md:mb-2 md:p-2"
                     :label="d.day"
                 />
             </template>

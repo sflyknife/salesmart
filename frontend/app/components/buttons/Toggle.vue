@@ -22,13 +22,13 @@
 </script>
 <template>
     <div
-        class="inline-block align-middle ring-1 transition-colors p-[1px] group m-[1px]"
+        class="group m-[1px] inline-block p-[1px] align-middle ring-1 transition-colors"
         :class="{
-            'w-12 h-6': size === 'sm',
-            'w-16 h-8': size === 'md' || !size,
-            'w-20 h-10': size === 'lg',
+            'h-6 w-12': size === 'sm',
+            'h-8 w-16': size === 'md' || !size,
+            'h-10 w-20': size === 'lg',
             'cursor-pointer': !disabled,
-            'opacity-50 cursor-not-allowed': disabled,
+            'cursor-not-allowed opacity-50': disabled,
             'bg-primary-200 dark:bg-primary-600/50':
                 enabled && (!variant || variant === 'primary'),
             'bg-secondary-200 dark:bg-secondary-600/50':
@@ -46,21 +46,21 @@
         }"
         @click.prevent.stop="toggle"
     >
-        <div class="relative w-full h-full overflow-hidden">
+        <div class="relative h-full w-full overflow-hidden">
             <div
-                class="aspect-square h-full transition-all inline-flex items-center justify-center border absolute"
+                class="absolute inline-flex aspect-square h-full items-center justify-center border transition-all"
                 :class="{
-                    'bg-primary-50 dark:bg-primary-500 border-primary-500 text-primary-500 dark:text-primary-200':
+                    'border-primary-500 bg-primary-50 text-primary-500 dark:bg-primary-500 dark:text-primary-200':
                         !variant || variant === 'primary',
 
-                    'bg-secondary-50 dark:bg-secondary-500 border-secondary-500 text-secondary-500 dark:text-secondary-200':
+                    'border-secondary-500 bg-secondary-50 text-secondary-500 dark:bg-secondary-500 dark:text-secondary-200':
                         variant === 'secondary',
-                    'bg-ai-50 dark:bg-ai-500 border-ai-500 text-ai-500 dark:text-ai-200':
+                    'border-ai-500 bg-ai-50 text-ai-500 dark:bg-ai-500 dark:text-ai-200':
                         variant === 'ai',
-                    'bg-red-50 dark:bg-red-500 border-red-500 text-red-500 dark:text-red-200':
+                    'border-red-500 bg-red-50 text-red-500 dark:bg-red-500 dark:text-red-200':
                         variant === 'error',
-                    'translate-x-0 left-0': !enabled,
-                    '-translate-x-full left-full': enabled,
+                    'left-0 translate-x-0': !enabled,
+                    'left-full -translate-x-full': enabled,
                     rounded,
                     'rounded-full': circle,
                 }"
