@@ -374,10 +374,10 @@
     })
 </script>
 <template>
-    <div class="md:grid grid-cols-4 pane sticky top-0">
+    <div class="pane sticky top-0 grid-cols-4 md:grid">
         <div class="p-2">
             <h2
-                class="font-medium pl-2 pb-2 border-b-2 box-primary text-lg label-primary"
+                class="box-primary label-primary border-b-2 pb-2 pl-2 text-lg font-medium"
             >
                 Power Plans: {{ plans.length }}
             </h2>
@@ -385,14 +385,14 @@
                 v-for="plan in plans"
                 :key="plan.name"
                 :label="plan.name"
-                class="border-b last:border-b-0 box-primary"
+                class="box-primary border-b last:border-b-0"
             >
                 <template #label>
-                    <h3 class="col-span-4 flex grow py-2 items-center">
-                        <span class="pl-2 font-medium label-primary">
+                    <h3 class="col-span-4 flex grow items-center py-2">
+                        <span class="label-primary pl-2 font-medium">
                             {{ plan.name }}
                         </span>
-                        <span class="font-normal ml-auto mr-2 text-sm"
+                        <span class="ml-auto mr-2 text-sm font-normal"
                             >Est:
                             {{
                                 formatCurrency(
@@ -413,7 +413,7 @@
                     </h3>
                 </template>
                 <div
-                    class="grid grid-cols-[3fr_1fr] text-sm gap-1 p-2 border-y box-secondary items-center w-full pl-4"
+                    class="box-secondary grid w-full grid-cols-[3fr_1fr] items-center gap-1 border-y p-2 pl-4 text-sm"
                 >
                     <div>Daily Charge:</div>
                     <div class="text-right">
@@ -436,8 +436,8 @@
                         {{ formatCurrency(plan.weekendOffPeakRate) }}
                     </div>
                 </div>
-                <div class="col-span-3 text-xs pl-4 pb-4">
-                    <h3 class="py-2 label-primary font-semibold">
+                <div class="col-span-3 pb-4 pl-4 text-xs">
+                    <h3 class="label-primary py-2 font-semibold">
                         Off-Peak Hours:
                         {{ plan.offPeakHours.length || '(None)' }}
                     </h3>
@@ -445,14 +445,14 @@
                         <span
                             v-for="hour in plan.offPeakHours"
                             :key="`off-peak-hour-${plan.name}-${hour}`"
-                            class="px-2 py-1 rounded-full pane-secondary"
+                            class="pane-secondary rounded-full px-2 py-1"
                             >{{ hour % 12 || 12 }}:00{{
                                 hour < 12 ? 'am' : 'pm'
                             }}</span
                         >
                     </div>
                 </div>
-                <div class="py-2 text-right border-y box-secondary">
+                <div class="box-secondary border-y py-2 text-right">
                     <ButtonsIcon
                         :icon="mdiPencil"
                         class="mr-2"
@@ -470,22 +470,22 @@
                 </div>
             </UiControlsAccordion>
             <div
-                class="border box-warning my-4 pane-warning rounded text-sm md:p-4 p-1"
+                class="box-warning pane-warning my-4 rounded border p-1 text-sm md:p-4"
             >
                 Please note that this is an estimation tool only. The default
                 plans are for reference and may not reflect actual rates. Please
                 adjust the plans and usage profiles to match your specific
                 situation for more accurate estimations.
             </div>
-            <div class="text-right pt-4">
+            <div class="pt-4 text-right">
                 <ButtonsBase variant="primary" type="submit" @click="addPlan"
                     >Add Plan</ButtonsBase
                 >
             </div>
         </div>
         <div class="col-span-3 p-2">
-            <div class="box-primary border rounded">
-                <div class="pane-primary pl-2 py-2 rounded">
+            <div class="box-primary rounded border">
+                <div class="pane-primary rounded py-2 pl-2">
                     Usage profile - please adjust accordingly to your power
                     routine
                     <ButtonsIcon
@@ -495,14 +495,14 @@
                         @click="usageModalOpen = true"
                     />
                 </div>
-                <div class="md:p-4 p-1 w-full h-32 min-h-[25dvh]">
-                    <canvas ref="usageCanvasRef" class="w-full h-full"></canvas>
+                <div class="h-32 min-h-[25dvh] w-full p-1 md:p-4">
+                    <canvas ref="usageCanvasRef" class="h-full w-full"></canvas>
                 </div>
             </div>
-            <h2 class="label-primary text-center text-xl py-2 mt-4">
+            <h2 class="label-primary mt-4 py-2 text-center text-xl">
                 Estimated Cost
             </h2>
-            <div class="lg:px-8 md:px-4 py-2 rounded w-full h-[50dvh]">
+            <div class="h-[50dvh] w-full rounded py-2 md:px-4 lg:px-8">
                 <canvas id="usage-chart" ref="canvasRef"></canvas>
             </div>
         </div>
@@ -520,10 +520,11 @@
             <OverlaysDialog
                 v-model="planModelOpen"
                 :title="editingPlan ? 'Edit Plan' : 'Add Plan'"
+                class="z-20"
             >
                 <PowerEstimatorPlanForm
                     id="plan-form"
-                    class="max-w-[800px] max-h-full md:max-h-[80dvh] overflow-y-auto px-2"
+                    class="max-h-full max-w-[800px] overflow-y-auto px-2 md:max-h-[80dvh]"
                     :model-value="editingPlan"
                     @update:model-value="onNewPlan"
                 />

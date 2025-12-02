@@ -15,5 +15,8 @@
     "tabWidth": 4,
     "trailingComma": "all",
     "useTabs": false,
-    "vueIndentScriptAndStyle": true
+    "vueIndentScriptAndStyle": true,
+    "plugins": [
+        "prettier-plugin-tailwindcss"
+    ]
 }

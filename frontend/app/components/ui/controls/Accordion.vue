@@ -15,7 +15,7 @@
 <template>
     <div>
         <div
-            class="flex items-center justify-start cursor-pointer"
+            class="flex cursor-pointer items-center justify-start"
             :class="headerClass"
             @click="expanded = !expanded"
         >

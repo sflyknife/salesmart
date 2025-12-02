@@ -26,11 +26,11 @@
             :value="value"
             type="checkbox"
             :name="name"
-            class="invisible absolute pointer-events-none"
+            class="pointer-events-none invisible absolute"
             @mousedown.prevent.stop
         />
         <SvgIcon
-            class="inline-block leading-none w-6 h-6"
+            class="inline-block h-6 w-6 leading-none"
             :icon="checked ? mdiCheckboxMarkedOutline : mdiCheckboxBlankOutline"
         />
         <slot />

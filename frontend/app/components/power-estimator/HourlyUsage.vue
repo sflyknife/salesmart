@@ -17,12 +17,12 @@
 <template>
     <div>
         <div
-            class="pane-secondary px-2 rounded-t box-secondary border border-b-0 py-1"
+            class="pane-secondary box-secondary rounded-t border border-b-0 px-2 py-1"
         >
             {{ label }}
         </div>
         <div
-            class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-x-4 items-center box-secondary border border-t-0 p-2 rounded-b"
+            class="box-secondary grid grid-cols-2 items-center gap-x-4 rounded-b border border-t-0 p-2 md:grid-cols-4 lg:grid-cols-6"
         >
             <div
                 v-for="(val, h) of usage"
