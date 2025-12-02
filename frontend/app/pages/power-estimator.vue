@@ -358,10 +358,15 @@
         planModelOpen.value = true
     }
 
-    const formatCurrency = (value: number) => {
+    const formatCurrency = (
+        value: number,
+        maximumFractionDigits: number = 4,
+    ) => {
         return new Intl.NumberFormat('en-NZ', {
             style: 'currency',
             currency: 'NZD',
+            maximumFractionDigits,
+            minimumFractionDigits: maximumFractionDigits,
         }).format(value)
     }
     const redraw = () => {
@@ -400,6 +405,7 @@
                                         (entry) =>
                                             entry.plan.name === plan.name,
                                     )?.totalCost || 0,
+                                    2,
                                 )
                             }}/mo
                         </span>
