@@ -16,7 +16,7 @@
 <template>
     <OverlaysModal :open="open">
         <div
-            class="p-4 rounded-lg min-w-80 w-fit shadow-lg shadow-secondary-700/30"
+            class="p-2 md:p-4 rounded-lg min-w-80 w-fit shadow-lg shadow-secondary-700/30"
             :class="{
                 pane: !variant,
                 'pane-primary': variant === 'primary',
@@ -28,7 +28,7 @@
         >
             <slot name="header">
                 <h2
-                    class="text-xl font-bold mb-4 flex justify-between items-center"
+                    class="p-2 md:p-0 text-xl font-bold mb-2 md:mb-4 flex justify-between items-center"
                 >
                     <span>
                         {{ title }}
