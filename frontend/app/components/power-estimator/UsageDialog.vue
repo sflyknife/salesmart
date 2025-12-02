@@ -1,0 +1,94 @@
+<script setup lang="ts">
+    import type { DailyUsage } from '~/types/powerEstimator'
+
+    const dailyUsages = defineModel<DailyUsage[]>({
+        required: true,
+    })
+
+    const simpleView = ref(false)
+    const draftUsages = ref([...dailyUsages.value])
+
+    const open = defineModel<boolean>('open', {
+        default: false,
+    })
+    const onSubmit = () => {
+        // Emit updated usages
+        if (simpleView.value) {
+            // Update all weekdays
+            const weekdayUsage = draftUsages.value[0]!
+            const weekendUsage = draftUsages.value[5]!
+            draftUsages.value = draftUsages.value.map((u, i) => {
+                if (i < 5) {
+                    return {
+                        ...u,
+                        hourlyUsage: {
+                            ...weekdayUsage.hourlyUsage,
+                        },
+                    }
+                }
+                return {
+                    ...weekendUsage,
+                    hourlyUsage: {
+                        ...weekendUsage.hourlyUsage,
+                    },
+                }
+            })
+        }
+        dailyUsages.value = [...draftUsages.value]
+        open.value = false
+    }
+    watch(dailyUsages, (newVal) => {
+        draftUsages.value = [...newVal]
+    })
+</script>
+<template>
+    <OverlaysDialog v-model="open" title="Update usage" class="z-50" closable>
+        <form
+            id="usage-form"
+            class="w-full md:w-[80vw] max-h-[calc(90dvh-40px)] md:max-h-[80dvh] overflow-y-auto px-1 md:px-4"
+            @submit.prevent="onSubmit"
+        >
+            <div>
+                <ButtonsToggle v-model="simpleView" rounded /> Weekdays/Weekends
+                only
+            </div>
+            <template v-if="simpleView">
+                <PowerEstimatorHourlyUsage
+                    :key="draftUsages[0]!.day"
+                    v-model="draftUsages[0]!.hourlyUsage"
+                    class="md:mb-2 p-1 md:p-2 box-secondary"
+                    label="Weekdays"
+                />
+                <PowerEstimatorHourlyUsage
+                    :key="draftUsages[5]!.day"
+                    v-model="draftUsages[5]!.hourlyUsage"
+                    class="md:mb-2 p-1 md:p-2 box-secondary"
+                    label="Weekends"
+                />
+            </template>
+            <template v-else>
+                <PowerEstimatorHourlyUsage
+                    v-for="d in draftUsages"
+                    :key="d.day"
+                    v-model="d.hourlyUsage"
+                    class="md:mb-2 p-1 md:p-2 box-secondary"
+                    :label="d.day"
+                />
+            </template>
+        </form>
+        <template #buttons>
+            <div class="pt-4">
+                <ButtonsBase
+                    variant="secondary"
+                    class="mr-2"
+                    @click="open = false"
+                    >Cancel</ButtonsBase
+                >
+
+                <ButtonsBase variant="primary" type="submit" form="usage-form"
+                    >Update</ButtonsBase
+                >
+            </div>
+        </template>
+    </OverlaysDialog>
+</template>

@@ -10,16 +10,19 @@
         circle?: boolean
         iconOff?: string
         iconOn?: string
+        name?: string
+        value?: string | number
     }>()
     const enabled = defineModel<boolean>()
     const toggle = () => {
         if (props.disabled) return
         enabled.value = !enabled.value
+        console.log('toggle??')
     }
 </script>
 <template>
     <div
-        class="inline-block align-middle ring-1 transition-colors p-[1px] group"
+        class="inline-block align-middle ring-1 transition-colors p-[1px] group m-[1px]"
         :class="{
             'w-12 h-6': size === 'sm',
             'w-16 h-8': size === 'md' || !size,
@@ -41,42 +44,52 @@
             rounded,
             'rounded-full': circle,
         }"
-        @click="toggle"
+        @click.prevent.stop="toggle"
     >
-        <div
-            class="aspect-square h-full transition-all inline-flex items-center justify-center border"
-            :class="{
-                'bg-primary-50 dark:bg-primary-500 border-primary-500 text-primary-500 dark:text-primary-200':
-                    !variant || variant === 'primary',
-
-                'bg-secondary-50 dark:bg-secondary-500 border-secondary-500 text-secondary-500 dark:text-secondary-200':
-                    variant === 'secondary',
-                'bg-ai-50 dark:bg-ai-500 border-ai-500 text-ai-500 dark:text-ai-200':
-                    variant === 'ai',
-                'bg-red-50 dark:bg-red-500 border-red-500 text-red-500 dark:text-red-200':
-                    variant === 'error',
-                'translate-x-0': !enabled,
-                'translate-x-full ml-[2px]': enabled,
-                rounded,
-                'rounded-full': circle,
-            }"
-        >
-            <SvgIcon
-                :icon="
-                    loading
-                        ? mdiLoading
-                        : (enabled ? iconOn : iconOff) || mdiCheckCircle
-                "
-                class="transition-opacity"
+        <div class="relative w-full h-full overflow-hidden">
+            <div
+                class="aspect-square h-full transition-all inline-flex items-center justify-center border absolute"
                 :class="{
-                    'opacity-0': !enabled && !loading && !iconOff,
-                    'opacity-100': enabled || loading || iconOff,
-                    'animate-spin': loading,
+                    'bg-primary-50 dark:bg-primary-500 border-primary-500 text-primary-500 dark:text-primary-200':
+                        !variant || variant === 'primary',
+
+                    'bg-secondary-50 dark:bg-secondary-500 border-secondary-500 text-secondary-500 dark:text-secondary-200':
+                        variant === 'secondary',
+                    'bg-ai-50 dark:bg-ai-500 border-ai-500 text-ai-500 dark:text-ai-200':
+                        variant === 'ai',
+                    'bg-red-50 dark:bg-red-500 border-red-500 text-red-500 dark:text-red-200':
+                        variant === 'error',
+                    'translate-x-0 left-0': !enabled,
+                    '-translate-x-full left-full': enabled,
+                    rounded,
+                    'rounded-full': circle,
                 }"
-            />
+            >
+                <SvgIcon
+                    size="height"
+                    :icon="
+                        loading
+                            ? mdiLoading
+                            : (enabled ? iconOn : iconOff) || mdiCheckCircle
+                    "
+                    class="transition-opacity"
+                    :class="{
+                        'opacity-0': !enabled && !loading && !iconOff,
+                        'opacity-100': enabled || loading || iconOff,
+                        'animate-spin': loading,
+                    }"
+                />
+            </div>
         </div>
         <WidgetsTooltip position="bottom" :variant="variant">
             {{ enabled ? 'Enabled' : 'Disabled' }}
         </WidgetsTooltip>
+        <input
+            type="checkbox"
+            class="hidden"
+            :checked="enabled"
+            :name="name"
+            :value="String(value)"
+        />
     </div>
 </template>

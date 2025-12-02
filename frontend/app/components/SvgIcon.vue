@@ -1,7 +1,7 @@
 <script setup lang="ts">
     defineProps<{
         icon: string
-        size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'fit'
+        size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'fit' | 'height'
     }>()
 </script>
 <template>
@@ -14,6 +14,7 @@
             'w-8 h-8': size === 'lg',
             'w-10 h-10': size === 'xl',
             'w-[1.2em] h-[1.2em]': size === 'fit',
+            'w-auto h-full': size === 'height',
             'leading-none': true,
         }"
     >
