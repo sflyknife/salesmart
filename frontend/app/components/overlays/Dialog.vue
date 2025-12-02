@@ -1,8 +1,11 @@
 <script setup lang="ts">
+    import { mdiClose } from '@mdi/js'
+
     defineProps<{
         title: string
         message?: string
         variant?: 'primary' | 'secondary' | 'ai'
+        closable?: boolean
     }>()
 
     const open = defineModel<boolean>({ default: false })
@@ -19,12 +22,25 @@
                 'pane-primary': variant === 'primary',
                 'pane-secondary': variant === 'secondary',
                 'pane-ai': variant === 'ai',
+                relative: closable,
             }"
             @click.stop
         >
             <slot name="header">
-                <h2 class="text-xl font-bold mb-4">
-                    {{ title }}
+                <h2
+                    class="text-xl font-bold mb-4 flex justify-between items-center"
+                >
+                    <span>
+                        {{ title }}
+                    </span>
+                    <span>
+                        <SvgIcon
+                            v-if="closable"
+                            class="absolute top-2 right-2 block hover:text-primary-500 cursor-pointer"
+                            :icon="mdiClose"
+                            @click="close"
+                        />
+                    </span>
                 </h2>
             </slot>
             <slot>

@@ -18,7 +18,7 @@
             'label-ai': variant === 'ai',
             'label-error': variant === 'error',
         }"
-        @click="checked = !checked"
+        @click.prevent.stop="checked = !checked"
     >
         <input
             :id="id"
