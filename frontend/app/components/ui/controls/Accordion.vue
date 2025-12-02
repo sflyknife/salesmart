@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { mdiChevronDown } from '@mdi/js'
+    import { mdiChevronLeft } from '@mdi/js'
 
     const props = defineProps<{
         label: string
@@ -15,20 +15,20 @@
 <template>
     <div>
         <div
-            class="flex items-center justify-between cursor-pointer"
+            class="flex items-center justify-start cursor-pointer"
             :class="headerClass"
             @click="expanded = !expanded"
         >
             <slot name="label" :label="label" :expanded="expanded">
-                <div class="flex-grow">
+                <div class="mr-1">
                     {{ label }}
                 </div>
             </slot>
             <slot name="toggle" :label="label" :expanded="expanded">
                 <SvgIcon
-                    :icon="mdiChevronDown"
+                    :icon="mdiChevronLeft"
                     class="transition-transform duration-300"
-                    :class="{ 'rotate-180': expanded }"
+                    :class="{ '-rotate-90': expanded }"
                 />
             </slot>
         </div>
@@ -40,7 +40,7 @@
             }"
         >
             <div
-                class="min-h-0 grid gap-4"
+                class="min-h-0"
                 :class="[
                     expanded
                         ? ['visible', contentClass].filter(Boolean).join(' ')
