@@ -3,7 +3,7 @@
     import { Chart, registerables } from 'chart.js'
     import type { DailyUsage, DayName, Plan } from '~/types/powerEstimator'
 
-    const plans = ref<Plan[]>([
+    const plans = useLocalStorage<Plan[]>('power-estimator-plans', [
         {
             name: 'Meridian Energy',
             dailyCharge: 1.725,
@@ -52,7 +52,12 @@
         shouldRedraw: false,
     })
 
-    const dailyUsages = ref<DailyUsage[]>(
+    useHead({
+        title: 'Power Estimator',
+    })
+
+    const dailyUsages = useLocalStorage<DailyUsage[]>(
+        'power-estimator-daily-usages',
         Array.from({ length: 7 }, (_, i) => {
             const day = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][
                 i
@@ -369,8 +374,13 @@
     })
 </script>
 <template>
-    <div class="grid grid-cols-4">
-        <div>
+    <div class="grid grid-cols-4 pane sticky top-0">
+        <div class="p-2">
+            <h2
+                class="font-medium pl-2 pb-2 border-b-2 box-primary text-lg label-primary"
+            >
+                Power Plans: {{ plans.length }}
+            </h2>
             <UiControlsAccordion
                 v-for="plan in plans"
                 :key="plan.name"
@@ -379,7 +389,7 @@
             >
                 <template #label>
                     <h3 class="col-span-4 flex grow py-2 items-center">
-                        <span class="pl-4 font-medium label-primary">
+                        <span class="pl-2 font-medium label-primary">
                             {{ plan.name }}
                         </span>
                         <span class="font-normal ml-auto mr-2 text-sm"
@@ -403,26 +413,26 @@
                     </h3>
                 </template>
                 <div
-                    class="grid grid-cols-[3fr_1fr] text-sm gap-1 p-2 border-y items-center w-full pl-4"
+                    class="grid grid-cols-[3fr_1fr] text-sm gap-1 p-2 border-y box-secondary items-center w-full pl-4"
                 >
                     <div>Daily Charge:</div>
-                    <div>
+                    <div class="text-right">
                         {{ formatCurrency(plan.dailyCharge) }}
                     </div>
                     <div>Peak Rate:</div>
-                    <div>
+                    <div class="text-right">
                         {{ formatCurrency(plan.peakRate) }}
                     </div>
                     <div>Off-Peak Rate:</div>
-                    <div>
+                    <div class="text-right">
                         {{ formatCurrency(plan.offPeakRate) }}
                     </div>
                     <div>Weekend Peak Rate:</div>
-                    <div>
+                    <div class="text-right">
                         {{ formatCurrency(plan.weekendPeakRate) }}
                     </div>
                     <div>Weekend Off-Peak Rate:</div>
-                    <div>
+                    <div class="text-right">
                         {{ formatCurrency(plan.weekendOffPeakRate) }}
                     </div>
                 </div>
@@ -435,14 +445,14 @@
                         <span
                             v-for="hour in plan.offPeakHours"
                             :key="`off-peak-hour-${plan.name}-${hour}`"
-                            class="px-2 py-1 bg-secondary-100 rounded-full text-secondary-800"
+                            class="px-2 py-1 rounded-full pane-secondary"
                             >{{ hour % 12 || 12 }}:00{{
                                 hour < 12 ? 'am' : 'pm'
                             }}</span
                         >
                     </div>
                 </div>
-                <div class="py-2 text-right border-t">
+                <div class="py-2 text-right border-y box-secondary">
                     <ButtonsIcon
                         :icon="mdiPencil"
                         class="mr-2"
@@ -459,6 +469,14 @@
                     />
                 </div>
             </UiControlsAccordion>
+            <div
+                class="border box-warning my-4 pane-warning rounded text-sm p-4"
+            >
+                Please note that this is an estimation tool only. The default
+                plans are for reference and may not reflect actual rates. Please
+                adjust the plans and usage profiles to match your specific
+                situation for more accurate estimations.
+            </div>
             <div class="text-right pt-4">
                 <ButtonsBase variant="primary" type="submit" @click="addPlan"
                     >Add Plan</ButtonsBase
@@ -467,8 +485,9 @@
         </div>
         <div class="col-span-3 p-2">
             <div class="box-primary border rounded">
-                <div class="pane-primary pl-2 py-1 rounded">
-                    Usage preferences
+                <div class="pane-primary pl-2 py-2 rounded">
+                    Usage profile - please adjust accordingly to your power
+                    routine
                     <ButtonsIcon
                         :icon="mdiPencil"
                         size="sm"
@@ -476,14 +495,14 @@
                         @click="usageModalOpen = true"
                     />
                 </div>
-                <div class="p-4 w-full h-32 min-h-[30dvh]">
+                <div class="p-4 w-full h-32 min-h-[25dvh]">
                     <canvas ref="usageCanvasRef" class="w-full h-full"></canvas>
                 </div>
             </div>
             <h2 class="label-primary text-center text-xl py-2 mt-4">
                 Estimated Cost
             </h2>
-            <div class="px-8 py-2 rounded aspect-video w-full">
+            <div class="px-8 py-2 rounded w-full h-[50dvh]">
                 <canvas id="usage-chart" ref="canvasRef"></canvas>
             </div>
         </div>

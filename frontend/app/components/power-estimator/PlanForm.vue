@@ -24,9 +24,9 @@
     }
 </script>
 <template>
-    <form name="power-plan-form" @submit.prevent="onSubmit">
+    <form name="power-plan-form" class="text-sm" @submit.prevent="onSubmit">
         <div
-            class="grid grid-cols-[1fr_2fr_1fr_2fr] gap-4 py-4 mb-2 border-y items-center w-full"
+            class="grid grid-cols-[1fr_2fr_1fr_2fr] gap-4 py-4 mb-2 border-y box-secondary items-center w-full"
         >
             <label class="block">Plan Name:</label>
             <ControlsInput v-model="draft.name" type="text" class="" required />
