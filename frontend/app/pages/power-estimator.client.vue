@@ -1,6 +1,7 @@
 <script setup lang="ts">
     import { mdiPencil, mdiTrashCanOutline } from '@mdi/js'
     import { Chart, registerables } from 'chart.js'
+    import type { EChartsOption } from 'echarts'
     import type { DailyUsage, DayName, Plan } from '~/types/powerEstimator'
 
     const plans = useLocalStorage<Plan[]>('power-estimator-plans', [
@@ -35,22 +36,9 @@
             visible: true,
         },
     ])
-    const canvasRef = ref<HTMLCanvasElement | null>(null)
-    const chartRef = ref<Chart | null>(null)
-    const usageCanvasRef = ref<HTMLCanvasElement | null>(null)
-    const usageChartRef = ref<Chart | null>(null)
     const usageModalOpen = ref(false)
     const planModelOpen = ref(false)
     const editingPlan = ref<Plan | null>(null)
-    const canvasStatus = ref({
-        drawing: false,
-        shouldRedraw: false,
-    })
-
-    const usageChartStatus = ref({
-        drawing: false,
-        shouldRedraw: false,
-    })
 
     useHead({
         title: 'Power Estimator',
@@ -159,121 +147,111 @@
     }
 
     Chart.register(...registerables)
-    const drawChart = () => {
-        if (canvasStatus.value.drawing) {
-            canvasStatus.value.shouldRedraw = true
-            return
-        }
-        canvasStatus.value.drawing = true
-        canvasStatus.value.shouldRedraw = false
-
-        if (!canvasRef.value) return
-        if (chartRef.value) {
-            chartRef.value.destroy()
-        }
-        const ctx = canvasRef.value.getContext('2d')
-        if (!ctx) return
-
+    const usageChartOption = computed(() => {
         const labels = costMatrix.value.map((entry) => entry.plan.name)
-        chartRef.value = new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels,
-                datasets: [
-                    // Stack peak and off-peak as one bar
-                    {
-                        label: 'Fixed Charge ($)',
-                        data: costMatrix.value.map((entry) =>
-                            parseFloat(entry.fixedCost.toFixed(2)),
-                        ),
-                        stack: 'Stack 0',
-                    },
-                    {
-                        label: 'Peak Cost ($)',
-                        data: costMatrix.value.map((entry) =>
-                            parseFloat(entry.peakCost.toFixed(2)),
-                        ),
-                        stack: 'Stack 0',
-                    },
-                    {
-                        label: 'Off-Peak Cost ($)',
-                        data: costMatrix.value.map((entry) =>
-                            parseFloat(entry.offPeakCost.toFixed(2)),
-                        ),
-                        stack: 'Stack 0',
-                    },
-                    {
-                        label: 'Peak Usage (kWh)',
-                        data: costMatrix.value.map((entry) =>
-                            parseFloat(entry.peakUsage.toFixed(2)),
-                        ),
-                        yAxisID: 'y1',
-                        stack: 'Stack 1',
-                    },
-                    {
-                        label: 'Off-Peak Usage (kWh)',
-                        data: costMatrix.value.map((entry) =>
-                            parseFloat(
-                                (entry.totalUsage - entry.peakUsage).toFixed(2),
-                            ),
-                        ),
-                        yAxisID: 'y1',
-                        stack: 'Stack 1',
-                    },
-                ],
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            callback: (value) =>
-                                new Intl.NumberFormat('en-NZ', {
-                                    style: 'currency',
-                                    currency: 'NZD',
-                                }).format(Number(value)),
-                        },
-                    },
-                    y1: {
-                        beginAtZero: true,
-                        position: 'right',
-                        grid: {
-                            drawOnChartArea: false,
-                        },
-                        ticks: {
-                            callback: (value) => `${value} kWh`,
-                        },
-                    },
-                },
-                animation: {
-                    onComplete: () => {
-                        canvasStatus.value.drawing = false
-                        if (canvasStatus.value.shouldRedraw) {
-                            drawChart()
-                        }
-                    },
+        const options: EChartsOption = {
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'shadow',
                 },
             },
-        })
-    }
-    const drawUsageChart = () => {
-        if (usageChartStatus.value.drawing) {
-            usageChartStatus.value.shouldRedraw = true
-            return
-        }
-        usageChartStatus.value.drawing = true
-        usageChartStatus.value.shouldRedraw = false
+            legend: {
+                top: 0,
+            },
+            grid: {
+                left: 8,
+                right: 8,
+                top: 32,
+                bottom: 8,
+                containLabel: true,
+            },
+            // Horizontal bars: value axis on x, categories on y (like indexAxis: 'y')
+            xAxis: [
+                {
+                    type: 'value',
+                    name: 'Cost ($)',
+                    nameLocation: 'end',
+                    axisLabel: {
+                        formatter: (value: number) =>
+                            new Intl.NumberFormat('en-NZ', {
+                                style: 'currency',
+                                currency: 'NZD',
+                            }).format(value),
+                    },
+                },
+                {
+                    type: 'value',
+                    name: 'Usage (kWh)',
+                    nameLocation: 'end',
+                    position: 'top', // roughly analogous to a second axis on the opposite side
+                    axisLabel: {
+                        formatter: (value: number) => `${value} kWh`,
+                    },
+                    // don't draw grid lines from this axis, similar to drawOnChartArea: false
+                    splitLine: { show: false },
+                },
+            ],
+            yAxis: {
+                type: 'category',
+                data: labels,
+            },
+            series: [
+                // Cost: cost series (on xAxis 0)
+                {
+                    name: 'Fixed Charge ($)',
+                    type: 'bar',
+                    stack: 'Cost',
+                    xAxisIndex: 0,
+                    data: costMatrix.value.map((entry) =>
+                        Number(entry.fixedCost.toFixed(2)),
+                    ),
+                    // Rough analogue to barPercentage/categoryPercentage:
+                    // (shared across series in ECharts)
+                },
+                {
+                    name: 'Peak Cost ($)',
+                    type: 'bar',
+                    stack: 'Cost',
+                    xAxisIndex: 0,
+                    data: costMatrix.value.map((entry) =>
+                        Number(entry.peakCost.toFixed(2)),
+                    ),
+                },
+                {
+                    name: 'Off-Peak Cost ($)',
+                    type: 'bar',
+                    stack: 'Cost',
+                    xAxisIndex: 0,
+                    data: costMatrix.value.map((entry) =>
+                        Number(entry.offPeakCost.toFixed(2)),
+                    ),
+                },
 
-        if (!usageCanvasRef.value) return
-        if (usageChartRef.value) {
-            usageChartRef.value.destroy()
+                // Usage kw.h: usage series (on xAxis 1)
+                {
+                    name: 'Peak Usage (kWh)',
+                    type: 'bar',
+                    stack: 'Usage kw.h',
+                    xAxisIndex: 1, // equivalent to yAxisID: 'y1' using second value axis
+                    data: costMatrix.value.map((entry) =>
+                        Number(entry.peakUsage.toFixed(2)),
+                    ),
+                },
+                {
+                    name: 'Off-Peak Usage (kWh)',
+                    type: 'bar',
+                    stack: 'Usage kw.h',
+                    xAxisIndex: 1,
+                    data: costMatrix.value.map((entry) =>
+                        Number((entry.totalUsage - entry.peakUsage).toFixed(2)),
+                    ),
+                },
+            ],
         }
-
-        const ctx = usageCanvasRef.value.getContext('2d')
-        if (!ctx) return
-        // smooth line chart of each day,
+        return options
+    })
+    const consumptionChartOption = computed(() => {
         const labels = Array.from({ length: 24 }, (_, i) => `${i}:00`)
         const datasets = dailyUsages.value.map((d) => ({
             label: d.day,
@@ -281,49 +259,59 @@
             fill: false,
             tension: 0.4,
         }))
-        usageChartRef.value = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels,
-                datasets,
+        const option: EChartsOption = {
+            // ECharts is responsive by default; sizing is controlled by the container
+            grid: {
+                containLabel: true,
             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        max:
-                            Object.values(
-                                datasets
-                                    .map((d) => Object.values(d.data))
-                                    .flat(),
-                            ).reduce((a, b) => (b > a ? b : a)) * 1.25,
-                        ticks: {
-                            display: false,
-                        },
-                    },
+
+            xAxis: {
+                type: 'category',
+                data: labels,
+            },
+
+            yAxis: {
+                type: 'value',
+                min: 0,
+                // similar to your Chart.js max = globalMax * 1.25
+                max: function (value) {
+                    return value.max * 1.25
                 },
-                plugins: {
-                    tooltip: {
-                        callbacks: {
-                            label: function (tooltipItem) {
-                                return `${tooltipItem.dataset.label}: ${tooltipItem.parsed.y} kWh`
-                            },
-                        },
-                    },
-                },
-                animation: {
-                    onComplete: () => {
-                        usageChartStatus.value.drawing = false
-                        if (usageChartStatus.value.shouldRedraw) {
-                            drawUsageChart()
-                        }
-                    },
+                axisLabel: {
+                    show: false, // ticks.display = false
                 },
             },
-        })
-    }
+
+            tooltip: {
+                trigger: 'axis',
+                // similar to tooltip.callbacks.label
+                formatter: function (params) {
+                    // params is an array when trigger: 'axis'
+                    if (Array.isArray(params)) {
+                        return params
+                            .map((p) => `${p.seriesName}: ${p.value} kWh`)
+                            .join('<br/>')
+                    }
+                    // fallback for trigger: 'item'
+                    return `${params.seriesName}: ${params.value} kWh`
+                },
+            },
+
+            series: datasets.map((ds) => ({
+                name: ds.label, // dataset.label
+                type: 'line',
+                data: ds.data, // dataset.data
+                // you can map more styling from ds if needed (color, lineStyle, etc.)
+            })),
+
+            // animation config (timing is up to you)
+            animation: true,
+        }
+
+        return option
+    })
+    const drawChart = () => {}
+    const drawUsageChart = () => {}
     const onNewPlan = (plan: Plan | null) => {
         if (!plan) {
             planModelOpen.value = false
@@ -502,14 +490,26 @@
                     />
                 </div>
                 <div class="h-32 min-h-[25dvh] w-full p-1 md:p-4">
-                    <canvas ref="usageCanvasRef" class="h-full w-full"></canvas>
+                    <!-- <canvas ref="usageCanvasRef" class="h-full w-full"></canvas> -->
+                    <UiChartsApacheEchart
+                        :option="consumptionChartOption"
+                        class="h-full w-full"
+                    />
                 </div>
             </div>
             <h2 class="label-primary mt-4 py-2 text-center text-xl">
                 Estimated Cost
             </h2>
-            <div class="h-[50dvh] w-full rounded py-2 md:px-4 lg:px-8">
-                <canvas id="usage-chart" ref="canvasRef"></canvas>
+            <div class="relative h-[50dvh] w-full rounded py-2 md:px-4 lg:px-8">
+                <!-- <div
+                    id="usage-chart"
+                    ref="chartDivRef"
+                    class="h-full w-full"
+                ></div> -->
+                <UiChartsApacheEchart
+                    :option="usageChartOption"
+                    class="h-full w-full"
+                />
             </div>
         </div>
         <Teleport to="#teleports">

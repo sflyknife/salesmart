@@ -25,6 +25,7 @@
         "cookie-universal": "^2.2.2",
         "dayjs": "^1.11.12",
         "dotenv": "^16.4.5",
+        "echarts": "^6.0.0",
         "graphql": "^16.9.0",
         "graphql-tag": "^2.12.6",
         "pinia": "^3.0.2",
