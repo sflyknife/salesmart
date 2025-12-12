@@ -22,11 +22,11 @@
         <LayoutTabs v-model:active-tab="activeTab" :tabs="tabs">
             <template #tabs>
                 <div
-                    class="px-3 py-1.5 mr-1"
+                    class="mr-1 px-3 py-1.5"
                     :class="{
                         'pane-primary rounded-tl rounded-tr':
                             activeTab === 'common',
-                        'label-primary hover:bg-primary-50 dark:hover:bg-primary-800 transition-colors cursor-pointer rounded-t':
+                        'label-primary cursor-pointer rounded-t transition-colors hover:bg-primary-50 dark:hover:bg-primary-800':
                             activeTab !== 'common',
                     }"
                     @click="activeTab = 'common'"
@@ -38,10 +38,10 @@
                     Common Reports
                 </div>
                 <div
-                    class="px-3 py-1.5 mr-1"
+                    class="mr-1 px-3 py-1.5"
                     :class="{
                         'pane-ai rounded-tl rounded-tr': activeTab === 'ai',
-                        'label-ai hover:bg-ai-50 dark:hover:bg-ai-800 transition-colors cursor-pointer rounded-t':
+                        'label-ai cursor-pointer rounded-t transition-colors hover:bg-ai-50 dark:hover:bg-ai-800':
                             activeTab !== 'ai',
                     }"
                     @click="activeTab = 'ai'"

@@ -20,8 +20,8 @@
 </script>
 <template>
     <div>
-        <div class="p-4 w-full pane-primary rounded-b-lg rounded-tr-lg">
-            <div class="flex items-center space-x-4 w-fit">
+        <div class="pane-primary w-full rounded-b-lg rounded-tr-lg p-4">
+            <div class="flex w-fit items-center space-x-4">
                 <label>Start Date</label>
                 <ControlsInput v-model="startDate" type="date" />
                 <label>End Date</label>
@@ -33,7 +33,7 @@
             </div>
         </div>
         <div class="grid grid-cols-2 gap-8">
-            <h3 class="col-span-2 font-semibold label-primary py-4 text-xl">
+            <h3 class="label-primary col-span-2 py-4 text-xl font-semibold">
                 Customer Reports
             </h3>
             <CustomerReportsByOrders
@@ -44,7 +44,7 @@
                 :start="startTimeStamp"
                 :end="endTimeStamp"
             />
-            <h3 class="col-span-2 font-semibold label-primary py-4 text-xl">
+            <h3 class="label-primary col-span-2 py-4 text-xl font-semibold">
                 Sales Reports
             </h3>
             <AdminReportProducts

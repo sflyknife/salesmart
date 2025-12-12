@@ -1,11 +1,9 @@
 <script setup lang="ts">
-    import type { ChartConfiguration } from 'chart.js'
-    import { Chart, registerables } from 'chart.js'
     import dayjs from 'dayjs'
+    import type { EChartsOption } from 'echarts'
     import { computed } from 'vue'
     import { useAdminReportCustomersQuery } from '~~/graphql/queries/admin/report-customers.hook'
 
-    Chart.register(...registerables)
     const themeStore = useThemeStore()
     const props = defineProps<{
         start: number
@@ -17,7 +15,6 @@
         end: props.end,
         flag: 'by-qty',
     }))
-    const chartRef = ref<HTMLCanvasElement | null>(null)
 
     const { data, fetching } = useAdminReportCustomersQuery({
         variables: {
@@ -25,78 +22,47 @@
         },
         requestPolicy: 'cache-and-network',
     })
-
-    watch(
-        () => [data.value, chartRef.value, themeStore.isDarkModeOn],
-        (_, __, cleanup) => {
-            const chartData = data.value?.adminReportCustomers
-            if (!chartData || chartData.length === 0 || !chartRef.value) {
-                return
-            }
-            const ctx = chartRef.value.getContext('2d')
-            if (!ctx) {
-                return
-            }
-
-            const labels = chartData.map(
-                (item) => `${item.user.firstName} ${item.user.lastName}`,
-            )
-            const values = chartData.map((item) => item.value)
-            const color = themeStore.isDarkModeOn ? '#C7CBD2' : '393C3F'
-            const config: ChartConfiguration = {
-                type: 'bar',
-                data: {
-                    labels,
-                    datasets: [
-                        {
-                            label: 'Number of orders',
-                            data: values,
-                            backgroundColor: themeStore.isDarkModeOn
-                                ? 'rgba(54, 162, 235, 0.2)'
-                                : 'rgba(255, 99, 132, 0.2)',
-                            borderColor: themeStore.isDarkModeOn
-                                ? 'rgba(54, 162, 235, 1)'
-                                : 'rgba(255, 99, 132, 1)',
-                            borderWidth: 1,
-                        },
-                    ],
-                },
-                options: {
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                color,
-                            },
-                        },
-                        x: {
-                            ticks: {
-                                color,
-                            },
-                        },
-                    },
+    const echartOption = computed(() => {
+        // replace chartjs with echarts
+        const color = themeStore.isDarkModeOn ? '#C7CBD2' : '393C3F'
+        const option: EChartsOption = {
+            xAxis: {
+                type: 'category',
+                data: data.value?.adminReportCustomers.map(
+                    (item) => `${item.user.firstName} ${item.user.lastName}`,
+                ),
+                axisLabel: {
                     color,
                 },
-            }
-
-            const chart = new Chart(ctx, config)
-            cleanup(() => {
-                chart.destroy()
-            })
-        },
-
-        {
-            immediate: true,
-        },
-    )
+            },
+            yAxis: {
+                type: 'value',
+                axisLabel: {
+                    color,
+                },
+            },
+            series: [
+                {
+                    data: data.value?.adminReportCustomers.map(
+                        (item) => item.value,
+                    ),
+                    type: 'bar',
+                    itemStyle: {
+                        color: themeStore.isDarkModeOn ? '#36A2EB' : '#FF6384',
+                    },
+                },
+            ],
+        }
+        return option
+    })
 </script>
 <template>
     <div>
         <h3 class="label-primary">Customers by numbers of orders</h3>
-        <canvas
+        <UiChartsApacheEchart
             v-if="data?.adminReportCustomers?.length"
-            ref="chartRef"
-            class="w-full h-96"
+            :option="echartOption"
+            class="relative h-96 w-full"
         />
         <div v-else-if="fetching">Loading ...</div>
         <div v-else>
