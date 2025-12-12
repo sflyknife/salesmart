@@ -114,7 +114,7 @@
                         size="sm"
                         step="0.01"
                         min="0"
-                        class="w-32 rounded"
+                        class="w-16 rounded md:w-32"
                         rounded
                         required
                     />
@@ -125,7 +125,7 @@
                         size="sm"
                         step="0.01"
                         min="0"
-                        class="w-32 rounded"
+                        class="w-16 rounded md:w-32"
                         required
                     />
                     kWh
