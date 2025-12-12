@@ -1,6 +1,5 @@
 <script setup lang="ts">
     import { mdiPencil, mdiTrashCanOutline } from '@mdi/js'
-    import { Chart, registerables } from 'chart.js'
     import type { EChartsOption } from 'echarts'
     import type { DailyUsage, DayName, Plan } from '~/types/powerEstimator'
 
@@ -146,7 +145,6 @@
         redraw()
     }
 
-    Chart.register(...registerables)
     const usageChartOption = computed(() => {
         const labels = costMatrix.value.map((entry) => entry.plan.name)
         const options: EChartsOption = {
@@ -263,8 +261,14 @@
             // ECharts is responsive by default; sizing is controlled by the container
             grid: {
                 containLabel: true,
+                left: 8,
+                right: 8,
+                bottom: 8,
             },
 
+            legend: {
+                top: 0,
+            },
             xAxis: {
                 type: 'category',
                 data: labels,
@@ -277,35 +281,18 @@
                 max: function (value) {
                     return value.max * 1.25
                 },
-                axisLabel: {
-                    show: false, // ticks.display = false
-                },
-            },
-
-            tooltip: {
-                trigger: 'axis',
-                // similar to tooltip.callbacks.label
-                formatter: function (params) {
-                    // params is an array when trigger: 'axis'
-                    if (Array.isArray(params)) {
-                        return params
-                            .map((p) => `${p.seriesName}: ${p.value} kWh`)
-                            .join('<br/>')
-                    }
-                    // fallback for trigger: 'item'
-                    return `${params.seriesName}: ${params.value} kWh`
-                },
             },
 
             series: datasets.map((ds) => ({
                 name: ds.label, // dataset.label
                 type: 'line',
                 data: ds.data, // dataset.data
-                // you can map more styling from ds if needed (color, lineStyle, etc.)
+                smooth: true,
+                showSymbol: false,
+                label: {
+                    formatter: '{c} kWh',
+                },
             })),
-
-            // animation config (timing is up to you)
-            animation: true,
         }
 
         return option
