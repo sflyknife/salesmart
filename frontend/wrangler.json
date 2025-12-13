@@ -13,10 +13,7 @@
   "vars": {},
   "env": {
     "preview": {
-      "vars": {
-        "VITE_ASSET_URL": "https://static.shawn-huang.net/ss-staging",
-        "VITE_GRAPHQL_ENDPOINT": "https://api.shawn-huang.net/ss-staging/graphql"
-      }
+      "vars": {}
     }
   }
 }
