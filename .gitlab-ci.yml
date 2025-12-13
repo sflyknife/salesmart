@@ -196,6 +196,8 @@ dev_deploy_api:
 
 staging_frontend_deploy:
   stage: deploy
+  variables:
+    TIMEOUT_SECONDS: "1800"
   image: sflyknife/node-zip
   only:
     - main
