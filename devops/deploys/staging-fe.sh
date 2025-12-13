@@ -7,6 +7,7 @@ VITE_ASSET_URL='$VITE_ASSET_URL'
 VITE_STRIPE_PUBLIC_KEY='$VITE_STRIPE_PUBLIC_KEY'
 " > .env
 cat .env
-
-npx nuxi module add hub
-npx nuxthub deploy --env $NUXT_HUB_ENVIRONMENT
+pnpm nuxi build --preset=cloudflare-module
+pwd
+ls -al
+pnpm wrangler deploy --env=preview

@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "salesmart",
+  "main": "./.output/server/index.mjs",
+  "compatibility_date": "2025-12-10",
+  "assets": {
+    "directory": "./.output/public/",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {},
+  "env": {
+    "preview": {
+      "vars": {}
+    }
+  }
+}
