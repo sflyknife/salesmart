@@ -1,27 +1,27 @@
 ## Auto generated at 2024-07-26 23:14:24
 type Product {
-  id: Int!
-  title: String!
-  slug: String!
-  description: String!
-  metaDescription: String @rename(attribute: "meta_description")
-  price: Int!
-  salePrice: Int @rename(attribute: "sale_price")
-  onSale: Boolean! @rename(attribute: "on_sale")
-  liveAt: Timestamp @rename(attribute: "live_at")
+    id: Int!
+    title: String!
+    slug: String!
+    description: String!
+    metaDescription: String @rename(attribute: "meta_description")
+    price: Int!
+    salePrice: Int @rename(attribute: "sale_price")
+    onSale: Boolean! @rename(attribute: "on_sale")
+    liveAt: Timestamp @rename(attribute: "live_at")
 
-  categories: [Category!]!
-  primaryImage: Image
-  images: [Image!]
-  shippingMethods: [ShippingMethod!]
-  stocks: [ProductStock!]!
+    categories: [Category!]!
+    primaryImage: Image
+    images: [Image!]!
+    shippingMethods: [ShippingMethod!]
+    stocks: [ProductStock!]!
 
-  reviews: [ProductReview!]!
-    @hasMany(type: "PAGINATOR")
-    @orderBy(column: "created_at", direction: DESC)
+    reviews: [ProductReview!]!
+        @hasMany(type: "PAGINATOR")
+        @orderBy(column: "created_at", direction: DESC)
 
-  tags: [Tag!]!
+    tags: [Tag!]!
 
-  reviewSummary: ProductReviewSummary!
-    @field(resolver: "App\\GraphQL\\Types\\Product\\ReviewSummaryField")
+    reviewSummary: ProductReviewSummary!
+        @field(resolver: "App\\GraphQL\\Types\\Product\\ReviewSummaryField")
 }
