@@ -1,7 +1,7 @@
 ## Auto generated at 2024-07-26 23:14:24
 type Image {
     id: Int!
-    title: String!
+    title: String
     path: String!
     filename: String!
 }
