@@ -79,6 +79,18 @@ export default defineNuxtConfig({
         define: {
             __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: !isProd,
         },
+        optimizeDeps: {
+            include: [
+                '@mdi/js',
+                '@urql/exchange-auth',
+                '@urql/exchange-graphcache',
+                '@urql/exchange-graphcache/default-storage',
+                'cookie-universal', // CJS
+                'dayjs', // CJS
+                'dayjs/plugin/localizedFormat.js', // CJS
+                'graphql-tag',
+            ],
+        },
     },
     sourcemap: {
         server: !isProd,
