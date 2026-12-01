@@ -9,7 +9,8 @@ The frontend is Sale Smart's web storefront and administration dashboard. Custom
 - URQL and Graphcache for GraphQL requests, authentication exchanges, and caching.
 - GraphQL Code Generator for API types and Vue query/mutation hooks.
 - Stripe.js for card payments, Apache ECharts for charts, and Day.js for dates.
-- pnpm for dependencies and scripts, with ESLint and Prettier for code quality.
+- pnpm for dependencies and scripts, ESLint for Vue and TypeScript checks, and Prettier with Tailwind CSS class sorting for formatting.
+- Husky and lint-staged for pre-commit checks, with shared editor settings from EditorConfig.
 
 The API is maintained in the [backend](../backend/README.md). Source paths below are relative to the repository root:
 
@@ -134,10 +135,17 @@ Provide the frontend's [environment settings](#configure-the-environment) in CI/
 
 ## Code quality
 
-After installing dependencies, run ESLint from `frontend/`:
+ESLint uses Nuxt's configuration plus project rules for unused imports and variables, Vue attribute ordering, and Prettier formatting. Its configuration is [frontend/eslint.config.mjs](eslint.config.mjs); generated TypeScript files under `frontend/graphql/` are ignored.
+
+Prettier settings live in [frontend/.prettierrc](.prettierrc), including the plugin that sorts Tailwind CSS classes. Editor whitespace and line endings follow the repository's [.editorconfig](../.editorconfig).
+
+After installing dependencies, run these checks from `frontend/`:
 
 ```bash
 pnpm exec eslint .
+pnpm exec prettier --check "app/**/*.{vue,ts,js}" "graphql/**/*.graphql"
 ```
+
+Use `eslint --fix` or `prettier --write` with the same file targets to apply fixes. The root Husky pre-commit hook runs lint-staged; [frontend/.lintstagedrc](.lintstagedrc) configures ESLint and Prettier for staged Vue and TypeScript files, and Prettier for staged SCSS and GraphQL files.
 
 There is currently no frontend test script or test suite checked into this package.

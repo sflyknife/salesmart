@@ -12,6 +12,7 @@ The backend is Sale Smart's GraphQL API. It handles customer accounts, authentic
 - Stripe's PHP SDK for NZD payments and refunds, and Anthropic for AI requests.
 - Laravel filesystem storage with local, Amazon S3, and Cloudflare R2 configurations.
 - Composer for dependencies and PHPUnit 11 for tests.
+- PHP CS Fixer for PHP style checks, and Prettier for GraphQL formatting.
 
 The [Nuxt frontend](../frontend/README.md) consumes this API. Source paths below are relative to the repository root:
 
@@ -157,6 +158,24 @@ Configure these CI/CD variables for the target host:
 The host needs PHP, PostgreSQL and Redis access, its own application `.env`, and a web server serving the application's `public/` directory. Set the project, script, and log paths in [dev.cron.sh](../devops/post-deploy/dev.cron.sh) and [dev.sh](../devops/post-deploy/dev.sh) for your host. The monitor detects a new `REVISION`, runs the post-deployment script to clear Laravel configuration and cache and apply migrations, then records completion in `DEPLOYED`.
 
 The Nuxt frontend has separate [AWS Lambda and Cloudflare Workers deployment workflows](../frontend/README.md#deployment).
+
+## Code quality
+
+PHP CS Fixer uses the repository's [.php-cs-fixer.php](../.php-cs-fixer.php), which applies PER Coding Style and custom spacing and alignment rules to backend PHP files. After `composer install`, check formatting from the repository root:
+
+```bash
+php backend/vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.php --dry-run --diff --using-cache=no
+```
+
+Remove `--dry-run` to apply the formatting changes. Laravel Pint is also installed as a development dependency; the project's custom PHP formatting configuration is maintained in PHP CS Fixer.
+
+Backend GraphQL documents use [backend/.prettierrc](.prettierrc). After installing pnpm workspace dependencies, check them from `backend/`:
+
+```bash
+pnpm exec prettier --check "graphql/**/*.graphql"
+```
+
+The root Husky hook runs lint-staged before commits. The backend's nearest configuration, [backend/.lintstagedrc](.lintstagedrc), formats staged GraphQL documents with Prettier. Run the PHP CS Fixer command above for backend PHP style checks. Shared editor settings are defined in [.editorconfig](../.editorconfig).
 
 ## Tests
 

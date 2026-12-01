@@ -13,7 +13,8 @@ Customers can browse products and categories, ask AI product questions, manage a
 | API client | URQL, Graphcache, GraphQL Code Generator |
 | Data and background work | PostgreSQL, Redis for caching and sessions, Laravel database queues |
 | Integrations | Stripe payments in NZD, Anthropic AI, local or S3-compatible file storage |
-| Tooling | pnpm workspace, Composer, Docker Compose, ESLint, Prettier, PHPUnit |
+| Tooling | pnpm workspace, Composer, Docker Compose, PHPUnit |
+| Code quality | ESLint, Prettier, PHP CS Fixer, Husky, lint-staged, EditorConfig |
 | Deployment | GitLab CI/CD, AWS Lambda, SSH/rsync web hosting, Cloudflare Workers with Wrangler |
 
 ## Repository structure
@@ -27,6 +28,18 @@ mobile/     Placeholder for future mobile work
 ```
 
 See the [backend guide](backend/README.md) and [frontend guide](frontend/README.md) for component-specific configuration and commands.
+
+## Code quality
+
+| Tool | Purpose | Configuration |
+| --- | --- | --- |
+| ESLint | Checks Vue and TypeScript conventions, unused imports and variables, and formatting issues. | [frontend/eslint.config.mjs](frontend/eslint.config.mjs) |
+| Prettier | Formats frontend source and GraphQL documents; the frontend configuration also sorts Tailwind CSS classes. | [frontend/.prettierrc](frontend/.prettierrc), [backend/.prettierrc](backend/.prettierrc) |
+| PHP CS Fixer | Applies the backend's PHP style rules, including PER Coding Style and alignment rules. | [.php-cs-fixer.php](.php-cs-fixer.php) |
+| Husky and lint-staged | Run configured checks and formatters on staged files before a commit. | [.husky/pre-commit](.husky/pre-commit), [.lintstagedrc](.lintstagedrc), [frontend/.lintstagedrc](frontend/.lintstagedrc), [backend/.lintstagedrc](backend/.lintstagedrc) |
+| EditorConfig | Keeps editor indentation, line endings, and whitespace settings consistent. | [.editorconfig](.editorconfig) |
+
+The root `pnpm install` sets up Husky. The pre-commit hook runs lint-staged, which selects the nearest configuration for each staged file. See the [frontend checks](frontend/README.md#code-quality) and [backend checks](backend/README.md#code-quality) for manual linting and formatting commands.
 
 ## Deployment
 
