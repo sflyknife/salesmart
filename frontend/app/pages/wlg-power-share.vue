@@ -44,85 +44,97 @@
     interface CalcResult {
         fixedWithGst: number
         variableWithGst: number
-        dailyRate: number
         totalDays: number
+        totalPersonDays: number
         persons: PersonResult[]
         grandTotal: number
     }
 
     const result = ref<CalcResult | null>(null)
+    const error = ref<string | null>(null)
 
-    const fmt = (n: number) => n.toFixed(2)
+    const fmt = (val: number) => formatCurrency(val * 100)
+
+    const toFiniteNumber = (value: unknown): number | null => {
+        if (value === null || value === '') return null
+
+        const number = Number(value)
+        return Number.isFinite(number) ? number : null
+    }
 
     const calculate = () => {
-        const D = billingDays.value
-        const fc = fixedCharge.value
-        const vc = variableCharge.value
+        const D = toFiniteNumber(billingDays.value)
+        const fc = toFiniteNumber(fixedCharge.value)
+        const vc = toFiniteNumber(variableCharge.value)
 
-        if (!D || !fc || !vc) return
-        if (persons.value.some((p) => !p.name || p.days === null)) return
+        result.value = null
+        error.value = null
 
-        const validPersons = persons.value.map((p) => ({
-            name: p.name,
-            days: p.days as number,
+        if (D === null || fc === null || vc === null) {
+            error.value = 'Enter the billing days and both charge amounts.'
+            return
+        }
+
+        if (D <= 0) {
+            error.value = 'Billing days must be greater than zero.'
+            return
+        }
+
+        if (fc < 0 || vc < 0) {
+            error.value = 'Charge amounts cannot be negative.'
+            return
+        }
+
+        const normalizedPersons = persons.value.map((p) => ({
+            name: p.name.trim(),
+            days: toFiniteNumber(p.days),
         }))
+
+        if (normalizedPersons.some((p) => !p.name || p.days === null)) {
+            error.value = 'Enter a name and days using power for every person.'
+            return
+        }
+
+        const validPersons = normalizedPersons as Array<{
+            name: string
+            days: number
+        }>
+
+        if (
+            new Set(validPersons.map((p) => p.name.toLocaleLowerCase()))
+                .size !== validPersons.length
+        ) {
+            error.value = 'Each person must have a unique name.'
+            return
+        }
+
+        if (validPersons.some((p) => p.days < 0 || p.days > D)) {
+            error.value = `Days using power must be between 0 and ${D}.`
+            return
+        }
+
+        const totalPersonDays = validPersons.reduce(
+            (total, p) => total + p.days,
+            0,
+        )
+
+        if (totalPersonDays <= 0) {
+            error.value =
+                'At least one person must have days using power greater than zero.'
+            return
+        }
 
         const n = validPersons.length
         const fixedWithGst = fc * (1 + GST_RATE)
         const variableWithGst = vc * (1 + GST_RATE)
-        const dailyRate = variableWithGst / D
-
-        // Sort descending by days (most days first = person present longest)
-        const sorted = [...validPersons].sort((a, b) => b.days - a.days)
-
-        // Build layers: each layer is a range of days and the count of persons present
-        // Layer boundaries are the unique day values
-        const boundaries = [0, ...sorted.map((p) => p.days)].filter(
-            (v, i, arr) => arr.indexOf(v) === i,
-        )
-        boundaries.sort((a, b) => a - b)
-
-        // For each person, accumulate variable cost across layers they participate in
-        const variableByPerson: Record<string, number> = {}
-        const variableBreakdownByPerson: Record<string, string[]> = {}
-        validPersons.forEach((p) => {
-            variableByPerson[p.name] = 0
-            variableBreakdownByPerson[p.name] = []
-        })
-
-        for (let i = 0; i < boundaries.length - 1; i++) {
-            const layerStart = boundaries[i] as number
-            const layerEnd = boundaries[i + 1] as number
-            const layerDays = layerEnd - layerStart
-            const presentPersons = sorted.filter((p) => p.days >= layerEnd)
-            const count = presentPersons.length
-            if (count === 0 || layerDays === 0) continue
-
-            const costPerPerson = (layerDays * dailyRate) / count
-            presentPersons.forEach((p) => {
-                variableByPerson[p.name] =
-                    (variableByPerson[p.name] ?? 0) + costPerPerson
-                variableBreakdownByPerson[p.name]?.push(
-                    count > 1
-                        ? `${layerDays}d ÷ ${count} × ${fmt(dailyRate)} = ${fmt(costPerPerson)}`
-                        : `${layerDays}d × ${fmt(dailyRate)} = ${fmt(
-                              layerDays * dailyRate,
-                          )}`,
-                )
-            })
-        }
-
         const fixedPerPerson = fixedWithGst / n
 
         const personResults: PersonResult[] = validPersons.map((p) => {
-            const varShare = variableByPerson[p.name] ?? 0
+            const varShare = variableWithGst * (p.days / totalPersonDays)
             const total = fixedPerPerson + varShare
-            const varParts = (variableBreakdownByPerson[p.name] ?? []).join(
-                ') + (',
-            )
             const breakdown =
-                `${fmt(fixedWithGst)} ÷ ${n}` +
-                (varParts ? ` + (${varParts})` : '') +
+                `${fmt(fixedWithGst)} / ${n}` +
+                ` + (${fmt(variableWithGst)} × ${p.days} / ${totalPersonDays})` +
                 ` = ${fmt(total)}`
             return {
                 name: p.name,
@@ -139,8 +151,8 @@
         result.value = {
             fixedWithGst,
             variableWithGst,
-            dailyRate,
             totalDays: D,
+            totalPersonDays,
             persons: personResults,
             grandTotal,
         }
@@ -254,14 +266,17 @@
                     + Add person
                 </button>
                 <p class="label-secondary mt-2 text-xs opacity-70">
-                    The person with fewer days is assumed to have joined / left
-                    during the billing period.
+                    Fixed charges are split evenly. Variable charges are split
+                    by each person's days using power.
                 </p>
             </div>
 
             <ButtonsBase class="w-full" @click="calculate">
                 Calculate Split
             </ButtonsBase>
+            <p v-if="error" class="mt-2 text-sm text-red-500">
+                {{ error }}
+            </p>
 
             <!-- Results -->
             <div
@@ -281,10 +296,8 @@
                         <strong>{{ fmt(result.variableWithGst) }}</strong>
                     </p>
                     <p>
-                        Variable charge / day =
-                        {{ fmt(result.variableWithGst) }} ÷
-                        {{ result.totalDays }} =
-                        <strong>{{ fmt(result.dailyRate) }}</strong>
+                        Total portions:
+                        <strong>{{ fmt(result.totalPersonDays) }}</strong>
                     </p>
                     <p>
                         Total (inc. GST):
@@ -301,7 +314,7 @@
                             .map((p) => `${p.name}=${p.days}`)
                             .join(', ')
                     }}
-                    / {{ result.totalDays }}
+                    / {{ fmt(result.totalPersonDays) }} total portions
                 </p>
 
                 <div class="hidden space-y-3">
@@ -337,17 +350,22 @@
                     {{ fmt(result.fixedWithGst) }}<br />
                     Variable charge: {{ fmt(variableCharge!) }} × 1.15 =
                     {{ fmt(result.variableWithGst) }}<br />
-                    Variable charge / day = {{ fmt(result.variableWithGst) }} ÷
-                    {{ result.totalDays }} = {{ fmt(result.dailyRate) }}<br />
-                    Total (inc. GST): {{ fmt(result.grandTotal) }}
+                    Total portions:
+                    {{ result.persons.map((p) => p.days).join(' + ') }} =
+                    {{ result.totalPersonDays }}<br />
+                    Variable charge per portion:
+                    {{ fmt(result.variableWithGst) }} ÷
+                    {{ result.totalPersonDays }} =
+                    {{ fmt(result.variableWithGst / result.totalPersonDays) }}
                     <br />
                     <br />
                     <template v-for="p in result.persons" :key="p.name">
-                        {{ p.name }}: {{ p.days }} /
-                        {{ result.totalDays }} days,
+                        {{ p.name }}: {{ p.days }} days:
                         {{ p.breakdown }}
                         <br />
                     </template>
+                    <br />
+                    Total (inc. GST): {{ fmt(result.grandTotal) }}
                 </div>
             </div>
         </div>
