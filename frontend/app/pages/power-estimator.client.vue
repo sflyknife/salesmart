@@ -1,4 +1,10 @@
 <script setup lang="ts">
+    /**
+     * Standalone electricity plan comparison using editable rates and hourly usage.
+     * Repeats a seven-day usage profile over four weeks (28 days), separating daily
+     * fixed charges from peak and off-peak consumption. Plans and usage are saved
+     * in browser local storage.
+     */
     import { mdiPencil, mdiTrashCanOutline } from '@mdi/js'
     import type { EChartsOption } from 'echarts'
     import type { DailyUsage, DayName, Plan } from '~/types/powerEstimator'

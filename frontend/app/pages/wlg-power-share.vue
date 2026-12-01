@@ -1,4 +1,10 @@
 <script setup lang="ts">
+    /**
+     * Standalone shared power bill calculator. Adds 15% GST to entered charges,
+     * splits fixed costs equally, and divides variable costs across occupancy
+     * layers based on each person's days present. Day counts represent overlapping
+     * periods from a common starting point; actual arrival dates are not tracked.
+     */
     const GST_RATE = 0.15
 
     const billingDays = ref<number | null>(null)

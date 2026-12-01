@@ -1,66 +1,180 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sale Smart Backend
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+The backend is Sale Smart's GraphQL API. It handles customer accounts, authentication and permissions, the product catalog, inventory, shopping carts, orders, payments, refunds, and notifications. It also supports business administration for clients, services, timesheets, invoices, and reports, plus AI product enquiries and product creation.
 
-## About Laravel
+## Tech stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.4+ and Laravel 12 with Eloquent ORM.
+- Lighthouse 6 for GraphQL and GraphiQL for exploring the API.
+- PostgreSQL, including the `uuid-ossp` extension created by migrations.
+- Redis through PhpRedis for caching and sessions; database-backed Laravel queues.
+- JWT access and refresh tokens through `firebase/php-jwt`.
+- Stripe's PHP SDK for NZD payments and refunds, and Anthropic for AI requests.
+- Laravel filesystem storage with local, Amazon S3, and Cloudflare R2 configurations.
+- Composer for dependencies and PHPUnit 11 for tests.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The [Nuxt frontend](../frontend/README.md) consumes this API. Source paths below are relative to the repository root:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Purpose | Source path |
+| --- | --- |
+| GraphQL definitions | [backend/graphql/](graphql/) |
+| GraphQL resolvers | [backend/app/GraphQL/](app/GraphQL/) |
+| Integration services | [backend/app/Services/](app/Services/) |
 
-## Learning Laravel
+## Run locally
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Requirements and services
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Install PHP 8.4+, Composer 2, Laravel's required PHP extensions, `pdo_pgsql`, and the `redis` extension. A PostgreSQL database and Redis server must be available.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+To use the bundled services, run this from the repository root:
 
-## Laravel Sponsors
+```bash
+docker compose -f container/docker-compose.yaml up -d postgres redis
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+This starts PostgreSQL 14 on port `5432` and Redis on port `6379`. Match your backend connection settings to your local services; for Docker, use the PostgreSQL settings in `container/docker-compose.yaml`. The database user must be able to create the `uuid-ossp` extension. The PHP application runs on the host.
 
-### Premium Partners
+### Install dependencies
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+From the repository root:
 
-## Contributing
+```bash
+cd backend
+cp env.example .env
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+The template is `env.example`, without a leading dot. Copy it only when creating a new local environment. All remaining backend commands run from `backend/`.
 
-## Code of Conduct
+### Environment configuration
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+The template contains `${...}` placeholders for deployment variables. Replace the corresponding entries in `.env` with concrete local values before running Artisan commands:
 
-## Security Vulnerabilities
+Replace the `<...>` placeholders below with your local database settings. Keep credential values in your untracked `.env` file.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```dotenv
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+AUTH_GUARD=api
 
-## License
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE="<local-database>"
+DB_USERNAME="<local-database-user>"
+DB_PASSWORD="<local-database-password>"
+DB_SCHEMA=public
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+REDIS_CLIENT=phpredis
+REDIS_HOST=127.0.0.1
+REDIS_PASSWORD=null
+REDIS_PORT=6379
+CACHE_STORE=redis
+SESSION_DRIVER=redis
+QUEUE_CONNECTION=database
+
+FILESYSTEM_DISK=local
+MAIL_MAILER=log
+MAIL_FROM_ADDRESS=hello@example.com
+
+JWT_SECRET=
+JWT_REFRESH_SECRET=
+JWT_ISS=sale-smart
+JWT_ALG=HS256
+JWT_ACCESS_TOKEN_TTL=900
+JWT_REFRESH_TOKEN_TTL=604800
+```
+
+Leave the application key and both JWT secrets empty on first setup; the commands below generate them. PostgreSQL is required by the existing migrations, which use PostgreSQL-specific SQL.
+
+Configure integrations when you need their features:
+
+| Feature | Environment settings |
+| --- | --- |
+| Payments and refunds | Set `STRIPE_SECRET_KEY` to a Stripe test secret key. Set the matching publishable key as `VITE_STRIPE_PUBLIC_KEY` in the frontend. |
+| AI enquiries and product generation | Set `ANTHROPIC_API_KEY`. Use `ANTHROPIC_FAST_MODEL` and `ANTHROPIC_ACCURATE_MODEL` to select models available to your account; these are the model settings read by the service. |
+| Email | `MAIL_MAILER=log` writes messages to `storage/logs/laravel.log`. For SMTP, configure the template's `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION`, and sender settings. |
+| Local uploads | Keep `FILESYSTEM_DISK=local`, run `storage:link`, and set the frontend's `VITE_ASSET_URL=http://localhost:8000`. Uploaded image paths are served under `/images`. |
+| Object storage | Select `FILESYSTEM_DISK=s3` or `r2` and configure the matching variables in `config/filesystems.php`. Set the frontend asset URL to the public storage URL. |
+
+### Initialize and start the API
+
+```bash
+php artisan key:generate
+php artisan jwt:keygen
+php artisan migrate
+php artisan storage:link
+php artisan serve --host=localhost --port=8000
+```
+
+Run the key generation commands once for a new environment. `jwt:keygen` requires both JWT secrets to be empty and appends newly generated values to `.env`.
+
+- GraphQL endpoint: <http://localhost:8000/graphql>
+- GraphiQL explorer: <http://localhost:8000/graphiql>
+- Health endpoint: <http://localhost:8000/up>
+
+The API must remain available when the frontend generates code from the live schema. Follow the [frontend setup](../frontend/README.md#run-locally) to run the web application.
+
+### Initial data and accounts
+
+`php artisan migrate` creates system roles, permissions, tax codes, and a development administrator record. Use `php artisan tinker` to set that account's email and password for your local environment before signing in, using Laravel's `Hash::make` to hash the password. Keep sign-in details private. Customers can register through `/register`, and products, categories, warehouses, and other business data can be added through the frontend dashboard.
+
+Optional sample customers can be created with:
+
+```bash
+php artisan db:seed
+```
+
+The seeder creates ten customer users; it does not populate a product catalog.
+
+### Queue worker (optional)
+
+The default queue connection is `database`. If you use queued jobs, run a worker in a separate terminal:
+
+```bash
+php artisan queue:work
+```
+
+If you change `.env` after caching configuration, run `php artisan config:clear`. Restart the API and worker after changing their environment settings.
+
+## Deployment to a web host
+
+The [GitLab CI/CD pipeline](../.gitlab-ci.yml) deploys the Laravel API to a PHP web host through the `dev_deploy_api` job. For relevant changes on `develop`, it runs [devops/deploys/dev-be.sh](../devops/deploys/dev-be.sh) to transfer the application and post-deployment scripts over SSH using rsync.
+
+Configure these CI/CD variables for the target host:
+
+| Variable | Purpose |
+| --- | --- |
+| `DEPLOY_HOST` | SSH hostname of the web host |
+| `DEPLOY_USER` | SSH deployment user |
+| `DEPLOY_PRIVATE_KEY` | SSH private key used by the deployment job |
+| `DEPLOY_BE_PATH` | Application destination on the host |
+| `DEPLOY_BE_SCRIPTS_PATH` | Destination for the post-deployment scripts |
+
+The host needs PHP, PostgreSQL and Redis access, its own application `.env`, and a web server serving the application's `public/` directory. Set the project, script, and log paths in [dev.cron.sh](../devops/post-deploy/dev.cron.sh) and [dev.sh](../devops/post-deploy/dev.sh) for your host. The monitor detects a new `REVISION`, runs the post-deployment script to clear Laravel configuration and cache and apply migrations, then records completion in `DEPLOYED`.
+
+The Nuxt frontend has separate [AWS Lambda and Cloudflare Workers deployment workflows](../frontend/README.md#deployment).
+
+## Tests
+
+The test suite is configured in `phpunit.xml`. Review `.env.testing` and point it at a separate PostgreSQL test database and your local Redis service. Configure application and JWT keys for that environment as well. Tests override cache and session storage to arrays, mail to an array transport, and the queue to synchronous execution.
+
+```bash
+php artisan migrate --env=testing
+php artisan test
+```
+
+## Useful commands
+
+| Command | Purpose |
+| --- | --- |
+| `php artisan migrate` | Apply pending database migrations |
+| `php artisan storage:link` | Create public links for local files and images |
+| `php artisan lighthouse:validate-schema` | Validate the GraphQL schema |
+| `php artisan lighthouse:clear-cache` | Clear the Lighthouse schema cache after schema changes |
+| `php artisan config:clear` | Clear cached environment configuration |
+
+The customer interface is served by Nuxt. The backend's Vite scripts are for Laravel assets and are not needed to run the GraphQL API and Nuxt application.
