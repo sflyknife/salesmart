@@ -1,21 +1,34 @@
 # Sale Smart
 
-Sale Smart is an AI-assisted e-commerce and business management application. It combines a customer storefront with an administration dashboard, backed by a Laravel GraphQL API and a Nuxt web application.
+Sale Smart is an AI-assisted e-commerce and business management application with a TypeScript frontend built using Nuxt 4 and Vue 3. Node.js powers server-side rendering and frontend build tooling. The customer storefront and administration dashboard integrate with a Laravel GraphQL API.
 
 Customers can browse products and categories, ask AI product questions, manage a shopping cart, pay through Stripe, track orders, and request refunds. Administrators can manage products, stock, warehouses, shipping, customers, staff, roles, and reports. The dashboard also includes clients, services, timesheets, and invoices.
+
+## Technical highlights
+
+- **TypeScript application development:** reusable Vue components, Composition API composables, and Pinia state management for storefront and administration workflows.
+- **Node.js and hybrid rendering:** Nuxt and Nitro provide server rendering for storefront pages, with client rendering for dashboard, cart, checkout, and order routes.
+- **Typed GraphQL integration:** GraphQL Code Generator produces TypeScript types and Vue query/mutation hooks, with URQL and Graphcache handling requests, authentication exchanges, and caching.
+- **Relational database development:** PostgreSQL schemas and migrations, relational modelling, foreign keys, unique constraints, indexes, and database transactions for checkout and order updates.
+- **Caching and persistence:** Redis stores sessions and caches user lookups and AI responses with expiration times and user-cache invalidation. Frontend Graphcache provides normalized caching, IndexedDB persistence, and SSR state hydration.
+- **Serverless delivery:** GitLab CI/CD workflows build and package the Nuxt server for AWS Lambda, publish static assets to a web host, and deploy the frontend to Cloudflare Workers.
+- **Code quality automation:** ESLint, Prettier, Husky, and lint-staged support consistent TypeScript and Vue development through local checks and pre-commit formatting.
 
 ## Tech stack
 
 | Area | Technologies |
 | --- | --- |
-| Backend | PHP 8.4+, Laravel 12, Lighthouse GraphQL, Eloquent, JWT authentication |
-| Frontend | Nuxt 4, Vue 3, TypeScript, Tailwind CSS 3, Pinia, VueUse |
-| API client | URQL, Graphcache, GraphQL Code Generator |
-| Data and background work | PostgreSQL, Redis for caching and sessions, Laravel database queues |
+| Frontend | TypeScript, Nuxt 4, Vue 3 Composition API, Tailwind CSS 3, VueUse |
+| Runtime and rendering | Node.js, Nitro, server-side rendering, client rendering for selected routes |
+| API client and state | GraphQL, URQL, Graphcache, GraphQL Code Generator, Pinia |
+| Database | PostgreSQL, relational schemas, migrations, foreign keys, indexes, transactions |
+| Caching and persistence | Redis application cache and sessions; Graphcache normalized cache, IndexedDB persistence, SSR hydration |
 | Integrations | Stripe payments in NZD, Anthropic AI, local or S3-compatible file storage |
 | Tooling | pnpm workspace, Composer, Docker Compose, PHPUnit |
 | Code quality | ESLint, Prettier, PHP CS Fixer, Husky, lint-staged, EditorConfig |
 | Deployment | GitLab CI/CD, AWS Lambda, SSH/rsync web hosting, Cloudflare Workers with Wrangler |
+| Supporting backend | Laravel 12, Lighthouse GraphQL, Eloquent, JWT authentication, PHP 8.4+ |
+| Background work | Database-backed Laravel queue configuration |
 
 ## Repository structure
 
